@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casa 3D</title>
+<style>
+  :root { --bg:#0f1115; --panel:rgba(20,22,28,.88); --text:#e8e8ea; --muted:#9aa0aa; --accent:#e0a84a; --line:rgba(255,255,255,.12); }
+  html,body { margin:0; height:100%; background:var(--bg); color:var(--text); font:14px/1.4 system-ui,Segoe UI,Roboto,sans-serif; overflow:hidden; }
+  canvas { display:block; }
+  #panel { position:fixed; top:12px; left:12px; width:250px; background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:12px 14px; backdrop-filter:blur(6px); }
+  #panel h1 { font-size:15px; margin:0 0 8px; }
+  #panel h2 { font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:12px 0 6px; }
+  #panel label { display:flex; align-items:center; gap:8px; padding:3px 0; cursor:pointer; }
+  #panel label.empty { color:var(--muted); }
+  #panel small { color:var(--muted); }
+  .row { display:flex; gap:6px; }
+  button { flex:1; background:#2a2e37; color:var(--text); border:1px solid var(--line); border-radius:7px; padding:7px 8px; cursor:pointer; font:inherit; }
+  button.on { background:var(--accent); color:#1a1205; border-color:var(--accent); font-weight:600; }
+  button:focus-visible, input:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  #hud { position:fixed; right:12px; top:12px; background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:10px 12px; min-width:190px; font-variant-numeric:tabular-nums; }
+  #hud b { color:var(--accent); }
+  #measure { position:fixed; left:50%; bottom:22px; transform:translateX(-50%); background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:8px 14px; font-size:16px; display:none; }
+  #cross { position:fixed; left:50%; top:50%; width:14px; height:14px; margin:-7px 0 0 -7px; pointer-events:none; display:none; }
+  #cross::before,#cross::after { content:""; position:absolute; background:#fff; mix-blend-mode:difference; }
+  #cross::before { left:6px; top:0; width:2px; height:14px; } #cross::after { top:6px; left:0; height:2px; width:14px; }
+  #start { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(10,11,14,.6); }
+  #start .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:22px 26px; max-width:440px; }
+  #start h2 { margin:0 0 10px; }
+  kbd { background:#2a2e37; border:1px solid var(--line); border-radius:4px; padding:0 5px; font-size:12px; }
+  .lbl { color:#fff; background:rgba(0,0,0,.65); padding:2px 6px; border-radius:4px; font-size:13px; white-space:nowrap; }
+  @media (max-width:700px){ #panel{width:auto; right:12px;} #hud{top:auto; bottom:12px;} }
+</style>
+</head>
+<body>
+<div id="panel">
+  <h1>Casa 3D</h1>
+  <div class="row"><button id="mWalk" class="on">Plimbare</button><button id="mTop">Vedere de sus</button></div>
+  <h2>Straturi</h2>
+  <div id="layers"></div>
+  <h2>Cote</h2>
+  <small><kbd>C</kbd> sau click dreapta: lățime × înălțime pe suprafața din centru.<br>
+  <kbd>M</kbd>: măsoară între două puncte (click, click).<br><kbd>X</kbd>: șterge cotele.</small>
+</div>
+<div id="hud">Se încarcă…</div>
+<div id="measure"></div>
+<div id="cross"></div>
+<div id="start"><div class="card">
+  <h2>Plimbare prin casă</h2>
+  <p><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> mers · mouse privire · <kbd>Shift</kbd> alergare · <kbd>Space</kbd> săritură · <kbd>Esc</kbd> eliberează mouse-ul.</p>
+  <p>Nu treci prin pereți și urci pe scară. Pornești în fața intrării.</p>
+  <button id="go" class="on">Intră</button>
+</div></div>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { PointerLockControls } from 'three/addons/controls/PointerLockControls.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { Octree } from 'three/addons/math/Octree.js';
+import { Capsule } from 'three/addons/math/Capsule.js';
+import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+
+// ---------- scene
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
+const labels = new CSS2DRenderer();
+labels.setSize(innerWidth, innerHeight);
+Object.assign(labels.domElement.style, { position: 'fixed', top: 0, left: 0, pointerEvents: 'none' });
+document.body.appendChild(labels.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xbfd0e4);
+const camera = new THREE.PerspectiveCamera(70, innerWidth / innerHeight, 0.05, 500);
+camera.rotation.order = 'YXZ';
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8070, 1.4));
+scene.add(new THREE.AmbientLight(0xffffff, 1.3));   // indoors there is no sun: keep rooms readable
+const sun = new THREE.DirectionalLight(0xffffff, 2.2);
+sun.position.set(-15, 25, 18);
+sun.target.position.set(9, 0, 5);
+sun.castShadow = true;
+Object.assign(sun.shadow.camera, { left: -20, right: 20, top: 20, bottom: -20, near: 1, far: 80 });
+sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.bias = -0.0005;
+scene.add(sun, sun.target);
+
+// ---------- procedural textures (Blender's node textures do not survive glTF export)
+function canvasTex(w, h, draw, metresW, metresH) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  draw(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace;
+  t.repeat.set(1 / metresW, 1 / metresH); t.anisotropy = 8;
+  return t;
+}
+const rnd = (a, b) => a + Math.random() * (b - a);
+const stone = canvasTex(512, 256, (g, w, h) => {   // 2 x 2 staggered 0.6 x 0.3 m blocks over 1.2 x 0.6 m
+  g.fillStyle = '#2a2a2a'; g.fillRect(0, 0, w, h);
+  for (let r = 0; r < 2; r++) for (let k = -1; k < 3; k++) {
+    const v = rnd(70, 125) | 0; g.fillStyle = `rgb(${v},${v},${v - 4})`;
+    const x = k * w / 2 + (r % 2) * w / 4;
+    g.fillRect(x + 2, r * h / 2 + 2, w / 2 - 4, h / 2 - 4);
+  }
+}, 1.2, 0.6);
+const wood = canvasTex(256, 64, (g, w, h) => {
+  for (let i = 0; i < 8; i++) { const v = rnd(0.85, 1.1); g.fillStyle = `rgb(${120 * v | 0},${72 * v | 0},${36 * v | 0})`; g.fillRect(i * 32, 0, 28, h); }
+  g.fillStyle = '#2a1708'; for (let i = 0; i < 8; i++) g.fillRect(i * 32 + 28, 0, 4, h);
+}, 0.56, 1);
+const tile = canvasTex(256, 128, (g, w, h) => {
+  g.fillStyle = '#141416'; g.fillRect(0, 0, w, h);
+  for (let r = 0; r < 4; r++) for (let k = 0; k < 9; k++) { const v = rnd(22, 34) | 0; g.fillStyle = `rgb(${v},${v},${v + 3})`; g.fillRect(k * 32 - (r % 2) * 16 + 1, r * 32 + 1, 30, 29); }
+}, 1.2, 0.32);
+const slats = canvasTex(64, 16, (g, w, h) => { g.fillStyle = '#121214'; g.fillRect(0, 0, w, h); g.fillStyle = '#060607'; g.fillRect(28, 0, 4, h); g.fillRect(60, 0, 4, h); }, 0.24, 1);
+const TEX = { Placaj_piatra: stone, Lamele_lemn: wood, Tigla_antracit: tile, Lamele_antracit: slats };
+
+// world-space box-projected UVs (in metres) so textures keep real scale on every wall
+function worldUV(mesh) {
+  const g = mesh.geometry, p = g.attributes.position, n = g.attributes.normal;
+  const uv = new Float32Array(p.count * 2), v = new THREE.Vector3(), nn = new THREE.Vector3();
+  const nm = new THREE.Matrix3().getNormalMatrix(mesh.matrixWorld);
+  for (let i = 0; i < p.count; i++) {
+    v.fromBufferAttribute(p, i).applyMatrix4(mesh.matrixWorld);
+    nn.fromBufferAttribute(n, i).applyMatrix3(nm);
+    const ax = Math.abs(nn.x), ay = Math.abs(nn.y), az = Math.abs(nn.z);
+    if (ay >= ax && ay >= az) { uv[2 * i] = v.x; uv[2 * i + 1] = v.z; }
+    else if (ax >= az) { uv[2 * i] = v.z; uv[2 * i + 1] = v.y; }
+    else { uv[2 * i] = v.x; uv[2 * i + 1] = v.y; }
+  }
+  g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+}
+
+// ---------- layers
+const LAYERS = [
+  { key: 'Teren', name: 'Teren și gard', on: true },
+  { key: 'Parter', name: 'Parter (zidărie)', on: true },
+  { key: 'Etaj', name: 'Etaj (zidărie)', on: true },
+  { key: 'Acoperis', name: 'Acoperiș', on: true },
+  { key: 'Etichete', name: 'Nume camere', on: true },
+  { key: 'Tencuiala', name: 'Tencuială interior', on: true },
+  { key: 'Electric', name: 'Instalație electrică', on: true, match: k => k.startsWith('Electric') },
+  { key: 'Termic', name: 'Instalație termică', on: true, match: k => k === 'Incalzire' || k === 'Ventilatie' },
+  { key: 'Sanitare', name: 'Apă și canalizare', on: true, match: k => k === 'Sanitare_apa' || k === 'Canalizare' },
+  { key: 'Mobilier', name: 'Mobilier', on: false },
+];
+const byLayer = Object.fromEntries(LAYERS.map(l => [l.key, []]));
+let plasterMat = null;
+const plasterOn = new THREE.Color(0xebe8e1), plasterOff = new THREE.Color(0xa86d4e); // off = raw brick look
+
+function layerOf(obj) {
+  if (obj.name.startsWith('Eticheta')) return 'Etichete';
+  let o = obj, key = '';
+  while (o && !key) { key = o.userData?.layer || ''; o = o.parent; }
+  const l = LAYERS.find(l => l.match ? l.match(key) : l.key === key);
+  return l ? l.key : 'Parter';
+}
+
+// ---------- load
+let worldOctree = new Octree();
+const collidable = [];
+new GLTFLoader().load('casa.glb', gltf => {
+  const root = gltf.scene;
+  scene.add(root);
+  root.updateMatrixWorld(true);
+  root.traverse(o => {
+    if (!o.isMesh) return;
+    const k = layerOf(o);
+    byLayer[k].push(o);
+    o.userData.layerKey = k;
+    const mats = Array.isArray(o.material) ? o.material : [o.material];
+    mats.forEach(m => {
+      const base = m.name.replace(/\.\d+$/, '');
+      if (TEX[base]) { m.map = TEX[base]; m.color.set(0xffffff); m.needsUpdate = true; worldUV(o); }
+      if (base === 'Perete_interior') plasterMat = m;
+      if (base === 'Sticla') { m.transparent = true; m.opacity = 0.28; m.depthWrite = false; }
+    });
+    o.castShadow = o.receiveShadow = k !== 'Etichete';
+    // door leaves are walk-through (treated as open); the visible stair steps are replaced by
+    // invisible ramps (Coliziune_*) for smooth climbing; everything else blocks
+    if (o.name.startsWith('Coliziune')) { o.material = new THREE.MeshBasicMaterial({ visible: false }); o.castShadow = o.receiveShadow = false; }
+    const walkThrough = o.name.startsWith('Usi_') || o.name === 'Scara';
+    if (k !== 'Etichete' && !walkThrough) collidable.push(o);
+  });
+  buildLayerUI();
+  rebuildOctree();
+  resetPlayer();
+  hud.textContent = '';
+}, undefined, e => { hud.textContent = 'Nu pot încărca casa.glb: ' + e.message; });
+
+function rebuildOctree() {
+  const g = new THREE.Group();
+  collidable.filter(o => o.visible && byLayer[o.userData.layerKey] && LAYERS.find(l => l.key === o.userData.layerKey).on)
+    .forEach(o => { const c = o.clone(); c.matrixAutoUpdate = false; c.matrix.copy(o.matrixWorld); g.add(c); });
+  worldOctree = new Octree().fromGraphNode(g);
+}
+
+function buildLayerUI() {
+  const box = document.getElementById('layers');
+  LAYERS.forEach(l => {
+    const empty = l.key !== 'Tencuiala' && byLayer[l.key].length === 0;
+    const lab = document.createElement('label');
+    if (empty) lab.className = 'empty';
+    lab.innerHTML = `<input type="checkbox" ${l.on ? 'checked' : ''}> ${l.name}${empty ? ' <small>(gol încă)</small>' : ''}`;
+    lab.querySelector('input').addEventListener('change', e => { l.on = e.target.checked; applyLayers(); });
+    box.appendChild(lab);
+  });
+  applyLayers();
+}
+function applyLayers() {
+  LAYERS.forEach(l => byLayer[l.key].forEach(o => o.visible = l.on));
+  if (plasterMat) plasterMat.color.copy(LAYERS.find(l => l.key === 'Tencuiala').on ? plasterOn : plasterOff);
+  rebuildOctree();
+}
+
+// ---------- player (capsule vs octree, same approach as the three.js FPS example)
+const EYE = 1.65, RADIUS = 0.3, GRAVITY = 25;
+const player = new Capsule(new THREE.Vector3(), new THREE.Vector3(), RADIUS);
+const vel = new THREE.Vector3(), dir = new THREE.Vector3();
+let onFloor = false;
+const SPAWN = new THREE.Vector3(7.1, -0.5, 11.5);   // in front of the entrance steps, on the terrain
+function resetPlayer() {
+  player.start.set(SPAWN.x, SPAWN.y + RADIUS, SPAWN.z);
+  player.end.set(SPAWN.x, SPAWN.y + EYE - 0.05, SPAWN.z);
+  vel.set(0, 0, 0);
+  camera.position.copy(player.end).y += 0.05;
+  camera.rotation.set(0, 0, 0);   // facing -Z = towards the house
+}
+function collide() {
+  const r = worldOctree.capsuleIntersect(player);
+  onFloor = false;
+  if (!r) return;
+  onFloor = r.normal.y > 0.5;
+  if (!onFloor) vel.addScaledVector(r.normal, -r.normal.dot(vel));
+  if (r.depth >= 1e-10) player.translate(r.normal.multiplyScalar(r.depth));
+}
+// step-up assist: when blocked by a low edge (stair riser), lift the capsule by up to 22 cm
+const stepProbe = new Capsule();
+function tryStepUp(move) {
+  for (const h of [0.08, 0.15, 0.22]) {
+    stepProbe.copy(player); stepProbe.translate(new THREE.Vector3(0, h, 0)); stepProbe.translate(move);
+    const r = worldOctree.capsuleIntersect(stepProbe);
+    if (!r || r.normal.y > 0.5) { player.translate(new THREE.Vector3(0, h, 0)); return true; }
+  }
+  return false;
+}
+window.__casa = { player, vel, camera, get octree() { return worldOctree; }, get onFloor() { return onFloor; } }; // debug handle
+const keys = {};
+addEventListener('keydown', e => { keys[e.code] = true; onKey(e); });
+addEventListener('keyup', e => keys[e.code] = false);
+const fwd = () => { camera.getWorldDirection(dir); dir.y = 0; return dir.normalize(); };
+const side = () => { camera.getWorldDirection(dir); dir.y = 0; dir.normalize(); return dir.cross(camera.up); };
+
+function updatePlayer(dt) {
+  const speed = (onFloor ? 30 : 8) * (keys.ShiftLeft || keys.ShiftRight ? 1.8 : 1);
+  if (keys.KeyW) vel.addScaledVector(fwd(), speed * dt);
+  if (keys.KeyS) vel.addScaledVector(fwd(), -speed * dt);
+  if (keys.KeyA) vel.addScaledVector(side(), -speed * dt);
+  if (keys.KeyD) vel.addScaledVector(side(), speed * dt);
+  if (onFloor && keys.Space) vel.y = 7;
+  let damp = Math.exp(-6 * dt) - 1;
+  if (!onFloor) { vel.y -= GRAVITY * dt; damp *= 0.1; }
+  vel.addScaledVector(vel, damp);
+  const move = vel.clone().multiplyScalar(dt);
+  const horiz = new THREE.Vector3(move.x, 0, move.z);
+  if (onFloor && horiz.lengthSq() > 1e-8) {
+    stepProbe.copy(player); stepProbe.translate(horiz);
+    const r = worldOctree.capsuleIntersect(stepProbe);
+    if (r && r.normal.y < 0.5) tryStepUp(horiz);
+  }
+  player.translate(move);
+  collide();
+  camera.position.copy(player.end).y += 0.05;
+  if (player.start.y < -20) resetPlayer();
+}
+
+// ---------- modes
+const controls = new PointerLockControls(camera, document.body);
+const orbit = new OrbitControls(camera, renderer.domElement);
+orbit.enabled = false; orbit.target.set(9, 2, 5);
+let mode = 'walk';
+const startEl = document.getElementById('start'), cross = document.getElementById('cross');
+document.getElementById('go').onclick = () => controls.lock();
+controls.addEventListener('lock', () => { startEl.style.display = 'none'; cross.style.display = 'block'; });
+controls.addEventListener('unlock', () => { if (mode === 'walk') startEl.style.display = 'flex'; cross.style.display = 'none'; });
+const bWalk = document.getElementById('mWalk'), bTop = document.getElementById('mTop');
+let walkPose = null;
+bTop.onclick = () => {
+  if (mode === 'top') return;
+  mode = 'top'; walkPose = { p: camera.position.clone(), r: camera.rotation.clone() };
+  controls.unlock(); startEl.style.display = 'none';
+  camera.position.set(9, 32, 22); orbit.enabled = true; orbit.update();
+  bTop.classList.add('on'); bWalk.classList.remove('on');
+};
+bWalk.onclick = () => {
+  if (mode === 'walk') return;
+  mode = 'walk'; orbit.enabled = false;
+  if (walkPose) { camera.position.copy(walkPose.p); camera.rotation.copy(walkPose.r); }
+  startEl.style.display = 'flex';
+  bWalk.classList.add('on'); bTop.classList.remove('on');
+};
+
+// ---------- measuring
+const ray = new THREE.Raycaster();
+const marks = new THREE.Group(); scene.add(marks);
+const lineMat = new THREE.LineBasicMaterial({ color: 0xffb020, depthTest: false });
+const measureEl = document.getElementById('measure');
+const fmt = d => `${(d * 100).toFixed(0)} cm`;
+function visibleMeshes() { return collidable.filter(o => o.visible); }
+function castFrom(origin, direction, max = 30) {
+  ray.set(origin, direction); ray.far = max;
+  const h = ray.intersectObjects(visibleMeshes(), false)[0];
+  return h || null;
+}
+function centerHit() {
+  ray.setFromCamera(new THREE.Vector2(0, 0), camera); ray.far = 60;
+  return ray.intersectObjects(visibleMeshes(), false)[0] || null;
+}
+function addLine(a, b, text) {
+  const g = new THREE.BufferGeometry().setFromPoints([a, b]);
+  const l = new THREE.Line(g, lineMat); l.renderOrder = 10; marks.add(l);
+  const d = document.createElement('div'); d.className = 'lbl'; d.textContent = text;
+  const o = new CSS2DObject(d); o.position.copy(a).add(b).multiplyScalar(0.5); marks.add(o);
+}
+function surfaceDims() {
+  const h = centerHit(); if (!h) return;
+  const n = h.face.normal.clone().transformDirection(h.object.matrixWorld).normalize();
+  const p = h.point.clone().addScaledVector(n, 0.02);
+  const up = Math.abs(n.y) > 0.7 ? new THREE.Vector3(0, 0, 1) : new THREE.Vector3(0, 1, 0);
+  const t = new THREE.Vector3().crossVectors(n, up).normalize();
+  const u = new THREE.Vector3().crossVectors(t, n).normalize();
+  const ends = [t, t.clone().negate(), u, u.clone().negate()].map(d => { const r = castFrom(p, d); return r ? r.point : p.clone().addScaledVector(d, 30); });
+  const w = ends[0].distanceTo(ends[1]), ht = ends[2].distanceTo(ends[3]);
+  addLine(ends[0], ends[1], fmt(w)); addLine(ends[2], ends[3], fmt(ht));
+  measureEl.style.display = 'block';
+  measureEl.innerHTML = `Suprafață: <b>${fmt(w)}</b> × <b>${fmt(ht)}</b> &nbsp;·&nbsp; la ${fmt(h.distance)} de tine`;
+}
+let measureA = null, measuring = false;
+function measureClick() {
+  const h = centerHit(); if (!h) return;
+  if (!measureA) { measureA = h.point.clone(); measureEl.style.display = 'block'; measureEl.textContent = 'Punctul 1 ales. Click pe punctul 2.'; return; }
+  const d = measureA.distanceTo(h.point); addLine(measureA, h.point.clone(), fmt(d));
+  measureEl.innerHTML = `Distanță: <b>${fmt(d)}</b>`; measureA = null; measuring = false;
+}
+function clearMarks() { while (marks.children.length) { const c = marks.children.pop(); c.element?.remove(); } measureEl.style.display = 'none'; measureA = null; measuring = false; }
+function onKey(e) {
+  if (e.code === 'KeyC') surfaceDims();
+  if (e.code === 'KeyM') { measuring = true; measureA = null; measureEl.style.display = 'block'; measureEl.textContent = 'Măsurare: click pe punctul 1.'; }
+  if (e.code === 'KeyX') clearMarks();
+  if (e.code === 'KeyR') resetPlayer();
+}
+addEventListener('mousedown', e => {
+  if (!controls.isLocked) return;
+  if (e.button === 2) surfaceDims();
+  if (e.button === 0 && measuring) measureClick();
+});
+addEventListener('contextmenu', e => { if (controls.isLocked) e.preventDefault(); });
+
+// ---------- HUD + loop
+const hud = document.getElementById('hud');
+function updateHud() {
+  const blenderZ = player.start.y - RADIUS;           // floor level under the feet (level 0 = ground floor)
+  const lvl = blenderZ > 2.6 ? 'Etaj' : blenderZ > -0.1 ? 'Parter' : 'Afară';
+  hud.innerHTML = `Nivel: <b>${lvl}</b> · picioare la ${fmt(blenderZ)}<br>X ${camera.position.x.toFixed(2)} m · Y ${(-camera.position.z).toFixed(2)} m<br><small><kbd>R</kbd> înapoi la intrare</small>`;
+}
+const clock = new THREE.Clock();
+renderer.setAnimationLoop(() => {
+  const dt = Math.min(0.05, clock.getDelta()) / 5;
+  if (mode === 'walk') { for (let i = 0; i < 5; i++) updatePlayer(dt); updateHud(); }
+  else orbit.update();
+  renderer.render(scene, camera);
+  labels.render(scene, camera);
+});
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight); labels.setSize(innerWidth, innerHeight);
+});
+</script>
+</body>
+</html>
