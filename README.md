@@ -41,8 +41,10 @@ Blender used here: `B:\tools\blender\blender-5.2.4-windows-x64\blender.exe`.
 
 ## Viewer
 
-Run locally with `porneste_casa_3d.cmd` (or any static server in `web/`), deployed on Vercel.
-No build step, no bundler; three.js 0.170 is loaded through an import map from jsDelivr.
+Run locally with `porneste_casa_3d.cmd` (or any static server in `web/`). Live site:
+<https://casa-3d-dusky.vercel.app> (Vercel project `casa-3d`, team
+`bondor-ricardo-filipe-s-projects`). No build step, no bundler; three.js 0.170 is loaded
+through an import map from jsDelivr.
 
 - **Inspecție** (default): click any object for an info panel and dimensions, hover outline,
   Shift+click multi-select, double-click focus. Dimension modes: selected / all walls / off;
