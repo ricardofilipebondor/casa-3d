@@ -1,5 +1,19 @@
 # Changes
 
+## Viewer: walk comfort and doors
+
+- Walk camera: the eye height is now smoothed (exponential, 16/s) instead of copying the
+  capsule top every frame, which removes the vertical scrape when the capsule climbs the
+  entrance steps and stair ramps. Measured vertical step per frame dropped from ~0.09 m to
+  ~0.02 m at 100 ms sampling.
+- Field of view set to 50° in both inspect and walk (previously 55° desktop / 70° touch),
+  closer to human vision.
+- New `web/src/doors.js`: each exported `DOOR_*` leaf is re-parented to a hinge pivot and
+  swings 100° inward. It starts opening when the walk camera is within 1.7 m, closes beyond
+  2.5 m, and stays closed outside walk mode. Door leaves were removed from the collision
+  octree, so the doorway is passable; frames and walls still collide.
+- `tests/web-smoke.cjs` now checks the door list, opening angle and closing behaviour.
+
 ## Blender model (`build_house.py`)
 
 - Walls and openings are no longer merged into seven meshes. Each wall is its own object

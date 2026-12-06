@@ -76,7 +76,9 @@ export async function loadHouse(scene, renderer, onProgress = () => {}) {
     });
     if (ramp) o.visible = false;
     o.castShadow = o.receiveShadow = !ramp && k !== 'Etichete';
-    const walkThrough = o.name.startsWith('Usi_') || o.name === 'Scara';
+    // door leaves are animated by doors.js, so they must not enter the collision octree
+    const walkThrough = o.name.startsWith('Usi_') || o.name.startsWith('Usa_') ||
+      o.userData.meta?.id?.startsWith('DOOR_') || o.name === 'Scara';
     if ((STRUCTURE.has(k) && !walkThrough) || ramp) {
       const c = o.clone();
       c.matrixAutoUpdate = false;

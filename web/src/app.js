@@ -8,6 +8,7 @@ import { createDims } from './dims.js';
 import { createInspect } from './inspect.js';
 import { createRooms } from './rooms.js';
 import { createMeasure } from './measure.js';
+import { createDoors } from './doors.js';
 import { UNITS, getUnit, setUnit, fmtLen } from './units.js';
 
 const $ = id => document.getElementById(id);
@@ -29,7 +30,7 @@ renderer.domElement.after(labelRenderer.domElement);
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0xbfd0e4);
-const persp = new THREE.PerspectiveCamera(TOUCH ? 70 : 55, innerWidth / innerHeight, 0.05, 500);
+const persp = new THREE.PerspectiveCamera(50, innerWidth / innerHeight, 0.05, 500);
 persp.rotation.order = 'YXZ';
 const ortho = new THREE.OrthographicCamera(-10, 10, 10, -10, 0.05, 500);
 let orthoOn = false;
@@ -62,7 +63,7 @@ orbit.maxDistance = 140;
 orbit.maxPolarAngle = Math.PI * 0.495;
 orbit.target.set(9, 1.4, 5);
 
-let dims = null, rooms = null, inspect = null, measure = null, player = null;
+let dims = null, rooms = null, inspect = null, measure = null, player = null, doors = null;
 let mode = 'inspect';
 let dimMode = 'selected';
 let overlay = true;
@@ -82,6 +83,7 @@ loadHouse(scene, renderer, pct => { if (bar) bar.style.width = pct + '%'; }).the
   });
   inspect = createInspect(S, { onSelection });
   player = createPlayer(S);
+  doors = createDoors(S);
 
   buildLayerUI();
   rooms.buildList($('rooms'));
@@ -475,6 +477,7 @@ renderer.setAnimationLoop(() => {
       syncOrtho();
     }
   }
+  doors?.update(dt, S.camera, mode === 'walk');
   renderer.render(scene, S.camera);
   const showLabels = (dims?.count || 0) > 0 || measure?.hasMarks || rooms?.selected;
   if (showLabels) {
@@ -499,6 +502,7 @@ window.__casa = {
   S, orbit, get mode() { return mode; }, setMode,
   get player() { return player; }, get inspect() { return inspect; },
   get dims() { return dims; }, get rooms() { return rooms; }, get measure() { return measure; },
+  get doors() { return doors; },
   frameHouse, setOrtho, setUnit, getUnit,
   get orthoOn() { return orthoOn; },
   get camera() { return S.camera; },

@@ -11,7 +11,7 @@ export function createPlayer(S) {
   const vel = new THREE.Vector3(), tmp = new THREE.Vector3();
   const fwd = new THREE.Vector3(), right = new THREE.Vector3();
   const input = { x: 0, z: 0, run: false };
-  let onFloor = false, yaw = 0, pitch = 0, floorTimer = 0;
+  let onFloor = false, yaw = 0, pitch = 0, floorTimer = 0, camY = null;
 
   const camera = S.camera;
   camera.rotation.order = 'YXZ';
@@ -28,7 +28,8 @@ export function createPlayer(S) {
     player.end.set(SPAWN.x, SPAWN.y + EYE - 0.05, SPAWN.z);
     vel.set(0, 0, 0);
     setLook(0, 0);   // facing -Z = towards the house
-    camera.position.copy(player.end).y += 0.05;
+    camY = player.end.y + 0.05;
+    camera.position.set(player.end.x, camY, player.end.z);
   }
 
   function collide(dt) {
@@ -77,7 +78,12 @@ export function createPlayer(S) {
     }
     player.translate(move);
     collide(dt);
-    camera.position.copy(player.end).y += 0.05;
+    // smooth the eye height: the capsule climbs steps and ramps in discrete pushes,
+    // which reads as a jarring vertical scrape if copied straight into the camera
+    const targetY = player.end.y + 0.05;
+    if (camY == null) camY = targetY;
+    camY += (targetY - camY) * (1 - Math.exp(-16 * dt));
+    camera.position.set(player.end.x, camY, player.end.z);
     if (player.start.y < -20) reset();
   }
 

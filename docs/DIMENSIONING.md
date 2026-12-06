@@ -44,6 +44,7 @@ dimension set and the open room panel.
 | units | `U` | buttons |
 | orthographic / perspective | `O` | „Ortogonal” |
 | fullscreen | – | „Ecran complet” |
+| open doors | automatic within 1.7 m in walk mode | automatic |
 
 Dimension display mode: **Selectat** (only the selection), **Toți pereții** (all 82 wall
 dimensions: length and thickness for every visible wall), **Fără**. `Shift+click` builds a

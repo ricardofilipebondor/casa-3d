@@ -64,6 +64,10 @@ Nothing here is presented as verified on site. The plans are pixel traces, not a
 - Switching to orthographic and back discards the orthographic zoom level.
 - Walk mode intentionally clears dimension and room overlays; a user who toggles walk by
   mistake loses the selection.
+- Door leaves swing on an assumed hinge: the hinge is placed on the `p1` side of the parent
+  wall and the leaf is always rotated towards the house interior. Double doors open as two
+  leaves. The export has no hinge/handing data, so a leaf that should open the other way, or
+  into a wall, is a plausible mismatch that has not been checked on site.
 - Procedural web textures approximate the Blender node materials; they are not identical.
 - The `Tencuiala` layer has no objects of its own (it switches the interior plaster
   material colour) – pre-existing behaviour.

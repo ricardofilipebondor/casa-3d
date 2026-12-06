@@ -205,7 +205,7 @@ export function createDims(S) {
   // Sizes come from the real DOM once a label has been laid out; until then an
   // estimate from the character count is used.
   const _v = new THREE.Vector3();
-  const GAP = 4;
+  const GAP = 6;
   function updateVisibility(camera) {
     const el = S.renderer.domElement;
     const w = el.clientWidth || innerWidth, h = el.clientHeight || innerHeight;

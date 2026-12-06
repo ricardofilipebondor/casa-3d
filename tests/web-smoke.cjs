@@ -109,6 +109,8 @@ const visible = () => [...document.querySelectorAll('.dim-label')]
     visible: [...document.querySelectorAll('.dim-label')].filter(e => getComputedStyle(e).display !== 'none').length,
   }));
   if (walk.mode !== 'walk') throw new Error('walk mode failed');
+  const fov = await page.evaluate(() => __casa.S.persp.fov);
+  if (fov !== 50) throw new Error('expected 50 degree field of view, got ' + fov);
   const before = await page.evaluate(() => __casa.S.persp.position.toArray());
   await page.keyboard.down('KeyW');
   await page.waitForTimeout(700);
@@ -117,6 +119,22 @@ const visible = () => [...document.querySelectorAll('.dim-label')]
   const moved = Math.hypot(after[0] - before[0], after[2] - before[2]);
   if (moved < 0.02) throw new Error('walk did not move');
   await page.screenshot({ path: path.join(OUT, 'web-walk.png') });
+
+  // doors: leaves exist, swing open near the camera and close again when it leaves
+  const doorTest = await page.evaluate(() => {
+    const doors = __casa.doors.list;
+    if (!doors.length) return { count: 0 };
+    const d = doors[0];
+    __casa.camera.position.set(d.centre.x, 1.6, d.centre.z + 0.9);
+    for (let i = 0; i < 25; i++) __casa.doors.update(0.05, __casa.camera, true);
+    const opened = d.pivot.rotation.y;
+    __casa.camera.position.set(d.centre.x, 1.6, d.centre.z + 9);
+    for (let i = 0; i < 40; i++) __casa.doors.update(0.05, __casa.camera, true);
+    return { count: doors.length, opened: +opened.toFixed(3), closed: +d.pivot.rotation.y.toFixed(3) };
+  });
+  if (doorTest.count < 5 || Math.abs(doorTest.opened) < 1 || Math.abs(doorTest.closed) > 0.01) {
+    throw new Error('door animation failed ' + JSON.stringify(doorTest));
+  }
   // free the desktop WebGL context before opening the mobile one (headless Chromium
   // refuses to keep several large contexts alive at once)
   await page.close();
@@ -171,6 +189,6 @@ const visible = () => [...document.querySelectorAll('.dim-label')]
 
   if (errors.length || mobErrors.length) throw new Error('console errors ' + JSON.stringify({ errors, mobErrors }));
 
-  console.log(JSON.stringify({ base, wall, total, ortho, layerDims, measured, perf, walk, moved: +moved.toFixed(3), layout, smallLayout, errors, mobErrors }, null, 1));
+  console.log(JSON.stringify({ base, wall, total, ortho, layerDims, measured, perf, walk, fov, moved: +moved.toFixed(3), doorTest, layout, smallLayout, errors, mobErrors }, null, 1));
   await browser.close();
 })().catch(e => { console.error(e); process.exit(1); });

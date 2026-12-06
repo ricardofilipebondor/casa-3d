@@ -50,7 +50,8 @@ No build step, no bundler; three.js 0.170 is loaded through an import map from j
 - **Camere**: rooms derived from the wall-centreline planar graph, with area, perimeter,
   clear height, volume, walls and openings. Differences against the plan labels are shown.
 - **Plimbare**: first-person walkthrough preserved (collision, stairs, touch joystick,
-  pointer lock). Dimensions are cleared on entry so the walk stays clean.
+  pointer lock, 50° field of view). Dimensions are cleared on entry so the walk stays clean;
+  door leaves swing open automatically within 1.7 m and close again once you walk away.
 - **Măsurători**: surface width × height (`C` / right click) and two-point distance (`M`).
 
 Keys: `C` surface dimension, `M` measure, `X` clear measurements, `R` reset, `U` units,
@@ -67,8 +68,8 @@ node tests/web-smoke.cjs
 ```
 
 The smoke test checks model/meta loading, selection, dimension labels, unit switching,
-room panel, orthographic camera, measure mode, walk movement, mobile layout and console
-errors. Screenshots go to `randari/web-*.png`.
+room panel, orthographic camera, measure mode, walk movement, automatic door swing, mobile
+layout and console errors. Screenshots go to `randari/web-*.png`.
 
 ## Accuracy
 
