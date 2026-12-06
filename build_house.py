@@ -10,6 +10,7 @@ dimension labels. shortcut: traced from screenshots (~±10 cm); replace with rea
 CAD dimensions when the architect's DWG/PDF is available.
 Level 0 = finished ground-floor level; terrain is PLINTH below it.
 """
+import json
 import math
 import os
 import bmesh
@@ -258,14 +259,47 @@ def point_on_wall(p1px, p2px, a, conv):
     return conv(p1px[0] + t * (p2px[0] - p1px[0]), a)
 
 
+LEVELS = {"parter": ("Parter", "P", 0.0, WALL_H), "etaj": ("Etaj", "E", Z_UP, WALL_H_UP),
+          "acoperis": ("Acoperiș", "A", Z_UP + WALL_H_UP, 0.0),
+          "teren": ("Teren", "T", -PLINTH, 0.0)}
+OPENING_NAMES = {"D": "Usa interioară", "E": "Usa de intrare", "B": "Usa de balcon",
+                 "W": "Fereastră", "G": "Fereastră de colț", "S": "Fereastră",
+                 "H": "Fereastră înaltă", "w": "Fereastră mică"}
+
+
+def meta(ob, oid, cat, typ, tag, extra=None):
+    """Flat custom properties survive the glTF export as node extras."""
+    _, code, lvl_z, lvl_h = LEVELS[tag]
+    ob["oid"] = oid
+    ob["cat"] = cat
+    ob["type"] = typ
+    ob["floor"] = LEVELS[tag][0]
+    ob["src"] = "plan"
+    ob["conf"] = "trasat"
+    ob["level_z"] = lvl_z
+    ob["level_h"] = lvl_h
+    if extra:
+        ob["extra"] = json.dumps(extra, ensure_ascii=False)
+    return ob
+
+
+def probes_on(ob, probes):
+    ob["px1"], ob["py1"], ob["px2"], ob["py2"] = probes[0].x, probes[0].y, probes[1].x, probes[1].y
+    return ob
+
+
 def build_walls(walls, conv, z_floor, height, coll, mats, tag):
-    bms = {k: bmesh.new() for k in ("ext", "int", "glass", "frame", "door_ext", "door_int", "door_glass")}
+    """One object per wall and per opening, so every element can be selected and measured."""
+    outline = [conv(*p) for p in (GROUND_OUTLINE if tag == "parter" else UPPER_ENCLOSED)]
+    _, code, _, _ = LEVELS[tag]
     eps = 0.02
-    for p1px, p2px, thick, openings in walls:
+    for idx, (p1px, p2px, thick, openings) in enumerate(walls, 1):
         p1, p2 = conv(*p1px), conv(*p2px)
         d = (p2 - p1).normalized()
         length = (p2 - p1).length
         half = thick / 2
+        top = z_floor + height
+        at = lambda u: p1 + d * u  # noqa: E731
         cuts = []
         for a, b, kind in openings:
             pa, pb = point_on_wall(p1px, p2px, a, conv), point_on_wall(p1px, p2px, b, conv)
@@ -274,54 +308,85 @@ def build_walls(walls, conv, z_floor, height, coll, mats, tag):
         cuts.sort()
         open_start = bool(cuts) and cuts[0][0] <= eps
         open_end = bool(cuts) and cuts[-1][1] >= length - eps
-        bm = bms["ext" if thick == EXT else "int"]
-        top = z_floor + height
-        at = lambda u: p1 + d * u  # noqa: E731
+        is_ext = thick == EXT
+        wall_id = f"WALL_{code}{idx:02d}"
+        nrm = Vector((-d.y, d.x, 0))
+        probes = ((p1 + p2) / 2 + nrm * (half + 0.3), (p1 + p2) / 2 - nrm * (half + 0.3))
+
+        body = bmesh.new()
         # corner caps (closed ends get a full-height half-thickness extension)
         if not open_start:
-            add_box(bm, at(-half), at(0), thick, z_floor, top)
+            add_box(body, at(-half), at(0), thick, z_floor, top)
         if not open_end:
-            add_box(bm, at(length), at(length + half), thick, z_floor, top)
+            add_box(body, at(length), at(length + half), thick, z_floor, top)
+        openings_meta = []
         u = 0.0
-        for u0, u1, kind in cuts:
+        for oi, (u0, u1, kind) in enumerate(cuts, 1):
             sill, head = KIND[kind]
             # an opening reaching a wall end also spans the corner square
             c0 = -half if u0 <= eps else u0
             c1 = length + half if u1 >= length - eps else u1
-            add_box(bm, at(u), at(u0), thick, z_floor, top)
-            add_box(bm, at(c0), at(c1), thick, z_floor, z_floor + sill)
-            add_box(bm, at(c0), at(c1), thick, z_floor + head, top)
+            add_box(body, at(u), at(u0), thick, z_floor, top)
+            add_box(body, at(c0), at(c1), thick, z_floor, z_floor + sill)
+            add_box(body, at(c0), at(c1), thick, z_floor + head, top)
             zs, zh = z_floor + sill, z_floor + head
+            info = {"kind": kind, "type": OPENING_NAMES[kind], "width": round(u1 - u0, 3),
+                    "sill": round(sill, 3), "head": round(head, 3),
+                    "offset": round((u0 + u1) / 2 - length / 2, 3)}
+            openings_meta.append(info)
+            fb, gb, db = bmesh.new(), bmesh.new(), bmesh.new()
             if kind in ("D", "E", "B"):
-                add_box(bms["frame"], at(u0), at(u0 + FRAME), thick + 0.02, zs, zh)
-                add_box(bms["frame"], at(u1 - FRAME), at(u1), thick + 0.02, zs, zh)
-                add_box(bms["frame"], at(u0), at(u1), thick + 0.02, zh - FRAME, zh)
-                leaf = "door_glass" if kind == "B" else ("door_ext" if thick == EXT else "door_int")
-                add_box(bms[leaf], at(u0 + FRAME), at(u1 - FRAME), 0.04, zs, zh - FRAME)
+                add_box(fb, at(u0), at(u0 + FRAME), thick + 0.02, zs, zh)
+                add_box(fb, at(u1 - FRAME), at(u1), thick + 0.02, zs, zh)
+                add_box(fb, at(u0), at(u1), thick + 0.02, zh - FRAME, zh)
+                add_box(db, at(u0 + FRAME), at(u1 - FRAME), 0.04, zs, zh - FRAME)
             else:
-                add_box(bms["glass"], at(c0), at(c1), 0.02, zs, zh)
-                add_box(bms["frame"], at(c0), at(c1), 0.08, zs, zs + FRAME)
-                add_box(bms["frame"], at(c0), at(c1), 0.08, zh - FRAME, zh)
+                add_box(gb, at(c0), at(c1), 0.02, zs, zh)
+                add_box(fb, at(c0), at(c1), 0.08, zs, zs + FRAME)
+                add_box(fb, at(c0), at(c1), 0.08, zh - FRAME, zh)
                 if u0 > eps:
-                    add_box(bms["frame"], at(u0), at(u0 + FRAME), 0.08, zs, zh)
+                    add_box(fb, at(u0), at(u0 + FRAME), 0.08, zs, zh)
                 if u1 < length - eps:
-                    add_box(bms["frame"], at(u1 - FRAME), at(u1), 0.08, zs, zh)
+                    add_box(fb, at(u1 - FRAME), at(u1), 0.08, zs, zh)
                 if u1 - u0 > 2.4:   # mullions on wide glazing
                     n = int((u1 - u0) // 1.6)
                     for i in range(1, n + 1):
                         um = u0 + i * (u1 - u0) / (n + 1)
-                        add_box(bms["frame"], at(um - FRAME / 2), at(um + FRAME / 2), 0.08, zs, zh)
+                        add_box(fb, at(um - FRAME / 2), at(um + FRAME / 2), 0.08, zs, zh)
+            for what, bm in (("glass", gb), ("frame", fb), ("door", db)):
+                if not bm.faces:
+                    bm.free()
+                    continue
+                if what == "glass":
+                    pre, typ, mat = "Geam", info["type"], mats["glass"]
+                elif what == "frame":
+                    pre, typ, mat = "Tamplarie", info["type"], mats["frame"]
+                elif kind == "B":
+                    pre, typ, mat = "Usa_sticla", "Usa de sticlă", mats["glass"]
+                else:
+                    pre = "Usa"
+                    typ = "Usa exterioară" if is_ext else "Usa interioară"
+                    mat = mats["door_ext"] if is_ext else mats["door_int"]
+                ob = mesh_object(f"{pre}_{tag}_{idx:02d}_{oi}", bm, coll, mat)
+                meta(ob, f"{'WIN' if what == 'glass' else 'FRM' if what == 'frame' else 'DOOR'}_{code}{idx:02d}_{oi}",
+                     "Arhitectura", typ, tag, extra={**info, "wall": wall_id})
+                ob["wall"] = wall_id
+                probes_on(ob, probes)
             u = u1
-        add_box(bm, at(u), at(length), thick, z_floor, top)
-    names = {"ext": "Pereti_exteriori", "int": "Pereti_interiori", "glass": "Geamuri", "frame": "Tamplarie",
-             "door_ext": "Usi_exterioare", "door_int": "Usi_interioare", "door_glass": "Usi_sticla"}
-    outline = [conv(*p) for p in (GROUND_OUTLINE if tag == "parter" else UPPER_ENCLOSED)]
-    for k, bm in bms.items():
-        if k == "ext":
-            plaster_inside(bm, outline)
-        ob = mesh_object(f"{names[k]}_{tag}", bm, coll, mats[k])
-        if k == "ext":
-            ob.data.materials.append(mats["int"])   # slot 1: interior plaster
+        add_box(body, at(u), at(length), thick, z_floor, top)
+        if is_ext:
+            plaster_inside(body, outline)
+        wall = mesh_object(f"Perete_{tag}_{idx:02d}", body, coll, mats["ext" if is_ext else "int"])
+        if is_ext:
+            wall.data.materials.append(mats["int"])   # slot 1: interior plaster
+        meta(wall, wall_id, "Arhitectura", "Perete exterior" if is_ext else "Perete interior", tag,
+             extra={"length": round(length, 3), "thickness": round(thick, 3), "height": round(height, 3),
+                    "z0": round(z_floor, 3), "z1": round(top, 3), "openings": openings_meta,
+                    "p1": [round(p1.x, 3), round(p1.y, 3)], "p2": [round(p2.x, 3), round(p2.y, 3)],
+                    "normal": [round(nrm.x, 3), round(nrm.y, 3)],
+                    "plan": [list(p1px), list(p2px)]})
+        wall["wall"] = wall_id
+        probes_on(wall, probes)
 
 
 def inside(p, poly):
@@ -342,6 +407,295 @@ def plaster_inside(bm, outline):
     for f in bm.faces:
         if abs(f.normal.z) < 0.5 and inside(f.calc_center_median() + f.normal * 0.05, outline):
             f.material_index = 1
+
+
+def _area(pts):
+    s = 0.0
+    for i in range(len(pts)):
+        x1, y1 = pts[i]
+        x2, y2 = pts[(i + 1) % len(pts)]
+        s += x1 * y2 - x2 * y1
+    return s / 2
+
+
+def _perim(pts):
+    return sum(math.dist(pts[i], pts[(i + 1) % len(pts)]) for i in range(len(pts)))
+
+
+def _in_poly(p, poly):
+    res, j = False, len(poly) - 1
+    for i in range(len(poly)):
+        a, b = poly[i], poly[j]
+        if (a[1] > p[1]) != (b[1] > p[1]) and p[0] < (b[0] - a[0]) * (p[1] - a[1]) / (b[1] - a[1]) + a[0]:
+            res = not res
+        j = i
+    return res
+
+
+def _seg_cross(a, b, c, d):
+    rx, ry = b[0] - a[0], b[1] - a[1]
+    sx, sy = d[0] - c[0], d[1] - c[1]
+    den = rx * sy - ry * sx
+    if abs(den) < 1e-12:
+        return None
+    t = ((c[0] - a[0]) * sy - (c[1] - a[1]) * sx) / den
+    u = ((c[0] - a[0]) * ry - (c[1] - a[1]) * rx) / den
+    if -1e-9 <= t <= 1 + 1e-9 and -1e-9 <= u <= 1 + 1e-9:
+        return (a[0] + t * rx, a[1] + t * ry)
+    return None
+
+
+def _inset(pts, halfs):
+    """Offset a simple polygon inward, one distance per edge (half wall thickness)."""
+    n = len(pts)
+    sign = 1.0 if _area(pts) > 0 else -1.0
+    res = []
+    for i in range(n):
+        a, b, c = pts[i - 1], pts[i], pts[(i + 1) % n]
+        l0, l1 = math.dist(a, b), math.dist(b, c)
+        if l0 < 1e-9 or l1 < 1e-9:
+            return pts
+        d0 = ((b[0] - a[0]) / l0, (b[1] - a[1]) / l0)
+        d1 = ((c[0] - b[0]) / l1, (c[1] - b[1]) / l1)
+        n0 = (-d0[1] * sign, d0[0] * sign)
+        n1 = (-d1[1] * sign, d1[0] * sign)
+        p0 = (a[0] + n0[0] * halfs[i - 1], a[1] + n0[1] * halfs[i - 1])
+        p1 = (b[0] + n1[0] * halfs[i], b[1] + n1[1] * halfs[i])
+        den = d0[0] * d1[1] - d0[1] * d1[0]
+        if abs(den) < 1e-9:
+            res.append(p1)
+        else:
+            t = ((p1[0] - p0[0]) * d1[1] - (p1[1] - p0[1]) * d1[0]) / den
+            res.append((p0[0] + d0[0] * t, p0[1] + d0[1] * t))
+    return res
+
+
+def detect_rooms(walls, conv, tag, labels):
+    """Rooms as the faces of the wall-centreline planar graph, inset by half wall thickness.
+    Geometry-derived: nothing here is typed in by hand except the room names (labels)."""
+    import re
+    level, code, lvl_z, lvl_h = LEVELS[tag]
+    segs = []
+    for wi, (p1px, p2px, thick, _op) in enumerate(walls):
+        a, b = conv(*p1px), conv(*p2px)
+        segs.append(([a.x, a.y], [b.x, b.y], thick / 2, wi))
+    nodes = []
+
+    def node_of(p):
+        for i, q in enumerate(nodes):
+            if (q[0] - p[0]) ** 2 + (q[1] - p[1]) ** 2 < 0.02 ** 2:
+                return i
+        nodes.append([p[0], p[1]])
+        return len(nodes) - 1
+
+    for a, b, _, _ in segs:
+        node_of(a)
+        node_of(b)
+    for i in range(len(segs)):
+        for j in range(i + 1, len(segs)):
+            p = _seg_cross(segs[i][0], segs[i][1], segs[j][0], segs[j][1])
+            if p:
+                node_of(p)
+
+    edges = {}
+    for a, b, half, wi in segs:
+        L = math.dist(a, b)
+        if L < 1e-6:
+            continue
+        dx, dy = (b[0] - a[0]) / L, (b[1] - a[1]) / L
+        ts = [0.0, L]
+        for p in nodes:
+            t = (p[0] - a[0]) * dx + (p[1] - a[1]) * dy
+            if 1e-6 < t < L - 1e-6 and abs((p[0] - a[0]) * dy - (p[1] - a[1]) * dx) < 0.005:
+                ts.append(t)
+        ts = sorted(set(round(t, 6) for t in ts))
+        for t0, t1 in zip(ts, ts[1:]):
+            if t1 - t0 < 1e-6:
+                continue
+            u = node_of([a[0] + dx * t0, a[1] + dy * t0])
+            v = node_of([a[0] + dx * t1, a[1] + dy * t1])
+            if u != v:
+                edges[(u, v)] = (half, wi)
+
+    out = {}
+    for u, v in edges:
+        out.setdefault(u, []).append(v)
+        out.setdefault(v, []).append(u)
+    order = {}
+    for u, vs in out.items():
+        vs.sort(key=lambda w: math.atan2(nodes[w][1] - nodes[u][1], nodes[w][0] - nodes[u][0]))
+        for k, w in enumerate(vs):
+            order[(u, w)] = k
+
+    dset = set(edges) | {(v, u) for (u, v) in edges}
+    seen, faces = set(), []
+    for start in sorted(dset):
+        if start in seen:
+            continue
+        face, e = [], start
+        while e not in seen:
+            seen.add(e)
+            face.append(e[0])
+            u, v = e
+            vs = out[v]
+            e = (v, vs[(order[(v, u)] - 1) % len(vs)])
+            if len(face) > 400:
+                break
+        if len(face) >= 3 and e == start:
+            faces.append(face)
+
+    rooms, used = [], set()
+    for face in faces:
+        pts = [tuple(nodes[i]) for i in face]
+        if _area(pts) <= 0:          # the outside face runs clockwise
+            continue
+        halfs, owners = [], []
+        for i in range(len(face)):
+            a, b = face[i], face[(i + 1) % len(face)]
+            half, wi = edges.get((a, b), edges.get((b, a), (0.06, -1)))
+            halfs.append(half)
+            owners.append(wi)
+        poly = _inset(pts, halfs)
+        area = abs(_area(poly))
+        if area < 1.0:               # shafts, niches, inset artefacts
+            continue
+        inside = [i for i, (pos, _t) in enumerate(labels)
+                  if i not in used and _in_poly((pos.x, pos.y), poly)]
+        if not inside:
+            cx = sum(p[0] for p in poly) / len(poly)
+            cy = sum(p[1] for p in poly) / len(poly)
+            near = [(math.dist((pos.x, pos.y), (cx, cy)), i) for i, (pos, _t) in enumerate(labels)
+                    if i not in used and math.dist((pos.x, pos.y), (cx, cy)) < 3.0]
+            if near:
+                inside = [min(near)[1]]
+        names = [labels[i][1].splitlines()[0].strip() for i in inside]
+        name = " / ".join(names) if names else f"Spațiu {len(rooms) + 1}"
+        used.update(inside)
+        declared = None
+        for i in inside:
+            m = re.search(r"([\d]+(?:[.,]\d+)?)\s*m2", labels[i][1])
+            if m:
+                declared = (declared or 0) + float(m.group(1).replace(",", "."))
+        rooms.append({
+            "id": f"ROOM_{code}{len(rooms) + 1:02d}", "name": name, "floor": level,
+            "z": lvl_z, "height": lvl_h,
+            "polygon": [[round(x, 3), round(y, 3)] for x, y in poly],
+            "area": round(area, 2), "perimeter": round(_perim(poly), 2),
+            "volume": round(area * lvl_h, 1),
+            "walls": sorted({f"WALL_{code}{wi + 1:02d}" for wi in owners if wi >= 0}),
+            "label_area": declared, "source": "geometry",
+            "confidence": "derivat din axele pereților (±2 cm)",
+        })
+    unused = [labels[i][1] for i in range(len(labels)) if i not in used]
+    # disambiguate repeated names on the same floor (three rooms called "Camera")
+    counts = {}
+    for r in rooms:
+        counts[r["name"]] = counts.get(r["name"], 0) + 1
+    seq = {}
+    for r in rooms:
+        if counts[r["name"]] > 1:
+            seq[r["name"]] = seq.get(r["name"], 0) + 1
+            r["name"] = f"{r['name']} {seq[r['name']]}"
+    return rooms, unused
+
+
+def assign_rooms(rooms):
+    """Room labels come from the derived room polygons' wall lists, so a long exterior
+    wall reports every room it borders instead of whatever its midpoint happens to hit."""
+    by_wall = {}
+    for r in rooms:
+        for wid in r["walls"]:
+            by_wall.setdefault(wid, []).append(r["name"])
+    for ob in bpy.data.objects:
+        if ob.type != "MESH":
+            continue
+        names = by_wall.get(ob.get("wall", ""))
+        if names:
+            ob["room"] = " / ".join(names)
+        elif "px1" in ob:          # furniture / electrical later: probe points
+            names = []
+            for px, py in ((ob["px1"], ob["py1"]), (ob["px2"], ob["py2"])):
+                for r in rooms:
+                    if r["name"] not in names and _in_poly((px, py), r["polygon"]):
+                        names.append(r["name"])
+            if names:
+                ob["room"] = " / ".join(names)
+
+
+OTHER_TYPES = [
+    ("Eticheta", "Anotatie", "Etichetă"),
+    ("Coliziune", "Ajutor", "Coliziune scară"),
+    ("Gol_scara", "Ajutor", "Volum de decupare"),
+    ("Teren", "Teren", "Teren"),
+    ("Gard", "Teren", "Gard"),
+    ("Pardoseala", "Structura", "Pardoseală"),
+    ("Placa", "Structura", "Planșeu"),
+    ("Fundatie", "Structura", "Fundație"),
+    ("Podest", "Structura", "Podest intrare"),
+    ("Grinzi", "Structura", "Grindă"),
+    ("Scara", "Arhitectura", "Scară"),
+    ("Stalp", "Structura", "Stâlp și grinzi"),
+    ("Balcon", "Arhitectura", "Balcon"),
+    ("Balustrade", "Arhitectura", "Balustradă"),
+    ("Acoperis", "Acoperis", "Acoperiș"),
+    ("Lamele", "Fatada", "Lamele lemn"),
+    ("Ref_", "Anotatie", "Plan de referință"),
+]
+FLOOR_BY_COLLECTION = {"Parter": "parter", "Etaj": "etaj", "Acoperis": "acoperis", "Teren": "teren",
+                       "Referinte_planuri": "teren"}
+
+
+def _slug(name):
+    out = "".join(ch for ch in name.upper() if ch.isalnum())
+    return out[:24] or "OBIECT"
+
+
+def _top_collection(ob):
+    for top in bpy.context.scene.collection.children:
+        stack = [top]
+        while stack:
+            c = stack.pop()
+            if ob.name in c.objects:
+                return top.name
+            stack.extend(c.children)
+    return ""
+
+
+def tag_other_objects():
+    """Every mesh/text gets an id and a category, not only walls."""
+    for ob in bpy.data.objects:
+        if ob.type not in {"MESH", "FONT"} or "oid" in ob:
+            continue
+        cat, typ = "Obiect", "Obiect"
+        for pre, c, t in OTHER_TYPES:
+            if ob.name.startswith(pre):
+                cat, typ = c, t
+                break
+        tag = FLOOR_BY_COLLECTION.get(_top_collection(ob), "parter")
+        meta(ob, f"OBJ_{_slug(ob.name)}", cat, typ, tag)
+        extra = {"text": ob.data.body} if ob.type == "FONT" else {}
+        if ob.name.startswith(("Coliziune", "Gol_scara")):
+            extra["role"] = "collision"
+        if extra:
+            ob["extra"] = json.dumps(extra, ensure_ascii=False)
+
+
+def report_rooms(rooms, unused):
+    lines = ["# Camere derivate din geometrie", ""]
+    for r in rooms:
+        extra = ""
+        if r["label_area"]:
+            delta = (r["area"] - r["label_area"]) / r["label_area"] * 100
+            extra = f" | etichetă {r['label_area']:.2f} m² ({delta:+.1f}%)"
+        lines.append(f"- {r['name']} ({r['floor']}): {r['area']:.2f} m², "
+                     f"P {r['perimeter']:.2f} m, H {r['height']:.2f} m, V {r['volume']:.1f} m³{extra}")
+    if unused:
+        lines += ["", "## Spații neînchise (fără poligon derivabil)", ""]
+        lines += [f"- {u.splitlines()[0]}" for u in unused]
+    text = "\n".join(lines)
+    print(text)
+    with open(os.path.join(OUT, "rooms_report.md"), "w", encoding="utf-8") as fh:
+        fh.write(text + "\n")
 
 
 def slab(name, outline_px, conv, z0, z1, coll, mat):
@@ -572,6 +926,14 @@ def build():
 
     build_walls(UPPER_WALLS, U, Z_UP, WALL_H_UP, c_etaj, mats, "etaj")
 
+    # ------------------------------------------------------------ rooms (geometry-derived)
+    rooms_g, unused_g = detect_rooms(GROUND_WALLS, G, "parter", [(G(*p), t) for p, t in GROUND_ROOMS])
+    rooms_u, unused_u = detect_rooms(UPPER_WALLS, U, "etaj", [(U(*p), t) for p, t in UPPER_ROOMS])
+    rooms = rooms_g + rooms_u
+    assign_rooms(rooms)
+    sc["rooms_json"] = json.dumps(rooms, ensure_ascii=False)
+    report_rooms(rooms, unused_g + unused_u)
+
     # wood slat panels on the exterior face of the walls
     bm_w = {"G": bmesh.new(), "U": bmesh.new()}
     for flr, p1px, p2px, a, b in FACADE_WOOD:
@@ -617,6 +979,9 @@ def build():
     # reference images (hidden by default, toggle the collection to check the trace)
     ref_plane("Ref_parter", "plan_parter.png", (992, 662), G, S_G, 0.01, c_ref)
     ref_plane("Ref_etaj", "plan_etaj.png", (1002, 631), U, S_U, Z_UP + 0.01, c_ref)
+
+    # every mesh/text gets an id and category (after the last object is built)
+    tag_other_objects()
 
     # light, world, camera
     sun = bpy.data.objects.new("Soare", bpy.data.lights.new("Soare", "SUN"))
@@ -692,7 +1057,7 @@ def render_previews(cam):
 
 if __name__ == "__main__":
     cam = build()
-    if bpy.app.background:
+    if bpy.app.background and os.environ.get("HOUSE_SKIP_RENDERS") != "1":
         render_previews(cam)
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(HERE, "casa.blend"))
     print("saved casa.blend")

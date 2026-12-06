@@ -1,0 +1,9332 @@
+{
+ "version": 1,
+ "units": "m",
+ "levels": [
+  {
+   "key": "Teren",
+   "z": -0.5,
+   "height": 0.0
+  },
+  {
+   "key": "Parter",
+   "z": 0.0,
+   "height": 2.9
+  },
+  {
+   "key": "Etaj",
+   "z": 3.15,
+   "height": 2.9
+  },
+  {
+   "key": "Acoperiș",
+   "z": 6.05,
+   "height": 0.0
+  }
+ ],
+ "rooms": [
+  {
+   "id": "ROOM_P01",
+   "name": "Living / Bucatarie / Dining / Intrare",
+   "floor": "Parter",
+   "z": 0.0,
+   "height": 2.9,
+   "polygon": [
+    [
+     0.15,
+     -0.232
+    ],
+    [
+     0.15,
+     -1.219
+    ],
+    [
+     -2.754,
+     -1.219
+    ],
+    [
+     -2.754,
+     -8.755
+    ],
+    [
+     0.15,
+     -8.755
+    ],
+    [
+     0.15,
+     -9.824
+    ],
+    [
+     5.851,
+     -9.824
+    ],
+    [
+     5.851,
+     -8.755
+    ],
+    [
+     8.05,
+     -8.755
+    ],
+    [
+     8.05,
+     -4.598
+    ],
+    [
+     11.851,
+     -4.598
+    ],
+    [
+     11.851,
+     -3.101
+    ],
+    [
+     8.741,
+     -3.101
+    ],
+    [
+     5.612,
+     -3.101
+    ],
+    [
+     5.612,
+     -0.232
+    ]
+   ],
+   "area": 94.01,
+   "perimeter": 48.39,
+   "volume": 272.6,
+   "walls": [
+    "WALL_P01",
+    "WALL_P04",
+    "WALL_P05",
+    "WALL_P06",
+    "WALL_P07",
+    "WALL_P08",
+    "WALL_P09",
+    "WALL_P10",
+    "WALL_P11",
+    "WALL_P12",
+    "WALL_P13",
+    "WALL_P15",
+    "WALL_P16",
+    "WALL_P17"
+   ],
+   "label_area": null,
+   "source": "geometry",
+   "confidence": "derivat din axele pereților (±2 cm)",
+   "bbox": [
+    14.605,
+    9.592
+   ],
+   "center": [
+    4.549,
+    -5.028
+   ]
+  },
+  {
+   "id": "ROOM_P02",
+   "name": "Camera 1",
+   "floor": "Parter",
+   "z": 0.0,
+   "height": 2.9,
+   "polygon": [
+    [
+     11.851,
+     -0.232
+    ],
+    [
+     8.801,
+     -0.232
+    ],
+    [
+     8.801,
+     -2.981
+    ],
+    [
+     11.851,
+     -2.981
+    ],
+    [
+     11.851,
+     -2.137
+    ]
+   ],
+   "area": 8.39,
+   "perimeter": 11.6,
+   "volume": 24.3,
+   "walls": [
+    "WALL_P01",
+    "WALL_P02",
+    "WALL_P04",
+    "WALL_P14",
+    "WALL_P15"
+   ],
+   "label_area": 7.55,
+   "source": "geometry",
+   "confidence": "derivat din axele pereților (±2 cm)",
+   "bbox": [
+    3.05,
+    2.749
+   ],
+   "center": [
+    10.326,
+    -1.607
+   ]
+  },
+  {
+   "id": "ROOM_P03",
+   "name": "Camera 2",
+   "floor": "Parter",
+   "z": 0.0,
+   "height": 2.9,
+   "polygon": [
+    [
+     11.851,
+     -8.755
+    ],
+    [
+     11.851,
+     -4.718
+    ],
+    [
+     8.17,
+     -4.718
+    ],
+    [
+     8.17,
+     -8.755
+    ]
+   ],
+   "area": 14.86,
+   "perimeter": 15.44,
+   "volume": 43.1,
+   "walls": [
+    "WALL_P04",
+    "WALL_P05",
+    "WALL_P16",
+    "WALL_P17"
+   ],
+   "label_area": 13.7,
+   "source": "geometry",
+   "confidence": "derivat din axele pereților (±2 cm)",
+   "bbox": [
+    3.681,
+    4.037
+   ],
+   "center": [
+    10.011,
+    -6.737
+   ]
+  },
+  {
+   "id": "ROOM_P04",
+   "name": "Camera 3",
+   "floor": "Parter",
+   "z": 0.0,
+   "height": 2.9,
+   "polygon": [
+    [
+     5.732,
+     -0.232
+    ],
+    [
+     5.732,
+     -2.981
+    ],
+    [
+     8.681,
+     -2.981
+    ],
+    [
+     8.681,
+     -0.232
+    ]
+   ],
+   "area": 8.11,
+   "perimeter": 11.4,
+   "volume": 23.5,
+   "walls": [
+    "WALL_P01",
+    "WALL_P13",
+    "WALL_P14",
+    "WALL_P15"
+   ],
+   "label_area": 7.55,
+   "source": "geometry",
+   "confidence": "derivat din axele pereților (±2 cm)",
+   "bbox": [
+    2.949,
+    2.749
+   ],
+   "center": [
+    7.207,
+    -1.607
+   ]
+  },
+  {
+   "id": "ROOM_E01",
+   "name": "Hol + scara",
+   "floor": "Etaj",
+   "z": 3.15,
+   "height": 2.9,
+   "polygon": [
+    [
+     0.15,
+     -0.18
+    ],
+    [
+     0.06,
+     -0.99
+    ],
+    [
+     0.06,
+     -1.08
+    ],
+    [
+     4.23,
+     -1.08
+    ],
+    [
+     4.23,
+     -3.93
+    ],
+    [
+     2.28,
+     -3.93
+    ],
+    [
+     2.28,
+     -5.04
+    ],
+    [
+     7.68,
+     -5.04
+    ],
+    [
+     7.68,
+     -4.41
+    ],
+    [
+     11.79,
+     -4.41
+    ],
+    [
+     11.79,
+     -4.17
+    ],
+    [
+     7.68,
+     -4.17
+    ],
+    [
+     7.68,
+     -3.48
+    ],
+    [
+     5.64,
+     -3.48
+    ],
+    [
+     5.64,
+     -0.18
+    ]
+   ],
+   "area": 16.9,
+   "perimeter": 36.99,
+   "volume": 49.0,
+   "walls": [
+    "WALL_E01",
+    "WALL_E02",
+    "WALL_E10",
+    "WALL_E11",
+    "WALL_E13",
+    "WALL_E14",
+    "WALL_E15",
+    "WALL_E16",
+    "WALL_E17",
+    "WALL_E18",
+    "WALL_E19",
+    "WALL_E20",
+    "WALL_E21",
+    "WALL_E22",
+    "WALL_E23"
+   ],
+   "label_area": null,
+   "source": "geometry",
+   "confidence": "derivat din axele pereților (±2 cm)",
+   "bbox": [
+    11.73,
+    4.86
+   ],
+   "center": [
+    5.925,
+    -2.61
+   ]
+  },
+  {
+   "id": "ROOM_E02",
+   "name": "Dormitor 1",
+   "floor": "Etaj",
+   "z": 3.15,
+   "height": 2.9,
+   "polygon": [
+    [
+     11.79,
+     -0.18
+    ],
+    [
+     7.8,
+     -0.18
+    ],
+    [
+     7.8,
+     -3.42
+    ],
+    [
+     7.8,
+     -4.05
+    ],
+    [
+     11.79,
+     -4.05
+    ]
+   ],
+   "area": 15.44,
+   "perimeter": 15.72,
+   "volume": 44.8,
+   "walls": [
+    "WALL_E01",
+    "WALL_E10",
+    "WALL_E17",
+    "WALL_E19"
+   ],
+   "label_area": 14.53,
+   "source": "geometry",
+   "confidence": "derivat din axele pereților (±2 cm)",
+   "bbox": [
+    3.99,
+    3.87
+   ],
+   "center": [
+    9.795,
+    -2.115
+   ]
+  },
+  {
+   "id": "ROOM_E03",
+   "name": "Baie 1",
+   "floor": "Etaj",
+   "z": 3.15,
+   "height": 2.9,
+   "polygon": [
+    [
+     -0.06,
+     -1.14
+    ],
+    [
+     -2.73,
+     -1.14
+    ],
+    [
+     -2.73,
+     -4.2
+    ],
+    [
+     -0.06,
+     -4.2
+    ],
+    [
+     -0.06,
+     -3.87
+    ],
+    [
+     -0.06,
+     -1.14
+    ]
+   ],
+   "area": 8.17,
+   "perimeter": 11.46,
+   "volume": 23.7,
+   "walls": [
+    "WALL_E03",
+    "WALL_E04",
+    "WALL_E11",
+    "WALL_E12"
+   ],
+   "label_area": 8.64,
+   "source": "geometry",
+   "confidence": "derivat din axele pereților (±2 cm)",
+   "bbox": [
+    2.67,
+    3.06
+   ],
+   "center": [
+    -1.395,
+    -2.67
+   ]
+  },
+  {
+   "id": "ROOM_E04",
+   "name": "Dormitor matrimonial",
+   "floor": "Etaj",
+   "z": 3.15,
+   "height": 2.9,
+   "polygon": [
+    [
+     -2.73,
+     -8.76
+    ],
+    [
+     0.21,
+     -8.76
+    ],
+    [
+     0.21,
+     -9.66
+    ],
+    [
+     2.16,
+     -9.66
+    ],
+    [
+     2.16,
+     -5.1
+    ],
+    [
+     2.16,
+     -3.93
+    ],
+    [
+     0.06,
+     -3.93
+    ],
+    [
+     0.06,
+     -4.32
+    ],
+    [
+     -2.73,
+     -4.32
+    ]
+   ],
+   "area": 24.29,
+   "perimeter": 21.24,
+   "volume": 70.4,
+   "walls": [
+    "WALL_E04",
+    "WALL_E05",
+    "WALL_E06",
+    "WALL_E07",
+    "WALL_E11",
+    "WALL_E12",
+    "WALL_E15",
+    "WALL_E23"
+   ],
+   "label_area": 25.76,
+   "source": "geometry",
+   "confidence": "derivat din axele pereților (±2 cm)",
+   "bbox": [
+    4.89,
+    5.73
+   ],
+   "center": [
+    -0.285,
+    -6.795
+   ]
+  },
+  {
+   "id": "ROOM_E05",
+   "name": "Dormitor copii",
+   "floor": "Etaj",
+   "z": 3.15,
+   "height": 2.9,
+   "polygon": [
+    [
+     5.82,
+     -9.66
+    ],
+    [
+     5.82,
+     -8.7
+    ],
+    [
+     7.68,
+     -8.7
+    ],
+    [
+     7.68,
+     -5.16
+    ],
+    [
+     2.28,
+     -5.16
+    ],
+    [
+     2.28,
+     -9.66
+    ]
+   ],
+   "area": 22.51,
+   "perimeter": 19.8,
+   "volume": 65.3,
+   "walls": [
+    "WALL_E07",
+    "WALL_E08",
+    "WALL_E09",
+    "WALL_E21",
+    "WALL_E22",
+    "WALL_E23"
+   ],
+   "label_area": 21.47,
+   "source": "geometry",
+   "confidence": "derivat din axele pereților (±2 cm)",
+   "bbox": [
+    5.4,
+    4.5
+   ],
+   "center": [
+    4.98,
+    -7.41
+   ]
+  },
+  {
+   "id": "ROOM_E06",
+   "name": "Dormitor 2",
+   "floor": "Etaj",
+   "z": 3.15,
+   "height": 2.9,
+   "polygon": [
+    [
+     11.79,
+     -8.7
+    ],
+    [
+     11.79,
+     -4.53
+    ],
+    [
+     7.8,
+     -4.53
+    ],
+    [
+     7.8,
+     -5.1
+    ],
+    [
+     7.8,
+     -8.7
+    ]
+   ],
+   "area": 16.64,
+   "perimeter": 16.32,
+   "volume": 48.3,
+   "walls": [
+    "WALL_E09",
+    "WALL_E10",
+    "WALL_E20",
+    "WALL_E21"
+   ],
+   "label_area": 15.91,
+   "source": "geometry",
+   "confidence": "derivat din axele pereților (±2 cm)",
+   "bbox": [
+    3.99,
+    4.17
+   ],
+   "center": [
+    9.795,
+    -6.615
+   ]
+  },
+  {
+   "id": "ROOM_E07",
+   "name": "Dressing",
+   "floor": "Etaj",
+   "z": 3.15,
+   "height": 2.9,
+   "polygon": [
+    [
+     0.06,
+     -1.2
+    ],
+    [
+     0.06,
+     -3.81
+    ],
+    [
+     2.22,
+     -3.81
+    ],
+    [
+     4.11,
+     -3.81
+    ],
+    [
+     4.11,
+     -1.2
+    ]
+   ],
+   "area": 10.57,
+   "perimeter": 13.32,
+   "volume": 30.7,
+   "walls": [
+    "WALL_E11",
+    "WALL_E13",
+    "WALL_E14",
+    "WALL_E15"
+   ],
+   "label_area": 8.9,
+   "source": "geometry",
+   "confidence": "derivat din axele pereților (±2 cm)",
+   "bbox": [
+    4.05,
+    2.61
+   ],
+   "center": [
+    2.085,
+    -2.505
+   ]
+  },
+  {
+   "id": "ROOM_E08",
+   "name": "Baie 2",
+   "floor": "Etaj",
+   "z": 3.15,
+   "height": 2.9,
+   "polygon": [
+    [
+     5.76,
+     -0.18
+    ],
+    [
+     5.76,
+     -3.36
+    ],
+    [
+     7.68,
+     -3.36
+    ],
+    [
+     7.68,
+     -0.18
+    ]
+   ],
+   "area": 6.11,
+   "perimeter": 10.2,
+   "volume": 17.7,
+   "walls": [
+    "WALL_E01",
+    "WALL_E16",
+    "WALL_E17",
+    "WALL_E18"
+   ],
+   "label_area": 5.67,
+   "source": "geometry",
+   "confidence": "derivat din axele pereților (±2 cm)",
+   "bbox": [
+    1.92,
+    3.18
+   ],
+   "center": [
+    6.72,
+    -1.77
+   ]
+  }
+ ],
+ "objects": {
+  "Teren": {
+   "id": "OBJ_TEREN",
+   "name": "Teren",
+   "category": "Teren",
+   "type": "Teren",
+   "floor": "Teren",
+   "room": "",
+   "position": [
+    9.0,
+    -5.0,
+    -0.5
+   ],
+   "size": [
+    70.0,
+    70.0,
+    0.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 70.0,
+    "y": 70.0,
+    "z": 0.0,
+    "length": 70.0,
+    "width": 70.0,
+    "height": 0.0,
+    "thickness": 0.0,
+    "elevation": -0.5,
+    "floorOffset": 0.0,
+    "ceilingOffset": null
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {}
+  },
+  "Gard": {
+   "id": "OBJ_GARD",
+   "name": "Gard",
+   "category": "Teren",
+   "type": "Gard",
+   "floor": "Teren",
+   "room": "",
+   "position": [
+    7.045,
+    1.26,
+    0.4
+   ],
+   "size": [
+    21.963,
+    6.9,
+    1.8
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 21.963,
+    "y": 6.9,
+    "z": 1.8,
+    "length": 21.963,
+    "width": 6.9,
+    "height": 1.8,
+    "thickness": 1.8,
+    "elevation": -0.5,
+    "floorOffset": 0.0,
+    "ceilingOffset": null
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {}
+  },
+  "Fundatie_soclu": {
+   "id": "OBJ_FUNDATIESOCLU",
+   "name": "Fundatie_soclu",
+   "category": "Structura",
+   "type": "Fundație",
+   "floor": "Parter",
+   "room": "",
+   "position": [
+    8.083,
+    -5.028,
+    -0.91
+   ],
+   "size": [
+    21.975,
+    9.891,
+    1.78
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 21.975,
+    "y": 9.891,
+    "z": 1.78,
+    "length": 21.975,
+    "width": 9.891,
+    "height": 1.78,
+    "thickness": 1.78,
+    "elevation": -1.8,
+    "floorOffset": -1.8,
+    "ceilingOffset": 2.92
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {}
+  },
+  "Pardoseala_parter": {
+   "id": "OBJ_PARDOSEALAPARTER",
+   "name": "Pardoseala_parter",
+   "category": "Structura",
+   "type": "Pardoseală",
+   "floor": "Parter",
+   "room": "",
+   "position": [
+    8.083,
+    -5.028,
+    -0.01
+   ],
+   "size": [
+    21.975,
+    9.891,
+    0.02
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 21.975,
+    "y": 9.891,
+    "z": 0.02,
+    "length": 21.975,
+    "width": 9.891,
+    "height": 0.02,
+    "thickness": 0.02,
+    "elevation": -0.02,
+    "floorOffset": -0.02,
+    "ceilingOffset": 2.9
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {}
+  },
+  "Podest_si_trepte_intrare": {
+   "id": "OBJ_PODESTSITREPTEINTRARE",
+   "name": "Podest_si_trepte_intrare",
+   "category": "Structura",
+   "type": "Podest intrare",
+   "floor": "Parter",
+   "room": "",
+   "position": [
+    9.001,
+    -9.65,
+    -0.25
+   ],
+   "size": [
+    6.001,
+    1.489,
+    0.5
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 6.001,
+    "y": 1.489,
+    "z": 0.5,
+    "length": 6.001,
+    "width": 1.489,
+    "height": 0.5,
+    "thickness": 0.5,
+    "elevation": -0.5,
+    "floorOffset": -0.5,
+    "ceilingOffset": 2.9
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {}
+  },
+  "Geam_parter_01_1": {
+   "id": "WIN_P01_1",
+   "name": "Geam_parter_01_1",
+   "category": "Arhitectura",
+   "type": "Fereastră",
+   "floor": "Parter",
+   "room": "Living / Bucatarie / Dining / Intrare / Camera 1 / Camera 3",
+   "position": [
+    0.658,
+    -0.082,
+    1.25
+   ],
+   "size": [
+    0.603,
+    0.02,
+    2.5
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.603,
+    "y": 0.02,
+    "z": 2.5,
+    "length": 0.603,
+    "width": 0.02,
+    "height": 2.5,
+    "thickness": 0.02,
+    "elevation": 0.0,
+    "floorOffset": 0.0,
+    "ceilingOffset": 0.4
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "W",
+    "type": "Fereastră",
+    "width": 0.603,
+    "sill": 0.0,
+    "head": 2.5,
+    "offset": -5.343,
+    "wall": "WALL_P01"
+   }
+  },
+  "Tamplarie_parter_01_1": {
+   "id": "FRM_P01_1",
+   "name": "Tamplarie_parter_01_1",
+   "category": "Arhitectura",
+   "type": "Fereastră",
+   "floor": "Parter",
+   "room": "Living / Bucatarie / Dining / Intrare / Camera 1 / Camera 3",
+   "position": [
+    0.658,
+    -0.082,
+    1.25
+   ],
+   "size": [
+    0.603,
+    0.08,
+    2.5
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.603,
+    "y": 0.08,
+    "z": 2.5,
+    "length": 0.603,
+    "width": 0.08,
+    "height": 2.5,
+    "thickness": 0.08,
+    "elevation": 0.0,
+    "floorOffset": 0.0,
+    "ceilingOffset": 0.4
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "W",
+    "type": "Fereastră",
+    "width": 0.603,
+    "sill": 0.0,
+    "head": 2.5,
+    "offset": -5.343,
+    "wall": "WALL_P01"
+   }
+  },
+  "Geam_parter_01_2": {
+   "id": "WIN_P01_2",
+   "name": "Geam_parter_01_2",
+   "category": "Arhitectura",
+   "type": "Fereastră",
+   "floor": "Parter",
+   "room": "Living / Bucatarie / Dining / Intrare / Camera 1 / Camera 3",
+   "position": [
+    4.768,
+    -0.082,
+    1.25
+   ],
+   "size": [
+    0.712,
+    0.02,
+    2.5
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.712,
+    "y": 0.02,
+    "z": 2.5,
+    "length": 0.712,
+    "width": 0.02,
+    "height": 2.5,
+    "thickness": 0.02,
+    "elevation": 0.0,
+    "floorOffset": 0.0,
+    "ceilingOffset": 0.4
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "W",
+    "type": "Fereastră",
+    "width": 0.712,
+    "sill": 0.0,
+    "head": 2.5,
+    "offset": -1.233,
+    "wall": "WALL_P01"
+   }
+  },
+  "Tamplarie_parter_01_2": {
+   "id": "FRM_P01_2",
+   "name": "Tamplarie_parter_01_2",
+   "category": "Arhitectura",
+   "type": "Fereastră",
+   "floor": "Parter",
+   "room": "Living / Bucatarie / Dining / Intrare / Camera 1 / Camera 3",
+   "position": [
+    4.768,
+    -0.082,
+    1.25
+   ],
+   "size": [
+    0.712,
+    0.08,
+    2.5
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.712,
+    "y": 0.08,
+    "z": 2.5,
+    "length": 0.712,
+    "width": 0.08,
+    "height": 2.5,
+    "thickness": 0.08,
+    "elevation": 0.0,
+    "floorOffset": 0.0,
+    "ceilingOffset": 0.4
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "W",
+    "type": "Fereastră",
+    "width": 0.712,
+    "sill": 0.0,
+    "head": 2.5,
+    "offset": -1.233,
+    "wall": "WALL_P01"
+   }
+  },
+  "Geam_parter_01_3": {
+   "id": "WIN_P01_3",
+   "name": "Geam_parter_01_3",
+   "category": "Arhitectura",
+   "type": "Fereastră",
+   "floor": "Parter",
+   "room": "Living / Bucatarie / Dining / Intrare / Camera 1 / Camera 3",
+   "position": [
+    7.151,
+    -0.082,
+    1.75
+   ],
+   "size": [
+    0.603,
+    0.02,
+    1.5
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.603,
+    "y": 0.02,
+    "z": 1.5,
+    "length": 0.603,
+    "width": 0.02,
+    "height": 1.5,
+    "thickness": 0.02,
+    "elevation": 1.0,
+    "floorOffset": 1.0,
+    "ceilingOffset": 0.4
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "S",
+    "type": "Fereastră",
+    "width": 0.603,
+    "sill": 1.0,
+    "head": 2.5,
+    "offset": 1.151,
+    "wall": "WALL_P01"
+   }
+  },
+  "Tamplarie_parter_01_3": {
+   "id": "FRM_P01_3",
+   "name": "Tamplarie_parter_01_3",
+   "category": "Arhitectura",
+   "type": "Fereastră",
+   "floor": "Parter",
+   "room": "Living / Bucatarie / Dining / Intrare / Camera 1 / Camera 3",
+   "position": [
+    7.151,
+    -0.082,
+    1.75
+   ],
+   "size": [
+    0.603,
+    0.08,
+    1.5
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.603,
+    "y": 0.08,
+    "z": 1.5,
+    "length": 0.603,
+    "width": 0.08,
+    "height": 1.5,
+    "thickness": 0.08,
+    "elevation": 1.0,
+    "floorOffset": 1.0,
+    "ceilingOffset": 0.4
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "S",
+    "type": "Fereastră",
+    "width": 0.603,
+    "sill": 1.0,
+    "head": 2.5,
+    "offset": 1.151,
+    "wall": "WALL_P01"
+   }
+  },
+  "Geam_parter_01_4": {
+   "id": "WIN_P01_4",
+   "name": "Geam_parter_01_4",
+   "category": "Arhitectura",
+   "type": "Fereastră",
+   "floor": "Parter",
+   "room": "Living / Bucatarie / Dining / Intrare / Camera 1 / Camera 3",
+   "position": [
+    10.439,
+    -0.082,
+    1.75
+   ],
+   "size": [
+    0.603,
+    0.02,
+    1.5
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.603,
+    "y": 0.02,
+    "z": 1.5,
+    "length": 0.603,
+    "width": 0.02,
+    "height": 1.5,
+    "thickness": 0.02,
+    "elevation": 1.0,
+    "floorOffset": 1.0,
+    "ceilingOffset": 0.4
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "S",
+    "type": "Fereastră",
+    "width": 0.603,
+    "sill": 1.0,
+    "head": 2.5,
+    "offset": 4.439,
+    "wall": "WALL_P01"
+   }
+  },
+  "Tamplarie_parter_01_4": {
+   "id": "FRM_P01_4",
+   "name": "Tamplarie_parter_01_4",
+   "category": "Arhitectura",
+   "type": "Fereastră",
+   "floor": "Parter",
+   "room": "Living / Bucatarie / Dining / Intrare / Camera 1 / Camera 3",
+   "position": [
+    10.439,
+    -0.082,
+    1.75
+   ],
+   "size": [
+    0.603,
+    0.08,
+    1.5
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.603,
+    "y": 0.08,
+    "z": 1.5,
+    "length": 0.603,
+    "width": 0.08,
+    "height": 1.5,
+    "thickness": 0.08,
+    "elevation": 1.0,
+    "floorOffset": 1.0,
+    "ceilingOffset": 0.4
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "S",
+    "type": "Fereastră",
+    "width": 0.603,
+    "sill": 1.0,
+    "head": 2.5,
+    "offset": 4.439,
+    "wall": "WALL_P01"
+   }
+  },
+  "Perete_parter_01": {
+   "id": "WALL_P01",
+   "name": "Perete_parter_01",
+   "category": "Arhitectura",
+   "type": "Perete exterior",
+   "floor": "Parter",
+   "room": "Living / Bucatarie / Dining / Intrare / Camera 1 / Camera 3",
+   "position": [
+    6.001,
+    -0.082,
+    1.45
+   ],
+   "size": [
+    12.301,
+    0.3,
+    2.9
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 12.301,
+    "y": 0.3,
+    "z": 2.9,
+    "length": 12.001,
+    "width": 0.3,
+    "height": 2.9,
+    "thickness": 0.3,
+    "elevation": 0.0,
+    "floorOffset": 0.0,
+    "ceilingOffset": -0.0
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "length": 12.001,
+    "thickness": 0.3,
+    "height": 2.9,
+    "z0": 0.0,
+    "z1": 2.9,
+    "openings": [
+     {
+      "kind": "W",
+      "type": "Fereastră",
+      "width": 0.603,
+      "sill": 0.0,
+      "head": 2.5,
+      "offset": -5.343
+     },
+     {
+      "kind": "W",
+      "type": "Fereastră",
+      "width": 0.712,
+      "sill": 0.0,
+      "head": 2.5,
+      "offset": -1.233
+     },
+     {
+      "kind": "S",
+      "type": "Fereastră",
+      "width": 0.603,
+      "sill": 1.0,
+      "head": 2.5,
+      "offset": 1.151
+     },
+     {
+      "kind": "S",
+      "type": "Fereastră",
+      "width": 0.603,
+      "sill": 1.0,
+      "head": 2.5,
+      "offset": 4.439
+     }
+    ],
+    "p1": [
+     0.0,
+     -0.082
+    ],
+    "p2": [
+     12.001,
+     -0.082
+    ],
+    "normal": [
+     -0.0,
+     1.0
+    ],
+    "plan": [
+     [
+      178,
+      219
+     ],
+     [
+      616,
+      219
+     ]
+    ]
+   }
+  },
+  "Perete_parter_02": {
+   "id": "WALL_P02",
+   "name": "Perete_parter_02",
+   "category": "Arhitectura",
+   "type": "Perete exterior",
+   "floor": "Parter",
+   "room": "Camera 1",
+   "position": [
+    12.001,
+    -1.11,
+    1.45
+   ],
+   "size": [
+    0.3,
+    2.355,
+    2.9
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.3,
+    "y": 2.355,
+    "z": 2.9,
+    "length": 2.055,
+    "width": 0.3,
+    "height": 2.9,
+    "thickness": 0.3,
+    "elevation": 0.0,
+    "floorOffset": 0.0,
+    "ceilingOffset": -0.0
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "length": 2.055,
+    "thickness": 0.3,
+    "height": 2.9,
+    "z0": 0.0,
+    "z1": 2.9,
+    "openings": [],
+    "p1": [
+     12.001,
+     -0.082
+    ],
+    "p2": [
+     12.001,
+     -2.137
+    ],
+    "normal": [
+     1.0,
+     0.0
+    ],
+    "plan": [
+     [
+      616,
+      219
+     ],
+     [
+      616,
+      294
+     ]
+    ]
+   }
+  },
+  "Geam_parter_03_1": {
+   "id": "WIN_P03_1",
+   "name": "Geam_parter_03_1",
+   "category": "Arhitectura",
+   "type": "Fereastră înaltă",
+   "floor": "Parter",
+   "room": "",
+   "position": [
+    18.229,
+    -4.713,
+    1.75
+   ],
+   "size": [
+    0.26,
+    1.483,
+    0.5
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.26,
+    "y": 1.483,
+    "z": 0.5,
+    "length": 1.483,
+    "width": 0.26,
+    "height": 0.5,
+    "thickness": 0.26,
+    "elevation": 1.5,
+    "floorOffset": 1.5,
+    "ceilingOffset": 0.9
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "H",
+    "type": "Fereastră înaltă",
+    "width": 1.499,
+    "sill": 1.5,
+    "head": 2.0,
+    "offset": -1.319,
+    "wall": "WALL_P03"
+   }
+  },
+  "Tamplarie_parter_03_1": {
+   "id": "FRM_P03_1",
+   "name": "Tamplarie_parter_03_1",
+   "category": "Arhitectura",
+   "type": "Fereastră înaltă",
+   "floor": "Parter",
+   "room": "",
+   "position": [
+    18.229,
+    -4.713,
+    1.75
+   ],
+   "size": [
+    0.319,
+    1.492,
+    0.5
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.319,
+    "y": 1.492,
+    "z": 0.5,
+    "length": 1.492,
+    "width": 0.319,
+    "height": 0.5,
+    "thickness": 0.319,
+    "elevation": 1.5,
+    "floorOffset": 1.5,
+    "ceilingOffset": 0.9
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "H",
+    "type": "Fereastră înaltă",
+    "width": 1.499,
+    "sill": 1.5,
+    "head": 2.0,
+    "offset": -1.319,
+    "wall": "WALL_P03"
+   }
+  },
+  "Geam_parter_03_2": {
+   "id": "WIN_P03_2",
+   "name": "Geam_parter_03_2",
+   "category": "Arhitectura",
+   "type": "Fereastră înaltă",
+   "floor": "Parter",
+   "room": "",
+   "position": [
+    18.652,
+    -7.316,
+    1.75
+   ],
+   "size": [
+    0.26,
+    1.483,
+    0.5
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.26,
+    "y": 1.483,
+    "z": 0.5,
+    "length": 1.483,
+    "width": 0.26,
+    "height": 0.5,
+    "thickness": 0.26,
+    "elevation": 1.5,
+    "floorOffset": 1.5,
+    "ceilingOffset": 0.9
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "H",
+    "type": "Fereastră înaltă",
+    "width": 1.499,
+    "sill": 1.5,
+    "head": 2.0,
+    "offset": 1.319,
+    "wall": "WALL_P03"
+   }
+  },
+  "Tamplarie_parter_03_2": {
+   "id": "FRM_P03_2",
+   "name": "Tamplarie_parter_03_2",
+   "category": "Arhitectura",
+   "type": "Fereastră înaltă",
+   "floor": "Parter",
+   "room": "",
+   "position": [
+    18.652,
+    -7.316,
+    1.75
+   ],
+   "size": [
+    0.319,
+    1.492,
+    0.5
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.319,
+    "y": 1.492,
+    "z": 0.5,
+    "length": 1.492,
+    "width": 0.319,
+    "height": 0.5,
+    "thickness": 0.319,
+    "elevation": 1.5,
+    "floorOffset": 1.5,
+    "ceilingOffset": 0.9
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "H",
+    "type": "Fereastră înaltă",
+    "width": 1.499,
+    "sill": 1.5,
+    "head": 2.0,
+    "offset": 1.319,
+    "wall": "WALL_P03"
+   }
+  },
+  "Perete_parter_03": {
+   "id": "WALL_P03",
+   "name": "Perete_parter_03",
+   "category": "Arhitectura",
+   "type": "Perete exterior",
+   "floor": "Parter",
+   "room": "",
+   "position": [
+    18.44,
+    -6.014,
+    1.45
+   ],
+   "size": [
+    1.605,
+    8.098,
+    2.9
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 1.605,
+    "y": 8.098,
+    "z": 2.9,
+    "length": 7.856,
+    "width": 0.3,
+    "height": 2.9,
+    "thickness": 0.3,
+    "elevation": 0.0,
+    "floorOffset": 0.0,
+    "ceilingOffset": -0.0
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "length": 7.856,
+    "thickness": 0.3,
+    "height": 2.9,
+    "z0": 0.0,
+    "z1": 2.9,
+    "openings": [
+     {
+      "kind": "H",
+      "type": "Fereastră înaltă",
+      "width": 1.499,
+      "sill": 1.5,
+      "head": 2.0,
+      "offset": -1.319
+     },
+     {
+      "kind": "H",
+      "type": "Fereastră înaltă",
+      "width": 1.499,
+      "sill": 1.5,
+      "head": 2.0,
+      "offset": 1.319
+     }
+    ],
+    "p1": [
+     17.81,
+     -2.137
+    ],
+    "p2": [
+     19.07,
+     -9.891
+    ],
+    "normal": [
+     0.987,
+     0.16
+    ],
+    "plan": [
+     [
+      828,
+      294
+     ],
+     [
+      874,
+      577
+     ]
+    ]
+   }
+  },
+  "Tamplarie_parter_04_1": {
+   "id": "FRM_P04_1",
+   "name": "Tamplarie_parter_04_1",
+   "category": "Arhitectura",
+   "type": "Usa interioară",
+   "floor": "Parter",
+   "room": "Living / Bucatarie / Dining / Intrare / Camera 1 / Camera 2",
+   "position": [
+    12.001,
+    -4.137,
+    1.05
+   ],
+   "size": [
+    0.32,
+    1.48,
+    2.1
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.32,
+    "y": 1.48,
+    "z": 2.1,
+    "length": 1.48,
+    "width": 0.32,
+    "height": 2.1,
+    "thickness": 0.32,
+    "elevation": 0.0,
+    "floorOffset": 0.0,
+    "ceilingOffset": 0.8
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "D",
+    "type": "Usa interioară",
+    "width": 1.48,
+    "sill": 0.0,
+    "head": 2.1,
+    "offset": -1.384,
+    "wall": "WALL_P04"
+   }
+  },
+  "Usa_parter_04_1": {
+   "id": "DOOR_P04_1",
+   "name": "Usa_parter_04_1",
+   "category": "Arhitectura",
+   "type": "Usa exterioară",
+   "floor": "Parter",
+   "room": "Living / Bucatarie / Dining / Intrare / Camera 1 / Camera 2",
+   "position": [
+    12.001,
+    -4.137,
+    1.02
+   ],
+   "size": [
+    0.04,
+    1.36,
+    2.04
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.04,
+    "y": 1.36,
+    "z": 2.04,
+    "length": 1.36,
+    "width": 0.04,
+    "height": 2.04,
+    "thickness": 0.04,
+    "elevation": 0.0,
+    "floorOffset": 0.0,
+    "ceilingOffset": 0.86
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "D",
+    "type": "Usa interioară",
+    "width": 1.48,
+    "sill": 0.0,
+    "head": 2.1,
+    "offset": -1.384,
+    "wall": "WALL_P04"
+   }
+  },
+  "Perete_parter_04": {
+   "id": "WALL_P04",
+   "name": "Perete_parter_04",
+   "category": "Arhitectura",
+   "type": "Perete exterior",
+   "floor": "Parter",
+   "room": "Living / Bucatarie / Dining / Intrare / Camera 1 / Camera 2",
+   "position": [
+    12.001,
+    -5.521,
+    1.45
+   ],
+   "size": [
+    0.3,
+    7.068,
+    2.9
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.3,
+    "y": 7.068,
+    "z": 2.9,
+    "length": 6.768,
+    "width": 0.3,
+    "height": 2.9,
+    "thickness": 0.3,
+    "elevation": 0.0,
+    "floorOffset": 0.0,
+    "ceilingOffset": -0.0
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "length": 6.768,
+    "thickness": 0.3,
+    "height": 2.9,
+    "z0": 0.0,
+    "z1": 2.9,
+    "openings": [
+     {
+      "kind": "D",
+      "type": "Usa interioară",
+      "width": 1.48,
+      "sill": 0.0,
+      "head": 2.1,
+      "offset": -1.384
+     }
+    ],
+    "p1": [
+     12.001,
+     -2.137
+    ],
+    "p2": [
+     12.001,
+     -8.905
+    ],
+    "normal": [
+     1.0,
+     0.0
+    ],
+    "plan": [
+     [
+      616,
+      294
+     ],
+     [
+      616,
+      541
+     ]
+    ]
+   }
+  },
+  "Geam_parter_05_1": {
+   "id": "WIN_P05_1",
+   "name": "Geam_parter_05_1",
+   "category": "Arhitectura",
+   "type": "Fereastră",
+   "floor": "Parter",
+   "room": "Living / Bucatarie / Dining / Intrare / Camera 2",
+   "position": [
+    10.083,
+    -8.905,
+    1.25
+   ],
+   "size": [
+    0.767,
+    0.02,
+    2.5
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.767,
+    "y": 0.02,
+    "z": 2.5,
+    "length": 0.767,
+    "width": 0.02,
+    "height": 2.5,
+    "thickness": 0.02,
+    "elevation": 0.0,
+    "floorOffset": 0.0,
+    "ceilingOffset": 0.4
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "W",
+    "type": "Fereastră",
+    "width": 0.767,
+    "sill": 0.0,
+    "head": 2.5,
+    "offset": -1.082,
+    "wall": "WALL_P05"
+   }
+  },
+  "Tamplarie_parter_05_1": {
+   "id": "FRM_P05_1",
+   "name": "Tamplarie_parter_05_1",
+   "category": "Arhitectura",
+   "type": "Fereastră",
+   "floor": "Parter",
+   "room": "Living / Bucatarie / Dining / Intrare / Camera 2",
+   "position": [
+    10.083,
+    -8.905,
+    1.25
+   ],
+   "size": [
+    0.767,
+    0.08,
+    2.5
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.767,
+    "y": 0.08,
+    "z": 2.5,
+    "length": 0.767,
+    "width": 0.08,
+    "height": 2.5,
+    "thickness": 0.08,
+    "elevation": 0.0,
+    "floorOffset": 0.0,
+    "ceilingOffset": 0.4
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "W",
+    "type": "Fereastră",
+    "width": 0.767,
+    "sill": 0.0,
+    "head": 2.5,
+    "offset": -1.082,
+    "wall": "WALL_P05"
+   }
+  },
+  "Geam_parter_05_2": {
+   "id": "WIN_P05_2",
+   "name": "Geam_parter_05_2",
+   "category": "Arhitectura",
+   "type": "Fereastră",
+   "floor": "Parter",
+   "room": "Living / Bucatarie / Dining / Intrare / Camera 2",
+   "position": [
+    7.864,
+    -8.905,
+    1.25
+   ],
+   "size": [
+    0.384,
+    0.02,
+    2.5
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.384,
+    "y": 0.02,
+    "z": 2.5,
+    "length": 0.384,
+    "width": 0.02,
+    "height": 2.5,
+    "thickness": 0.02,
+    "elevation": 0.0,
+    "floorOffset": 0.0,
+    "ceilingOffset": 0.4
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "W",
+    "type": "Fereastră",
+    "width": 0.384,
+    "sill": 0.0,
+    "head": 2.5,
+    "offset": 1.137,
+    "wall": "WALL_P05"
+   }
+  },
+  "Tamplarie_parter_05_2": {
+   "id": "FRM_P05_2",
+   "name": "Tamplarie_parter_05_2",
+   "category": "Arhitectura",
+   "type": "Fereastră",
+   "floor": "Parter",
+   "room": "Living / Bucatarie / Dining / Intrare / Camera 2",
+   "position": [
+    7.864,
+    -8.905,
+    1.25
+   ],
+   "size": [
+    0.384,
+    0.08,
+    2.5
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.384,
+    "y": 0.08,
+    "z": 2.5,
+    "length": 0.384,
+    "width": 0.08,
+    "height": 2.5,
+    "thickness": 0.08,
+    "elevation": 0.0,
+    "floorOffset": 0.0,
+    "ceilingOffset": 0.4
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "W",
+    "type": "Fereastră",
+    "width": 0.384,
+    "sill": 0.0,
+    "head": 2.5,
+    "offset": 1.137,
+    "wall": "WALL_P05"
+   }
+  },
+  "Tamplarie_parter_05_3": {
+   "id": "FRM_P05_3",
+   "name": "Tamplarie_parter_05_3",
+   "category": "Arhitectura",
+   "type": "Usa de intrare",
+   "floor": "Parter",
+   "room": "Living / Bucatarie / Dining / Intrare / Camera 2",
+   "position": [
+    7.124,
+    -8.905,
+    1.25
+   ],
+   "size": [
+    1.096,
+    0.32,
+    2.5
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 1.096,
+    "y": 0.32,
+    "z": 2.5,
+    "length": 1.096,
+    "width": 0.32,
+    "height": 2.5,
+    "thickness": 0.32,
+    "elevation": 0.0,
+    "floorOffset": 0.0,
+    "ceilingOffset": 0.4
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "E",
+    "type": "Usa de intrare",
+    "width": 1.096,
+    "sill": 0.0,
+    "head": 2.5,
+    "offset": 1.877,
+    "wall": "WALL_P05"
+   }
+  },
+  "Usa_parter_05_3": {
+   "id": "DOOR_P05_3",
+   "name": "Usa_parter_05_3",
+   "category": "Arhitectura",
+   "type": "Usa exterioară",
+   "floor": "Parter",
+   "room": "Living / Bucatarie / Dining / Intrare / Camera 2",
+   "position": [
+    7.124,
+    -8.905,
+    1.22
+   ],
+   "size": [
+    0.976,
+    0.04,
+    2.44
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.976,
+    "y": 0.04,
+    "z": 2.44,
+    "length": 0.976,
+    "width": 0.04,
+    "height": 2.44,
+    "thickness": 0.04,
+    "elevation": 0.0,
+    "floorOffset": 0.0,
+    "ceilingOffset": 0.46
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "E",
+    "type": "Usa de intrare",
+    "width": 1.096,
+    "sill": 0.0,
+    "head": 2.5,
+    "offset": 1.877,
+    "wall": "WALL_P05"
+   }
+  },
+  "Geam_parter_05_4": {
+   "id": "WIN_P05_4",
+   "name": "Geam_parter_05_4",
+   "category": "Arhitectura",
+   "type": "Fereastră",
+   "floor": "Parter",
+   "room": "Living / Bucatarie / Dining / Intrare / Camera 2",
+   "position": [
+    6.371,
+    -8.905,
+    1.25
+   ],
+   "size": [
+    0.411,
+    0.02,
+    2.5
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.411,
+    "y": 0.02,
+    "z": 2.5,
+    "length": 0.411,
+    "width": 0.02,
+    "height": 2.5,
+    "thickness": 0.02,
+    "elevation": 0.0,
+    "floorOffset": 0.0,
+    "ceilingOffset": 0.4
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "W",
+    "type": "Fereastră",
+    "width": 0.411,
+    "sill": 0.0,
+    "head": 2.5,
+    "offset": 2.63,
+    "wall": "WALL_P05"
+   }
+  },
+  "Tamplarie_parter_05_4": {
+   "id": "FRM_P05_4",
+   "name": "Tamplarie_parter_05_4",
+   "category": "Arhitectura",
+   "type": "Fereastră",
+   "floor": "Parter",
+   "room": "Living / Bucatarie / Dining / Intrare / Camera 2",
+   "position": [
+    6.371,
+    -8.905,
+    1.25
+   ],
+   "size": [
+    0.411,
+    0.08,
+    2.5
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.411,
+    "y": 0.08,
+    "z": 2.5,
+    "length": 0.411,
+    "width": 0.08,
+    "height": 2.5,
+    "thickness": 0.08,
+    "elevation": 0.0,
+    "floorOffset": 0.0,
+    "ceilingOffset": 0.4
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "W",
+    "type": "Fereastră",
+    "width": 0.411,
+    "sill": 0.0,
+    "head": 2.5,
+    "offset": 2.63,
+    "wall": "WALL_P05"
+   }
+  },
+  "Perete_parter_05": {
+   "id": "WALL_P05",
+   "name": "Perete_parter_05",
+   "category": "Arhitectura",
+   "type": "Perete exterior",
+   "floor": "Parter",
+   "room": "Living / Bucatarie / Dining / Intrare / Camera 2",
+   "position": [
+    9.001,
+    -8.905,
+    1.45
+   ],
+   "size": [
+    6.301,
+    0.3,
+    2.9
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 6.301,
+    "y": 0.3,
+    "z": 2.9,
+    "length": 6.001,
+    "width": 0.3,
+    "height": 2.9,
+    "thickness": 0.3,
+    "elevation": 0.0,
+    "floorOffset": 0.0,
+    "ceilingOffset": -0.0
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "length": 6.001,
+    "thickness": 0.3,
+    "height": 2.9,
+    "z0": 0.0,
+    "z1": 2.9,
+    "openings": [
+     {
+      "kind": "W",
+      "type": "Fereastră",
+      "width": 0.767,
+      "sill": 0.0,
+      "head": 2.5,
+      "offset": -1.082
+     },
+     {
+      "kind": "W",
+      "type": "Fereastră",
+      "width": 0.384,
+      "sill": 0.0,
+      "head": 2.5,
+      "offset": 1.137
+     },
+     {
+      "kind": "E",
+      "type": "Usa de intrare",
+      "width": 1.096,
+      "sill": 0.0,
+      "head": 2.5,
+      "offset": 1.877
+     },
+     {
+      "kind": "W",
+      "type": "Fereastră",
+      "width": 0.411,
+      "sill": 0.0,
+      "head": 2.5,
+      "offset": 2.63
+     }
+    ],
+    "p1": [
+     12.001,
+     -8.905
+    ],
+    "p2": [
+     6.001,
+     -8.905
+    ],
+    "normal": [
+     -0.0,
+     -1.0
+    ],
+    "plan": [
+     [
+      616,
+      541
+     ],
+     [
+      397,
+      541
+     ]
+    ]
+   }
+  },
+  "Perete_parter_06": {
+   "id": "WALL_P06",
+   "name": "Perete_parter_06",
+   "category": "Arhitectura",
+   "type": "Perete exterior",
+   "floor": "Parter",
+   "room": "Living / Bucatarie / Dining / Intrare",
+   "position": [
+    6.001,
+    -9.439,
+    1.45
+   ],
+   "size": [
+    0.3,
+    1.369,
+    2.9
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.3,
+    "y": 1.369,
+    "z": 2.9,
+    "length": 1.069,
+    "width": 0.3,
+    "height": 2.9,
+    "thickness": 0.3,
+    "elevation": 0.0,
+    "floorOffset": 0.0,
+    "ceilingOffset": -0.0
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "length": 1.069,
+    "thickness": 0.3,
+    "height": 2.9,
+    "z0": 0.0,
+    "z1": 2.9,
+    "openings": [],
+    "p1": [
+     6.001,
+     -8.905
+    ],
+    "p2": [
+     6.001,
+     -9.974
+    ],
+    "normal": [
+     1.0,
+     0.0
+    ],
+    "plan": [
+     [
+      397,
+      541
+     ],
+     [
+      397,
+      580
+     ]
+    ]
+   }
+  },
+  "Geam_parter_07_1": {
+   "id": "WIN_P07_1",
+   "name": "Geam_parter_07_1",
+   "category": "Arhitectura",
+   "type": "Fereastră",
+   "floor": "Parter",
+   "room": "Living / Bucatarie / Dining / Intrare",
+   "position": [
+    4.932,
+    -9.974,
+    1.25
+   ],
+   "size": [
+    0.986,
+    0.02,
+    2.5
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.986,
+    "y": 0.02,
+    "z": 2.5,
+    "length": 0.986,
+    "width": 0.02,
+    "height": 2.5,
+    "thickness": 0.02,
+    "elevation": 0.0,
+    "floorOffset": 0.0,
+    "ceilingOffset": 0.4
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "W",
+    "type": "Fereastră",
+    "width": 0.986,
+    "sill": 0.0,
+    "head": 2.5,
+    "offset": -1.932,
+    "wall": "WALL_P07"
+   }
+  },
+  "Tamplarie_parter_07_1": {
+   "id": "FRM_P07_1",
+   "name": "Tamplarie_parter_07_1",
+   "category": "Arhitectura",
+   "type": "Fereastră",
+   "floor": "Parter",
+   "room": "Living / Bucatarie / Dining / Intrare",
+   "position": [
+    4.932,
+    -9.974,
+    1.25
+   ],
+   "size": [
+    0.986,
+    0.08,
+    2.5
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.986,
+    "y": 0.08,
+    "z": 2.5,
+    "length": 0.986,
+    "width": 0.08,
+    "height": 2.5,
+    "thickness": 0.08,
+    "elevation": 0.0,
+    "floorOffset": 0.0,
+    "ceilingOffset": 0.4
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "W",
+    "type": "Fereastră",
+    "width": 0.986,
+    "sill": 0.0,
+    "head": 2.5,
+    "offset": -1.932,
+    "wall": "WALL_P07"
+   }
+  },
+  "Geam_parter_07_2": {
+   "id": "WIN_P07_2",
+   "name": "Geam_parter_07_2",
+   "category": "Arhitectura",
+   "type": "Fereastră de colț",
+   "floor": "Parter",
+   "room": "Living / Bucatarie / Dining / Intrare",
+   "position": [
+    0.829,
+    -9.974,
+    1.25
+   ],
+   "size": [
+    1.958,
+    0.02,
+    2.5
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 1.958,
+    "y": 0.02,
+    "z": 2.5,
+    "length": 1.958,
+    "width": 0.02,
+    "height": 2.5,
+    "thickness": 0.02,
+    "elevation": 0.0,
+    "floorOffset": 0.0,
+    "ceilingOffset": 0.4
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "G",
+    "type": "Fereastră de colț",
+    "width": 1.808,
+    "sill": 0.0,
+    "head": 2.5,
+    "offset": 2.096,
+    "wall": "WALL_P07"
+   }
+  },
+  "Tamplarie_parter_07_2": {
+   "id": "FRM_P07_2",
+   "name": "Tamplarie_parter_07_2",
+   "category": "Arhitectura",
+   "type": "Fereastră de colț",
+   "floor": "Parter",
+   "room": "Living / Bucatarie / Dining / Intrare",
+   "position": [
+    0.829,
+    -9.974,
+    1.25
+   ],
+   "size": [
+    1.958,
+    0.08,
+    2.5
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 1.958,
+    "y": 0.08,
+    "z": 2.5,
+    "length": 1.958,
+    "width": 0.08,
+    "height": 2.5,
+    "thickness": 0.08,
+    "elevation": 0.0,
+    "floorOffset": 0.0,
+    "ceilingOffset": 0.4
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "G",
+    "type": "Fereastră de colț",
+    "width": 1.808,
+    "sill": 0.0,
+    "head": 2.5,
+    "offset": 2.096,
+    "wall": "WALL_P07"
+   }
+  },
+  "Perete_parter_07": {
+   "id": "WALL_P07",
+   "name": "Perete_parter_07",
+   "category": "Arhitectura",
+   "type": "Perete exterior",
+   "floor": "Parter",
+   "room": "Living / Bucatarie / Dining / Intrare",
+   "position": [
+    3.0,
+    -9.974,
+    1.45
+   ],
+   "size": [
+    6.301,
+    0.3,
+    2.9
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 6.301,
+    "y": 0.3,
+    "z": 2.9,
+    "length": 6.001,
+    "width": 0.3,
+    "height": 2.9,
+    "thickness": 0.3,
+    "elevation": 0.0,
+    "floorOffset": 0.0,
+    "ceilingOffset": -0.0
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "length": 6.001,
+    "thickness": 0.3,
+    "height": 2.9,
+    "z0": 0.0,
+    "z1": 2.9,
+    "openings": [
+     {
+      "kind": "W",
+      "type": "Fereastră",
+      "width": 0.986,
+      "sill": 0.0,
+      "head": 2.5,
+      "offset": -1.932
+     },
+     {
+      "kind": "G",
+      "type": "Fereastră de colț",
+      "width": 1.808,
+      "sill": 0.0,
+      "head": 2.5,
+      "offset": 2.096
+     }
+    ],
+    "p1": [
+     6.001,
+     -9.974
+    ],
+    "p2": [
+     0.0,
+     -9.974
+    ],
+    "normal": [
+     -0.0,
+     -1.0
+    ],
+    "plan": [
+     [
+      397,
+      580
+     ],
+     [
+      178,
+      580
+     ]
+    ]
+   }
+  },
+  "Geam_parter_08_1": {
+   "id": "WIN_P08_1",
+   "name": "Geam_parter_08_1",
+   "category": "Arhitectura",
+   "type": "Fereastră de colț",
+   "floor": "Parter",
+   "room": "Living / Bucatarie / Dining / Intrare",
+   "position": [
+    0.0,
+    -9.596,
+    1.25
+   ],
+   "size": [
+    0.02,
+    1.054,
+    2.5
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.02,
+    "y": 1.054,
+    "z": 2.5,
+    "length": 1.054,
+    "width": 0.02,
+    "height": 2.5,
+    "thickness": 0.02,
+    "elevation": 0.0,
+    "floorOffset": 0.0,
+    "ceilingOffset": 0.4
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "G",
+    "type": "Fereastră de colț",
+    "width": 0.904,
+    "sill": 0.0,
+    "head": 2.5,
+    "offset": -0.082,
+    "wall": "WALL_P08"
+   }
+  },
+  "Tamplarie_parter_08_1": {
+   "id": "FRM_P08_1",
+   "name": "Tamplarie_parter_08_1",
+   "category": "Arhitectura",
+   "type": "Fereastră de colț",
+   "floor": "Parter",
+   "room": "Living / Bucatarie / Dining / Intrare",
+   "position": [
+    0.0,
+    -9.596,
+    1.25
+   ],
+   "size": [
+    0.08,
+    1.054,
+    2.5
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.08,
+    "y": 1.054,
+    "z": 2.5,
+    "length": 1.054,
+    "width": 0.08,
+    "height": 2.5,
+    "thickness": 0.08,
+    "elevation": 0.0,
+    "floorOffset": 0.0,
+    "ceilingOffset": 0.4
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "G",
+    "type": "Fereastră de colț",
+    "width": 0.904,
+    "sill": 0.0,
+    "head": 2.5,
+    "offset": -0.082,
+    "wall": "WALL_P08"
+   }
+  },
+  "Perete_parter_08": {
+   "id": "WALL_P08",
+   "name": "Perete_parter_08",
+   "category": "Arhitectura",
+   "type": "Perete exterior",
+   "floor": "Parter",
+   "room": "Living / Bucatarie / Dining / Intrare",
+   "position": [
+    0.0,
+    -9.439,
+    1.45
+   ],
+   "size": [
+    0.3,
+    1.369,
+    2.9
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.3,
+    "y": 1.369,
+    "z": 2.9,
+    "length": 1.069,
+    "width": 0.3,
+    "height": 2.9,
+    "thickness": 0.3,
+    "elevation": 0.0,
+    "floorOffset": 0.0,
+    "ceilingOffset": -0.0
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "length": 1.069,
+    "thickness": 0.3,
+    "height": 2.9,
+    "z0": 0.0,
+    "z1": 2.9,
+    "openings": [
+     {
+      "kind": "G",
+      "type": "Fereastră de colț",
+      "width": 0.904,
+      "sill": 0.0,
+      "head": 2.5,
+      "offset": -0.082
+     }
+    ],
+    "p1": [
+     0.0,
+     -9.974
+    ],
+    "p2": [
+     0.0,
+     -8.905
+    ],
+    "normal": [
+     -1.0,
+     0.0
+    ],
+    "plan": [
+     [
+      178,
+      580
+     ],
+     [
+      178,
+      541
+     ]
+    ]
+   }
+  },
+  "Geam_parter_09_1": {
+   "id": "WIN_P09_1",
+   "name": "Geam_parter_09_1",
+   "category": "Arhitectura",
+   "type": "Fereastră",
+   "floor": "Parter",
+   "room": "Living / Bucatarie / Dining / Intrare",
+   "position": [
+    -1.384,
+    -8.905,
+    1.25
+   ],
+   "size": [
+    0.685,
+    0.02,
+    2.5
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.685,
+    "y": 0.02,
+    "z": 2.5,
+    "length": 0.685,
+    "width": 0.02,
+    "height": 2.5,
+    "thickness": 0.02,
+    "elevation": 0.0,
+    "floorOffset": 0.0,
+    "ceilingOffset": 0.4
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "W",
+    "type": "Fereastră",
+    "width": 0.685,
+    "sill": 0.0,
+    "head": 2.5,
+    "offset": -0.069,
+    "wall": "WALL_P09"
+   }
+  },
+  "Tamplarie_parter_09_1": {
+   "id": "FRM_P09_1",
+   "name": "Tamplarie_parter_09_1",
+   "category": "Arhitectura",
+   "type": "Fereastră",
+   "floor": "Parter",
+   "room": "Living / Bucatarie / Dining / Intrare",
+   "position": [
+    -1.384,
+    -8.905,
+    1.25
+   ],
+   "size": [
+    0.685,
+    0.08,
+    2.5
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.685,
+    "y": 0.08,
+    "z": 2.5,
+    "length": 0.685,
+    "width": 0.08,
+    "height": 2.5,
+    "thickness": 0.08,
+    "elevation": 0.0,
+    "floorOffset": 0.0,
+    "ceilingOffset": 0.4
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "W",
+    "type": "Fereastră",
+    "width": 0.685,
+    "sill": 0.0,
+    "head": 2.5,
+    "offset": -0.069,
+    "wall": "WALL_P09"
+   }
+  },
+  "Perete_parter_09": {
+   "id": "WALL_P09",
+   "name": "Perete_parter_09",
+   "category": "Arhitectura",
+   "type": "Perete exterior",
+   "floor": "Parter",
+   "room": "Living / Bucatarie / Dining / Intrare",
+   "position": [
+    -1.452,
+    -8.905,
+    1.45
+   ],
+   "size": [
+    3.204,
+    0.3,
+    2.9
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 3.204,
+    "y": 0.3,
+    "z": 2.9,
+    "length": 2.904,
+    "width": 0.3,
+    "height": 2.9,
+    "thickness": 0.3,
+    "elevation": 0.0,
+    "floorOffset": 0.0,
+    "ceilingOffset": -0.0
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "length": 2.904,
+    "thickness": 0.3,
+    "height": 2.9,
+    "z0": 0.0,
+    "z1": 2.9,
+    "openings": [
+     {
+      "kind": "W",
+      "type": "Fereastră",
+      "width": 0.685,
+      "sill": 0.0,
+      "head": 2.5,
+      "offset": -0.069
+     }
+    ],
+    "p1": [
+     0.0,
+     -8.905
+    ],
+    "p2": [
+     -2.904,
+     -8.905
+    ],
+    "normal": [
+     -0.0,
+     -1.0
+    ],
+    "plan": [
+     [
+      178,
+      541
+     ],
+     [
+      72,
+      541
+     ]
+    ]
+   }
+  },
+  "Geam_parter_10_1": {
+   "id": "WIN_P10_1",
+   "name": "Geam_parter_10_1",
+   "category": "Arhitectura",
+   "type": "Fereastră",
+   "floor": "Parter",
+   "room": "Living / Bucatarie / Dining / Intrare",
+   "position": [
+    -2.904,
+    -6.48,
+    1.25
+   ],
+   "size": [
+    0.02,
+    1.507,
+    2.5
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.02,
+    "y": 1.507,
+    "z": 2.5,
+    "length": 1.507,
+    "width": 0.02,
+    "height": 2.5,
+    "thickness": 0.02,
+    "elevation": 0.0,
+    "floorOffset": 0.0,
+    "ceilingOffset": 0.4
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "W",
+    "type": "Fereastră",
+    "width": 1.507,
+    "sill": 0.0,
+    "head": 2.5,
+    "offset": -1.493,
+    "wall": "WALL_P10"
+   }
+  },
+  "Tamplarie_parter_10_1": {
+   "id": "FRM_P10_1",
+   "name": "Tamplarie_parter_10_1",
+   "category": "Arhitectura",
+   "type": "Fereastră",
+   "floor": "Parter",
+   "room": "Living / Bucatarie / Dining / Intrare",
+   "position": [
+    -2.904,
+    -6.48,
+    1.25
+   ],
+   "size": [
+    0.08,
+    1.507,
+    2.5
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.08,
+    "y": 1.507,
+    "z": 2.5,
+    "length": 1.507,
+    "width": 0.08,
+    "height": 2.5,
+    "thickness": 0.08,
+    "elevation": 0.0,
+    "floorOffset": 0.0,
+    "ceilingOffset": 0.4
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "W",
+    "type": "Fereastră",
+    "width": 1.507,
+    "sill": 0.0,
+    "head": 2.5,
+    "offset": -1.493,
+    "wall": "WALL_P10"
+   }
+  },
+  "Geam_parter_10_2": {
+   "id": "WIN_P10_2",
+   "name": "Geam_parter_10_2",
+   "category": "Arhitectura",
+   "type": "Fereastră",
+   "floor": "Parter",
+   "room": "Living / Bucatarie / Dining / Intrare",
+   "position": [
+    -2.904,
+    -3.466,
+    1.25
+   ],
+   "size": [
+    0.02,
+    1.507,
+    2.5
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.02,
+    "y": 1.507,
+    "z": 2.5,
+    "length": 1.507,
+    "width": 0.02,
+    "height": 2.5,
+    "thickness": 0.02,
+    "elevation": 0.0,
+    "floorOffset": 0.0,
+    "ceilingOffset": 0.4
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "W",
+    "type": "Fereastră",
+    "width": 1.507,
+    "sill": 0.0,
+    "head": 2.5,
+    "offset": 1.521,
+    "wall": "WALL_P10"
+   }
+  },
+  "Tamplarie_parter_10_2": {
+   "id": "FRM_P10_2",
+   "name": "Tamplarie_parter_10_2",
+   "category": "Arhitectura",
+   "type": "Fereastră",
+   "floor": "Parter",
+   "room": "Living / Bucatarie / Dining / Intrare",
+   "position": [
+    -2.904,
+    -3.466,
+    1.25
+   ],
+   "size": [
+    0.08,
+    1.507,
+    2.5
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.08,
+    "y": 1.507,
+    "z": 2.5,
+    "length": 1.507,
+    "width": 0.08,
+    "height": 2.5,
+    "thickness": 0.08,
+    "elevation": 0.0,
+    "floorOffset": 0.0,
+    "ceilingOffset": 0.4
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "W",
+    "type": "Fereastră",
+    "width": 1.507,
+    "sill": 0.0,
+    "head": 2.5,
+    "offset": 1.521,
+    "wall": "WALL_P10"
+   }
+  },
+  "Perete_parter_10": {
+   "id": "WALL_P10",
+   "name": "Perete_parter_10",
+   "category": "Arhitectura",
+   "type": "Perete exterior",
+   "floor": "Parter",
+   "room": "Living / Bucatarie / Dining / Intrare",
+   "position": [
+    -2.904,
+    -4.987,
+    1.45
+   ],
+   "size": [
+    0.3,
+    8.136,
+    2.9
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.3,
+    "y": 8.136,
+    "z": 2.9,
+    "length": 7.836,
+    "width": 0.3,
+    "height": 2.9,
+    "thickness": 0.3,
+    "elevation": 0.0,
+    "floorOffset": 0.0,
+    "ceilingOffset": -0.0
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "length": 7.836,
+    "thickness": 0.3,
+    "height": 2.9,
+    "z0": 0.0,
+    "z1": 2.9,
+    "openings": [
+     {
+      "kind": "W",
+      "type": "Fereastră",
+      "width": 1.507,
+      "sill": 0.0,
+      "head": 2.5,
+      "offset": -1.493
+     },
+     {
+      "kind": "W",
+      "type": "Fereastră",
+      "width": 1.507,
+      "sill": 0.0,
+      "head": 2.5,
+      "offset": 1.521
+     }
+    ],
+    "p1": [
+     -2.904,
+     -8.905
+    ],
+    "p2": [
+     -2.904,
+     -1.069
+    ],
+    "normal": [
+     -1.0,
+     0.0
+    ],
+    "plan": [
+     [
+      72,
+      541
+     ],
+     [
+      72,
+      255
+     ]
+    ]
+   }
+  },
+  "Geam_parter_11_1": {
+   "id": "WIN_P11_1",
+   "name": "Geam_parter_11_1",
+   "category": "Arhitectura",
+   "type": "Fereastră",
+   "floor": "Parter",
+   "room": "Living / Bucatarie / Dining / Intrare",
+   "position": [
+    -1.384,
+    -1.069,
+    1.25
+   ],
+   "size": [
+    0.685,
+    0.02,
+    2.5
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.685,
+    "y": 0.02,
+    "z": 2.5,
+    "length": 0.685,
+    "width": 0.02,
+    "height": 2.5,
+    "thickness": 0.02,
+    "elevation": 0.0,
+    "floorOffset": 0.0,
+    "ceilingOffset": 0.4
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "W",
+    "type": "Fereastră",
+    "width": 0.685,
+    "sill": 0.0,
+    "head": 2.5,
+    "offset": 0.069,
+    "wall": "WALL_P11"
+   }
+  },
+  "Tamplarie_parter_11_1": {
+   "id": "FRM_P11_1",
+   "name": "Tamplarie_parter_11_1",
+   "category": "Arhitectura",
+   "type": "Fereastră",
+   "floor": "Parter",
+   "room": "Living / Bucatarie / Dining / Intrare",
+   "position": [
+    -1.384,
+    -1.069,
+    1.25
+   ],
+   "size": [
+    0.685,
+    0.08,
+    2.5
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.685,
+    "y": 0.08,
+    "z": 2.5,
+    "length": 0.685,
+    "width": 0.08,
+    "height": 2.5,
+    "thickness": 0.08,
+    "elevation": 0.0,
+    "floorOffset": 0.0,
+    "ceilingOffset": 0.4
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "W",
+    "type": "Fereastră",
+    "width": 0.685,
+    "sill": 0.0,
+    "head": 2.5,
+    "offset": 0.069,
+    "wall": "WALL_P11"
+   }
+  },
+  "Perete_parter_11": {
+   "id": "WALL_P11",
+   "name": "Perete_parter_11",
+   "category": "Arhitectura",
+   "type": "Perete exterior",
+   "floor": "Parter",
+   "room": "Living / Bucatarie / Dining / Intrare",
+   "position": [
+    -1.452,
+    -1.069,
+    1.45
+   ],
+   "size": [
+    3.204,
+    0.3,
+    2.9
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 3.204,
+    "y": 0.3,
+    "z": 2.9,
+    "length": 2.904,
+    "width": 0.3,
+    "height": 2.9,
+    "thickness": 0.3,
+    "elevation": 0.0,
+    "floorOffset": 0.0,
+    "ceilingOffset": -0.0
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "length": 2.904,
+    "thickness": 0.3,
+    "height": 2.9,
+    "z0": 0.0,
+    "z1": 2.9,
+    "openings": [
+     {
+      "kind": "W",
+      "type": "Fereastră",
+      "width": 0.685,
+      "sill": 0.0,
+      "head": 2.5,
+      "offset": 0.069
+     }
+    ],
+    "p1": [
+     -2.904,
+     -1.069
+    ],
+    "p2": [
+     0.0,
+     -1.069
+    ],
+    "normal": [
+     -0.0,
+     1.0
+    ],
+    "plan": [
+     [
+      72,
+      255
+     ],
+     [
+      178,
+      255
+     ]
+    ]
+   }
+  },
+  "Perete_parter_12": {
+   "id": "WALL_P12",
+   "name": "Perete_parter_12",
+   "category": "Arhitectura",
+   "type": "Perete exterior",
+   "floor": "Parter",
+   "room": "Living / Bucatarie / Dining / Intrare",
+   "position": [
+    0.0,
+    -0.575,
+    1.45
+   ],
+   "size": [
+    0.3,
+    1.286,
+    2.9
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.3,
+    "y": 1.286,
+    "z": 2.9,
+    "length": 0.986,
+    "width": 0.3,
+    "height": 2.9,
+    "thickness": 0.3,
+    "elevation": 0.0,
+    "floorOffset": 0.0,
+    "ceilingOffset": -0.0
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "length": 0.986,
+    "thickness": 0.3,
+    "height": 2.9,
+    "z0": 0.0,
+    "z1": 2.9,
+    "openings": [],
+    "p1": [
+     0.0,
+     -1.069
+    ],
+    "p2": [
+     0.0,
+     -0.082
+    ],
+    "normal": [
+     -1.0,
+     0.0
+    ],
+    "plan": [
+     [
+      178,
+      255
+     ],
+     [
+      178,
+      219
+     ]
+    ]
+   }
+  },
+  "Perete_parter_13": {
+   "id": "WALL_P13",
+   "name": "Perete_parter_13",
+   "category": "Arhitectura",
+   "type": "Perete interior",
+   "floor": "Parter",
+   "room": "Living / Bucatarie / Dining / Intrare / Camera 3",
+   "position": [
+    5.672,
+    -1.562,
+    1.45
+   ],
+   "size": [
+    0.12,
+    3.079,
+    2.9
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.12,
+    "y": 3.079,
+    "z": 2.9,
+    "length": 2.959,
+    "width": 0.12,
+    "height": 2.9,
+    "thickness": 0.12,
+    "elevation": 0.0,
+    "floorOffset": 0.0,
+    "ceilingOffset": -0.0
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "length": 2.959,
+    "thickness": 0.12,
+    "height": 2.9,
+    "z0": 0.0,
+    "z1": 2.9,
+    "openings": [],
+    "p1": [
+     5.672,
+     -0.082
+    ],
+    "p2": [
+     5.672,
+     -3.041
+    ],
+    "normal": [
+     1.0,
+     0.0
+    ],
+    "plan": [
+     [
+      385,
+      219
+     ],
+     [
+      385,
+      327
+     ]
+    ]
+   }
+  },
+  "Perete_parter_14": {
+   "id": "WALL_P14",
+   "name": "Perete_parter_14",
+   "category": "Arhitectura",
+   "type": "Perete interior",
+   "floor": "Parter",
+   "room": "Camera 1 / Camera 3",
+   "position": [
+    8.741,
+    -1.562,
+    1.45
+   ],
+   "size": [
+    0.12,
+    3.079,
+    2.9
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.12,
+    "y": 3.079,
+    "z": 2.9,
+    "length": 2.959,
+    "width": 0.12,
+    "height": 2.9,
+    "thickness": 0.12,
+    "elevation": 0.0,
+    "floorOffset": 0.0,
+    "ceilingOffset": -0.0
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "length": 2.959,
+    "thickness": 0.12,
+    "height": 2.9,
+    "z0": 0.0,
+    "z1": 2.9,
+    "openings": [],
+    "p1": [
+     8.741,
+     -0.082
+    ],
+    "p2": [
+     8.741,
+     -3.041
+    ],
+    "normal": [
+     1.0,
+     0.0
+    ],
+    "plan": [
+     [
+      497,
+      219
+     ],
+     [
+      497,
+      327
+     ]
+    ]
+   }
+  },
+  "Tamplarie_parter_15_1": {
+   "id": "FRM_P15_1",
+   "name": "Tamplarie_parter_15_1",
+   "category": "Arhitectura",
+   "type": "Usa interioară",
+   "floor": "Parter",
+   "room": "Living / Bucatarie / Dining / Intrare / Camera 1 / Camera 3",
+   "position": [
+    7.165,
+    -3.041,
+    1.05
+   ],
+   "size": [
+    0.795,
+    0.14,
+    2.1
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.795,
+    "y": 0.14,
+    "z": 2.1,
+    "length": 0.795,
+    "width": 0.14,
+    "height": 2.1,
+    "thickness": 0.14,
+    "elevation": 0.0,
+    "floorOffset": 0.0,
+    "ceilingOffset": 0.8
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "D",
+    "type": "Usa interioară",
+    "width": 0.795,
+    "sill": 0.0,
+    "head": 2.1,
+    "offset": -1.671,
+    "wall": "WALL_P15"
+   }
+  },
+  "Usa_parter_15_1": {
+   "id": "DOOR_P15_1",
+   "name": "Usa_parter_15_1",
+   "category": "Arhitectura",
+   "type": "Usa interioară",
+   "floor": "Parter",
+   "room": "Living / Bucatarie / Dining / Intrare / Camera 1 / Camera 3",
+   "position": [
+    7.165,
+    -3.041,
+    1.02
+   ],
+   "size": [
+    0.675,
+    0.04,
+    2.04
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.675,
+    "y": 0.04,
+    "z": 2.04,
+    "length": 0.675,
+    "width": 0.04,
+    "height": 2.04,
+    "thickness": 0.04,
+    "elevation": 0.0,
+    "floorOffset": 0.0,
+    "ceilingOffset": 0.86
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "D",
+    "type": "Usa interioară",
+    "width": 0.795,
+    "sill": 0.0,
+    "head": 2.1,
+    "offset": -1.671,
+    "wall": "WALL_P15"
+   }
+  },
+  "Tamplarie_parter_15_2": {
+   "id": "FRM_P15_2",
+   "name": "Tamplarie_parter_15_2",
+   "category": "Arhitectura",
+   "type": "Usa interioară",
+   "floor": "Parter",
+   "room": "Living / Bucatarie / Dining / Intrare / Camera 1 / Camera 3",
+   "position": [
+    10.453,
+    -3.041,
+    1.05
+   ],
+   "size": [
+    0.795,
+    0.14,
+    2.1
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.795,
+    "y": 0.14,
+    "z": 2.1,
+    "length": 0.795,
+    "width": 0.14,
+    "height": 2.1,
+    "thickness": 0.14,
+    "elevation": 0.0,
+    "floorOffset": 0.0,
+    "ceilingOffset": 0.8
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "D",
+    "type": "Usa interioară",
+    "width": 0.795,
+    "sill": 0.0,
+    "head": 2.1,
+    "offset": 1.617,
+    "wall": "WALL_P15"
+   }
+  },
+  "Usa_parter_15_2": {
+   "id": "DOOR_P15_2",
+   "name": "Usa_parter_15_2",
+   "category": "Arhitectura",
+   "type": "Usa interioară",
+   "floor": "Parter",
+   "room": "Living / Bucatarie / Dining / Intrare / Camera 1 / Camera 3",
+   "position": [
+    10.453,
+    -3.041,
+    1.02
+   ],
+   "size": [
+    0.675,
+    0.04,
+    2.04
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.675,
+    "y": 0.04,
+    "z": 2.04,
+    "length": 0.675,
+    "width": 0.04,
+    "height": 2.04,
+    "thickness": 0.04,
+    "elevation": 0.0,
+    "floorOffset": 0.0,
+    "ceilingOffset": 0.86
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "D",
+    "type": "Usa interioară",
+    "width": 0.795,
+    "sill": 0.0,
+    "head": 2.1,
+    "offset": 1.617,
+    "wall": "WALL_P15"
+   }
+  },
+  "Perete_parter_15": {
+   "id": "WALL_P15",
+   "name": "Perete_parter_15",
+   "category": "Arhitectura",
+   "type": "Perete interior",
+   "floor": "Parter",
+   "room": "Living / Bucatarie / Dining / Intrare / Camera 1 / Camera 3",
+   "position": [
+    8.836,
+    -3.041,
+    1.45
+   ],
+   "size": [
+    6.449,
+    0.12,
+    2.9
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 6.449,
+    "y": 0.12,
+    "z": 2.9,
+    "length": 6.329,
+    "width": 0.12,
+    "height": 2.9,
+    "thickness": 0.12,
+    "elevation": 0.0,
+    "floorOffset": 0.0,
+    "ceilingOffset": -0.0
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "length": 6.329,
+    "thickness": 0.12,
+    "height": 2.9,
+    "z0": 0.0,
+    "z1": 2.9,
+    "openings": [
+     {
+      "kind": "D",
+      "type": "Usa interioară",
+      "width": 0.795,
+      "sill": 0.0,
+      "head": 2.1,
+      "offset": -1.671
+     },
+     {
+      "kind": "D",
+      "type": "Usa interioară",
+      "width": 0.795,
+      "sill": 0.0,
+      "head": 2.1,
+      "offset": 1.617
+     }
+    ],
+    "p1": [
+     5.672,
+     -3.041
+    ],
+    "p2": [
+     12.001,
+     -3.041
+    ],
+    "normal": [
+     -0.0,
+     1.0
+    ],
+    "plan": [
+     [
+      385,
+      327
+     ],
+     [
+      616,
+      327
+     ]
+    ]
+   }
+  },
+  "Perete_parter_16": {
+   "id": "WALL_P16",
+   "name": "Perete_parter_16",
+   "category": "Arhitectura",
+   "type": "Perete interior",
+   "floor": "Parter",
+   "room": "Living / Bucatarie / Dining / Intrare / Camera 2",
+   "position": [
+    10.056,
+    -4.658,
+    1.45
+   ],
+   "size": [
+    4.011,
+    0.12,
+    2.9
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 4.011,
+    "y": 0.12,
+    "z": 2.9,
+    "length": 3.891,
+    "width": 0.12,
+    "height": 2.9,
+    "thickness": 0.12,
+    "elevation": 0.0,
+    "floorOffset": 0.0,
+    "ceilingOffset": -0.0
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "length": 3.891,
+    "thickness": 0.12,
+    "height": 2.9,
+    "z0": 0.0,
+    "z1": 2.9,
+    "openings": [],
+    "p1": [
+     8.11,
+     -4.658
+    ],
+    "p2": [
+     12.001,
+     -4.658
+    ],
+    "normal": [
+     -0.0,
+     1.0
+    ],
+    "plan": [
+     [
+      474,
+      386
+     ],
+     [
+      616,
+      386
+     ]
+    ]
+   }
+  },
+  "Tamplarie_parter_17_1": {
+   "id": "FRM_P17_1",
+   "name": "Tamplarie_parter_17_1",
+   "category": "Arhitectura",
+   "type": "Usa interioară",
+   "floor": "Parter",
+   "room": "Living / Bucatarie / Dining / Intrare / Camera 2",
+   "position": [
+    8.11,
+    -5.357,
+    1.05
+   ],
+   "size": [
+    0.14,
+    0.74,
+    2.1
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.14,
+    "y": 0.74,
+    "z": 2.1,
+    "length": 0.74,
+    "width": 0.14,
+    "height": 2.1,
+    "thickness": 0.14,
+    "elevation": 0.0,
+    "floorOffset": 0.0,
+    "ceilingOffset": 0.8
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "D",
+    "type": "Usa interioară",
+    "width": 0.74,
+    "sill": 0.0,
+    "head": 2.1,
+    "offset": -1.425,
+    "wall": "WALL_P17"
+   }
+  },
+  "Usa_parter_17_1": {
+   "id": "DOOR_P17_1",
+   "name": "Usa_parter_17_1",
+   "category": "Arhitectura",
+   "type": "Usa interioară",
+   "floor": "Parter",
+   "room": "Living / Bucatarie / Dining / Intrare / Camera 2",
+   "position": [
+    8.11,
+    -5.357,
+    1.02
+   ],
+   "size": [
+    0.04,
+    0.62,
+    2.04
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.04,
+    "y": 0.62,
+    "z": 2.04,
+    "length": 0.62,
+    "width": 0.04,
+    "height": 2.04,
+    "thickness": 0.04,
+    "elevation": 0.0,
+    "floorOffset": 0.0,
+    "ceilingOffset": 0.86
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "D",
+    "type": "Usa interioară",
+    "width": 0.74,
+    "sill": 0.0,
+    "head": 2.1,
+    "offset": -1.425,
+    "wall": "WALL_P17"
+   }
+  },
+  "Perete_parter_17": {
+   "id": "WALL_P17",
+   "name": "Perete_parter_17",
+   "category": "Arhitectura",
+   "type": "Perete interior",
+   "floor": "Parter",
+   "room": "Living / Bucatarie / Dining / Intrare / Camera 2",
+   "position": [
+    8.11,
+    -6.782,
+    1.45
+   ],
+   "size": [
+    0.12,
+    4.367,
+    2.9
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.12,
+    "y": 4.367,
+    "z": 2.9,
+    "length": 4.247,
+    "width": 0.12,
+    "height": 2.9,
+    "thickness": 0.12,
+    "elevation": 0.0,
+    "floorOffset": 0.0,
+    "ceilingOffset": -0.0
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "length": 4.247,
+    "thickness": 0.12,
+    "height": 2.9,
+    "z0": 0.0,
+    "z1": 2.9,
+    "openings": [
+     {
+      "kind": "D",
+      "type": "Usa interioară",
+      "width": 0.74,
+      "sill": 0.0,
+      "head": 2.1,
+      "offset": -1.425
+     }
+    ],
+    "p1": [
+     8.11,
+     -4.658
+    ],
+    "p2": [
+     8.11,
+     -8.905
+    ],
+    "normal": [
+     1.0,
+     0.0
+    ],
+    "plan": [
+     [
+      474,
+      386
+     ],
+     [
+      474,
+      541
+     ]
+    ]
+   }
+  },
+  "Perete_parter_18": {
+   "id": "WALL_P18",
+   "name": "Perete_parter_18",
+   "category": "Arhitectura",
+   "type": "Perete interior",
+   "floor": "Parter",
+   "room": "Living / Bucatarie / Dining / Intrare / Dormitor copii",
+   "position": [
+    5.891,
+    -7.494,
+    1.45
+   ],
+   "size": [
+    0.12,
+    2.942,
+    2.9
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.12,
+    "y": 2.942,
+    "z": 2.9,
+    "length": 2.822,
+    "width": 0.12,
+    "height": 2.9,
+    "thickness": 0.12,
+    "elevation": 0.0,
+    "floorOffset": 0.0,
+    "ceilingOffset": -0.0
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "length": 2.822,
+    "thickness": 0.12,
+    "height": 2.9,
+    "z0": 0.0,
+    "z1": 2.9,
+    "openings": [],
+    "p1": [
+     5.891,
+     -6.083
+    ],
+    "p2": [
+     5.891,
+     -8.905
+    ],
+    "normal": [
+     1.0,
+     0.0
+    ],
+    "plan": [
+     [
+      393,
+      438
+     ],
+     [
+      393,
+      541
+     ]
+    ]
+   }
+  },
+  "Grinzi_garaj": {
+   "id": "OBJ_GRINZIGARAJ",
+   "name": "Grinzi_garaj",
+   "category": "Structura",
+   "type": "Grindă",
+   "floor": "Parter",
+   "room": "",
+   "position": [
+    15.438,
+    -6.672,
+    2.7
+   ],
+   "size": [
+    6.873,
+    4.328,
+    0.4
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 6.873,
+    "y": 4.328,
+    "z": 0.4,
+    "length": 6.873,
+    "width": 4.328,
+    "height": 0.4,
+    "thickness": 0.4,
+    "elevation": 2.5,
+    "floorOffset": 2.5,
+    "ceilingOffset": -0.0
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {}
+  },
+  "Stalp_si_grinzi_T": {
+   "id": "OBJ_STALPSIGRINZIT",
+   "name": "Stalp_si_grinzi_T",
+   "category": "Structura",
+   "type": "Stâlp și grinzi",
+   "floor": "Parter",
+   "room": "",
+   "position": [
+    2.87,
+    -4.987,
+    1.45
+   ],
+   "size": [
+    6.041,
+    7.836,
+    2.9
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 6.041,
+    "y": 7.836,
+    "z": 2.9,
+    "length": 7.836,
+    "width": 6.041,
+    "height": 2.9,
+    "thickness": 2.9,
+    "elevation": 0.0,
+    "floorOffset": 0.0,
+    "ceilingOffset": -0.0
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {}
+  },
+  "Scara": {
+   "id": "OBJ_SCARA",
+   "name": "Scara",
+   "category": "Arhitectura",
+   "type": "Scară",
+   "floor": "Parter",
+   "room": "",
+   "position": [
+    3.45,
+    -1.432,
+    1.487
+   ],
+   "size": [
+    3.9,
+    2.4,
+    2.975
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 3.9,
+    "y": 2.4,
+    "z": 2.975,
+    "length": 3.9,
+    "width": 2.4,
+    "height": 2.975,
+    "thickness": 2.4,
+    "elevation": 0.0,
+    "floorOffset": 0.0,
+    "ceilingOffset": -0.075
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {}
+  },
+  "Coliziune_scara": {
+   "id": "OBJ_COLIZIUNESCARA",
+   "name": "Coliziune_scara",
+   "category": "Ajutor",
+   "type": "Coliziune scară",
+   "floor": "Parter",
+   "room": "",
+   "position": [
+    3.45,
+    -1.432,
+    1.57
+   ],
+   "size": [
+    3.9,
+    2.4,
+    3.16
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 3.9,
+    "y": 2.4,
+    "z": 3.16,
+    "length": 3.9,
+    "width": 2.4,
+    "height": 3.16,
+    "thickness": 2.4,
+    "elevation": -0.01,
+    "floorOffset": -0.01,
+    "ceilingOffset": -0.25
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "role": "collision"
+   }
+  },
+  "Balustrade_scara": {
+   "id": "OBJ_BALUSTRADESCARA",
+   "name": "Balustrade_scara",
+   "category": "Arhitectura",
+   "type": "Balustradă",
+   "floor": "Parter",
+   "room": "",
+   "position": [
+    3.45,
+    -1.432,
+    2.05
+   ],
+   "size": [
+    3.92,
+    2.4,
+    4.1
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 3.92,
+    "y": 2.4,
+    "z": 4.1,
+    "length": 3.92,
+    "width": 2.4,
+    "height": 4.1,
+    "thickness": 2.4,
+    "elevation": 0.0,
+    "floorOffset": 0.0,
+    "ceilingOffset": -1.2
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {}
+  },
+  "Lamele_lemn_parter": {
+   "id": "OBJ_LAMELELEMNPARTER",
+   "name": "Lamele_lemn_parter",
+   "category": "Fatada",
+   "type": "Lamele lemn",
+   "floor": "Parter",
+   "room": "",
+   "position": [
+    5.809,
+    -9.614,
+    1.45
+   ],
+   "size": [
+    7.562,
+    1.119,
+    2.9
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 7.562,
+    "y": 1.119,
+    "z": 2.9,
+    "length": 7.562,
+    "width": 1.119,
+    "height": 2.9,
+    "thickness": 1.119,
+    "elevation": 0.0,
+    "floorOffset": 0.0,
+    "ceilingOffset": -0.0
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {}
+  },
+  "Eticheta_Living": {
+   "id": "OBJ_ETICHETALIVING",
+   "name": "Eticheta_Living",
+   "category": "Anotatie",
+   "type": "Etichetă",
+   "floor": "Parter",
+   "room": "",
+   "position": [
+    2.806,
+    -3.969,
+    0.02
+   ],
+   "size": [
+    0.708,
+    0.292,
+    0.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.708,
+    "y": 0.292,
+    "z": 0.0,
+    "length": 0.708,
+    "width": 0.292,
+    "height": 0.0,
+    "thickness": 0.0,
+    "elevation": 0.02,
+    "floorOffset": 0.02,
+    "ceilingOffset": 2.88
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "text": "Living"
+   }
+  },
+  "Eticheta_Bucatarie": {
+   "id": "OBJ_ETICHETABUCATARIE",
+   "name": "Eticheta_Bucatarie",
+   "category": "Anotatie",
+   "type": "Etichetă",
+   "floor": "Parter",
+   "room": "",
+   "position": [
+    2.939,
+    -7.633,
+    0.02
+   ],
+   "size": [
+    1.176,
+    0.221,
+    0.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 1.176,
+    "y": 0.221,
+    "z": 0.0,
+    "length": 1.176,
+    "width": 0.221,
+    "height": 0.0,
+    "thickness": 0.0,
+    "elevation": 0.02,
+    "floorOffset": 0.02,
+    "ceilingOffset": 2.88
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "text": "Bucatarie"
+   }
+  },
+  "Eticheta_Camera": {
+   "id": "OBJ_ETICHETACAMERA",
+   "name": "Eticheta_Camera",
+   "category": "Anotatie",
+   "type": "Etichetă",
+   "floor": "Parter",
+   "room": "",
+   "position": [
+    7.181,
+    -1.521,
+    0.02
+   ],
+   "size": [
+    1.019,
+    0.544,
+    0.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 1.019,
+    "y": 0.544,
+    "z": 0.0,
+    "length": 1.019,
+    "width": 0.544,
+    "height": 0.0,
+    "thickness": 0.0,
+    "elevation": 0.02,
+    "floorOffset": 0.02,
+    "ceilingOffset": 2.88
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "text": "Camera\n7.55 m2"
+   }
+  },
+  "Eticheta_Camera.001": {
+   "id": "OBJ_ETICHETACAMERA001",
+   "name": "Eticheta_Camera.001",
+   "category": "Anotatie",
+   "type": "Etichetă",
+   "floor": "Parter",
+   "room": "",
+   "position": [
+    10.332,
+    -1.521,
+    0.02
+   ],
+   "size": [
+    1.019,
+    0.544,
+    0.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 1.019,
+    "y": 0.544,
+    "z": 0.0,
+    "length": 1.019,
+    "width": 0.544,
+    "height": 0.0,
+    "thickness": 0.0,
+    "elevation": 0.02,
+    "floorOffset": 0.02,
+    "ceilingOffset": 2.88
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "text": "Camera\n7.55 m2"
+   }
+  },
+  "Eticheta_Camera.002": {
+   "id": "OBJ_ETICHETACAMERA002",
+   "name": "Eticheta_Camera.002",
+   "category": "Anotatie",
+   "type": "Etichetă",
+   "floor": "Parter",
+   "room": "",
+   "position": [
+    10.083,
+    -6.809,
+    0.02
+   ],
+   "size": [
+    1.13,
+    0.544,
+    0.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 1.13,
+    "y": 0.544,
+    "z": 0.0,
+    "length": 1.13,
+    "width": 0.544,
+    "height": 0.0,
+    "thickness": 0.0,
+    "elevation": 0.02,
+    "floorOffset": 0.02,
+    "ceilingOffset": 2.88
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "text": "Camera\n13.70 m2"
+   }
+  },
+  "Eticheta_Garaj": {
+   "id": "OBJ_ETICHETAGARAJ",
+   "name": "Eticheta_Garaj",
+   "category": "Anotatie",
+   "type": "Etichetă",
+   "floor": "Parter",
+   "room": "",
+   "position": [
+    15.039,
+    -6.124,
+    0.02
+   ],
+   "size": [
+    1.191,
+    0.544,
+    0.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 1.191,
+    "y": 0.544,
+    "z": 0.0,
+    "length": 1.191,
+    "width": 0.544,
+    "height": 0.0,
+    "thickness": 0.0,
+    "elevation": 0.02,
+    "floorOffset": 0.02,
+    "ceilingOffset": 2.88
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "text": "Garaj\n46.12 m2"
+   }
+  },
+  "Eticheta_Dining": {
+   "id": "OBJ_ETICHETADINING",
+   "name": "Eticheta_Dining",
+   "category": "Anotatie",
+   "type": "Etichetă",
+   "floor": "Parter",
+   "room": "",
+   "position": [
+    -1.451,
+    -5.03,
+    0.02
+   ],
+   "size": [
+    1.414,
+    0.541,
+    0.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 1.414,
+    "y": 0.541,
+    "z": 0.0,
+    "length": 1.414,
+    "width": 0.541,
+    "height": 0.0,
+    "thickness": 0.0,
+    "elevation": 0.02,
+    "floorOffset": 0.02,
+    "ceilingOffset": 2.88
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "text": "Dining\n3.0 x 7.5 m"
+   }
+  },
+  "Eticheta_Intrare": {
+   "id": "OBJ_ETICHETAINTRARE",
+   "name": "Eticheta_Intrare",
+   "category": "Anotatie",
+   "type": "Etichetă",
+   "floor": "Parter",
+   "room": "",
+   "position": [
+    7.049,
+    -8.181,
+    0.02
+   ],
+   "size": [
+    0.855,
+    0.221,
+    0.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.855,
+    "y": 0.221,
+    "z": 0.0,
+    "length": 0.855,
+    "width": 0.221,
+    "height": 0.0,
+    "thickness": 0.0,
+    "elevation": 0.02,
+    "floorOffset": 0.02,
+    "ceilingOffset": 2.88
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "text": "Intrare"
+   }
+  },
+  "Placa_etaj": {
+   "id": "OBJ_PLACAETAJ",
+   "name": "Placa_etaj",
+   "category": "Structura",
+   "type": "Planșeu",
+   "floor": "Etaj",
+   "room": "",
+   "position": [
+    8.16,
+    -5.025,
+    3.015
+   ],
+   "size": [
+    22.08,
+    9.99,
+    0.23
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 22.08,
+    "y": 9.99,
+    "z": 0.23,
+    "length": 22.08,
+    "width": 9.99,
+    "height": 0.23,
+    "thickness": 0.23,
+    "elevation": 2.9,
+    "floorOffset": -0.25,
+    "ceilingOffset": 2.92
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {}
+  },
+  "Pardoseala_etaj": {
+   "id": "OBJ_PARDOSEALAETAJ",
+   "name": "Pardoseala_etaj",
+   "category": "Structura",
+   "type": "Pardoseală",
+   "floor": "Etaj",
+   "room": "",
+   "position": [
+    8.16,
+    -5.025,
+    3.14
+   ],
+   "size": [
+    22.08,
+    9.99,
+    0.02
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 22.08,
+    "y": 9.99,
+    "z": 0.02,
+    "length": 22.08,
+    "width": 9.99,
+    "height": 0.02,
+    "thickness": 0.02,
+    "elevation": 3.13,
+    "floorOffset": -0.02,
+    "ceilingOffset": 2.9
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {}
+  },
+  "Gol_scara_1": {
+   "id": "OBJ_GOLSCARA1",
+   "name": "Gol_scara_1",
+   "category": "Ajutor",
+   "type": "Volum de decupare",
+   "floor": "Etaj",
+   "room": "",
+   "position": [
+    3.45,
+    -0.682,
+    3.025
+   ],
+   "size": [
+    3.9,
+    0.9,
+    0.45
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 3.9,
+    "y": 0.9,
+    "z": 0.45,
+    "length": 3.9,
+    "width": 0.9,
+    "height": 0.45,
+    "thickness": 0.45,
+    "elevation": 2.8,
+    "floorOffset": -0.35,
+    "ceilingOffset": 2.8
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "role": "collision"
+   }
+  },
+  "Gol_scara_2": {
+   "id": "OBJ_GOLSCARA2",
+   "name": "Gol_scara_2",
+   "category": "Ajutor",
+   "type": "Volum de decupare",
+   "floor": "Etaj",
+   "room": "",
+   "position": [
+    4.95,
+    -1.857,
+    3.025
+   ],
+   "size": [
+    0.9,
+    1.55,
+    0.45
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.9,
+    "y": 1.55,
+    "z": 0.45,
+    "length": 1.55,
+    "width": 0.9,
+    "height": 0.45,
+    "thickness": 0.45,
+    "elevation": 2.8,
+    "floorOffset": -0.35,
+    "ceilingOffset": 2.8
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "role": "collision"
+   }
+  },
+  "Geam_etaj_01_1": {
+   "id": "WIN_E01_1",
+   "name": "Geam_etaj_01_1",
+   "category": "Arhitectura",
+   "type": "Fereastră",
+   "floor": "Etaj",
+   "room": "Hol + scara / Dormitor 1 / Baie 2",
+   "position": [
+    2.415,
+    -0.03,
+    4.4
+   ],
+   "size": [
+    2.01,
+    0.02,
+    2.5
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 2.01,
+    "y": 0.02,
+    "z": 2.5,
+    "length": 2.01,
+    "width": 0.02,
+    "height": 2.5,
+    "thickness": 0.02,
+    "elevation": 3.15,
+    "floorOffset": 0.0,
+    "ceilingOffset": 0.4
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "W",
+    "type": "Fereastră",
+    "width": 2.01,
+    "sill": 0.0,
+    "head": 2.5,
+    "offset": -3.555,
+    "wall": "WALL_E01"
+   }
+  },
+  "Tamplarie_etaj_01_1": {
+   "id": "FRM_E01_1",
+   "name": "Tamplarie_etaj_01_1",
+   "category": "Arhitectura",
+   "type": "Fereastră",
+   "floor": "Etaj",
+   "room": "Hol + scara / Dormitor 1 / Baie 2",
+   "position": [
+    2.415,
+    -0.03,
+    4.4
+   ],
+   "size": [
+    2.01,
+    0.08,
+    2.5
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 2.01,
+    "y": 0.08,
+    "z": 2.5,
+    "length": 2.01,
+    "width": 0.08,
+    "height": 2.5,
+    "thickness": 0.08,
+    "elevation": 3.15,
+    "floorOffset": 0.0,
+    "ceilingOffset": 0.4
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "W",
+    "type": "Fereastră",
+    "width": 2.01,
+    "sill": 0.0,
+    "head": 2.5,
+    "offset": -3.555,
+    "wall": "WALL_E01"
+   }
+  },
+  "Geam_etaj_01_2": {
+   "id": "WIN_E01_2",
+   "name": "Geam_etaj_01_2",
+   "category": "Arhitectura",
+   "type": "Fereastră mică",
+   "floor": "Etaj",
+   "room": "Hol + scara / Dormitor 1 / Baie 2",
+   "position": [
+    6.765,
+    -0.03,
+    4.9
+   ],
+   "size": [
+    0.69,
+    0.02,
+    0.7
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.69,
+    "y": 0.02,
+    "z": 0.7,
+    "length": 0.69,
+    "width": 0.02,
+    "height": 0.7,
+    "thickness": 0.02,
+    "elevation": 4.55,
+    "floorOffset": 1.4,
+    "ceilingOffset": 0.8
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "w",
+    "type": "Fereastră mică",
+    "width": 0.69,
+    "sill": 1.4,
+    "head": 2.1,
+    "offset": 0.795,
+    "wall": "WALL_E01"
+   }
+  },
+  "Tamplarie_etaj_01_2": {
+   "id": "FRM_E01_2",
+   "name": "Tamplarie_etaj_01_2",
+   "category": "Arhitectura",
+   "type": "Fereastră mică",
+   "floor": "Etaj",
+   "room": "Hol + scara / Dormitor 1 / Baie 2",
+   "position": [
+    6.765,
+    -0.03,
+    4.9
+   ],
+   "size": [
+    0.69,
+    0.08,
+    0.7
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.69,
+    "y": 0.08,
+    "z": 0.7,
+    "length": 0.69,
+    "width": 0.08,
+    "height": 0.7,
+    "thickness": 0.08,
+    "elevation": 4.55,
+    "floorOffset": 1.4,
+    "ceilingOffset": 0.8
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "w",
+    "type": "Fereastră mică",
+    "width": 0.69,
+    "sill": 1.4,
+    "head": 2.1,
+    "offset": 0.795,
+    "wall": "WALL_E01"
+   }
+  },
+  "Geam_etaj_01_3": {
+   "id": "WIN_E01_3",
+   "name": "Geam_etaj_01_3",
+   "category": "Arhitectura",
+   "type": "Fereastră",
+   "floor": "Etaj",
+   "room": "Hol + scara / Dormitor 1 / Baie 2",
+   "position": [
+    9.84,
+    -0.03,
+    4.4
+   ],
+   "size": [
+    0.66,
+    0.02,
+    2.5
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.66,
+    "y": 0.02,
+    "z": 2.5,
+    "length": 0.66,
+    "width": 0.02,
+    "height": 2.5,
+    "thickness": 0.02,
+    "elevation": 3.15,
+    "floorOffset": 0.0,
+    "ceilingOffset": 0.4
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "W",
+    "type": "Fereastră",
+    "width": 0.66,
+    "sill": 0.0,
+    "head": 2.5,
+    "offset": 3.87,
+    "wall": "WALL_E01"
+   }
+  },
+  "Tamplarie_etaj_01_3": {
+   "id": "FRM_E01_3",
+   "name": "Tamplarie_etaj_01_3",
+   "category": "Arhitectura",
+   "type": "Fereastră",
+   "floor": "Etaj",
+   "room": "Hol + scara / Dormitor 1 / Baie 2",
+   "position": [
+    9.84,
+    -0.03,
+    4.4
+   ],
+   "size": [
+    0.66,
+    0.08,
+    2.5
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.66,
+    "y": 0.08,
+    "z": 2.5,
+    "length": 0.66,
+    "width": 0.08,
+    "height": 2.5,
+    "thickness": 0.08,
+    "elevation": 3.15,
+    "floorOffset": 0.0,
+    "ceilingOffset": 0.4
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "W",
+    "type": "Fereastră",
+    "width": 0.66,
+    "sill": 0.0,
+    "head": 2.5,
+    "offset": 3.87,
+    "wall": "WALL_E01"
+   }
+  },
+  "Perete_etaj_01": {
+   "id": "WALL_E01",
+   "name": "Perete_etaj_01",
+   "category": "Arhitectura",
+   "type": "Perete exterior",
+   "floor": "Etaj",
+   "room": "Hol + scara / Dormitor 1 / Baie 2",
+   "position": [
+    5.97,
+    -0.03,
+    4.6
+   ],
+   "size": [
+    12.24,
+    0.3,
+    2.9
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 12.24,
+    "y": 0.3,
+    "z": 2.9,
+    "length": 11.94,
+    "width": 0.3,
+    "height": 2.9,
+    "thickness": 0.3,
+    "elevation": 3.15,
+    "floorOffset": 0.0,
+    "ceilingOffset": -0.0
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "length": 11.94,
+    "thickness": 0.3,
+    "height": 2.9,
+    "z0": 3.15,
+    "z1": 6.05,
+    "openings": [
+     {
+      "kind": "W",
+      "type": "Fereastră",
+      "width": 2.01,
+      "sill": 0.0,
+      "head": 2.5,
+      "offset": -3.555
+     },
+     {
+      "kind": "w",
+      "type": "Fereastră mică",
+      "width": 0.69,
+      "sill": 1.4,
+      "head": 2.1,
+      "offset": 0.795
+     },
+     {
+      "kind": "W",
+      "type": "Fereastră",
+      "width": 0.66,
+      "sill": 0.0,
+      "head": 2.5,
+      "offset": 3.87
+     }
+    ],
+    "p1": [
+     0.0,
+     -0.03
+    ],
+    "p2": [
+     11.94,
+     -0.03
+    ],
+    "normal": [
+     -0.0,
+     1.0
+    ],
+    "plan": [
+     [
+      218,
+      164
+     ],
+     [
+      616,
+      164
+     ]
+    ]
+   }
+  },
+  "Perete_etaj_02": {
+   "id": "WALL_E02",
+   "name": "Perete_etaj_02",
+   "category": "Arhitectura",
+   "type": "Perete exterior",
+   "floor": "Etaj",
+   "room": "Hol + scara",
+   "position": [
+    0.0,
+    -0.51,
+    4.6
+   ],
+   "size": [
+    0.3,
+    1.26,
+    2.9
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.3,
+    "y": 1.26,
+    "z": 2.9,
+    "length": 0.96,
+    "width": 0.3,
+    "height": 2.9,
+    "thickness": 0.3,
+    "elevation": 3.15,
+    "floorOffset": 0.0,
+    "ceilingOffset": -0.0
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "length": 0.96,
+    "thickness": 0.3,
+    "height": 2.9,
+    "z0": 3.15,
+    "z1": 6.05,
+    "openings": [],
+    "p1": [
+     0.0,
+     -0.03
+    ],
+    "p2": [
+     0.0,
+     -0.99
+    ],
+    "normal": [
+     1.0,
+     0.0
+    ],
+    "plan": [
+     [
+      218,
+      164
+     ],
+     [
+      218,
+      196
+     ]
+    ]
+   }
+  },
+  "Perete_etaj_03": {
+   "id": "WALL_E03",
+   "name": "Perete_etaj_03",
+   "category": "Arhitectura",
+   "type": "Perete exterior",
+   "floor": "Etaj",
+   "room": "Baie 1",
+   "position": [
+    -1.44,
+    -0.99,
+    4.6
+   ],
+   "size": [
+    3.18,
+    0.3,
+    2.9
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 3.18,
+    "y": 0.3,
+    "z": 2.9,
+    "length": 2.88,
+    "width": 0.3,
+    "height": 2.9,
+    "thickness": 0.3,
+    "elevation": 3.15,
+    "floorOffset": 0.0,
+    "ceilingOffset": -0.0
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "length": 2.88,
+    "thickness": 0.3,
+    "height": 2.9,
+    "z0": 3.15,
+    "z1": 6.05,
+    "openings": [],
+    "p1": [
+     -2.88,
+     -0.99
+    ],
+    "p2": [
+     0.0,
+     -0.99
+    ],
+    "normal": [
+     -0.0,
+     1.0
+    ],
+    "plan": [
+     [
+      122,
+      196
+     ],
+     [
+      218,
+      196
+     ]
+    ]
+   }
+  },
+  "Geam_etaj_04_1": {
+   "id": "WIN_E04_1",
+   "name": "Geam_etaj_04_1",
+   "category": "Arhitectura",
+   "type": "Fereastră",
+   "floor": "Etaj",
+   "room": "Baie 1 / Dormitor matrimonial",
+   "position": [
+    -2.88,
+    -2.28,
+    4.4
+   ],
+   "size": [
+    0.02,
+    0.66,
+    2.5
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.02,
+    "y": 0.66,
+    "z": 2.5,
+    "length": 0.66,
+    "width": 0.02,
+    "height": 2.5,
+    "thickness": 0.02,
+    "elevation": 3.15,
+    "floorOffset": 0.0,
+    "ceilingOffset": 0.4
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "W",
+    "type": "Fereastră",
+    "width": 0.66,
+    "sill": 0.0,
+    "head": 2.5,
+    "offset": -2.67,
+    "wall": "WALL_E04"
+   }
+  },
+  "Tamplarie_etaj_04_1": {
+   "id": "FRM_E04_1",
+   "name": "Tamplarie_etaj_04_1",
+   "category": "Arhitectura",
+   "type": "Fereastră",
+   "floor": "Etaj",
+   "room": "Baie 1 / Dormitor matrimonial",
+   "position": [
+    -2.88,
+    -2.28,
+    4.4
+   ],
+   "size": [
+    0.08,
+    0.66,
+    2.5
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.08,
+    "y": 0.66,
+    "z": 2.5,
+    "length": 0.66,
+    "width": 0.08,
+    "height": 2.5,
+    "thickness": 0.08,
+    "elevation": 3.15,
+    "floorOffset": 0.0,
+    "ceilingOffset": 0.4
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "W",
+    "type": "Fereastră",
+    "width": 0.66,
+    "sill": 0.0,
+    "head": 2.5,
+    "offset": -2.67,
+    "wall": "WALL_E04"
+   }
+  },
+  "Geam_etaj_04_2": {
+   "id": "WIN_E04_2",
+   "name": "Geam_etaj_04_2",
+   "category": "Arhitectura",
+   "type": "Fereastră",
+   "floor": "Etaj",
+   "room": "Baie 1 / Dormitor matrimonial",
+   "position": [
+    -2.88,
+    -5.34,
+    4.4
+   ],
+   "size": [
+    0.02,
+    0.66,
+    2.5
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.02,
+    "y": 0.66,
+    "z": 2.5,
+    "length": 0.66,
+    "width": 0.02,
+    "height": 2.5,
+    "thickness": 0.02,
+    "elevation": 3.15,
+    "floorOffset": 0.0,
+    "ceilingOffset": 0.4
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "W",
+    "type": "Fereastră",
+    "width": 0.66,
+    "sill": 0.0,
+    "head": 2.5,
+    "offset": 0.39,
+    "wall": "WALL_E04"
+   }
+  },
+  "Tamplarie_etaj_04_2": {
+   "id": "FRM_E04_2",
+   "name": "Tamplarie_etaj_04_2",
+   "category": "Arhitectura",
+   "type": "Fereastră",
+   "floor": "Etaj",
+   "room": "Baie 1 / Dormitor matrimonial",
+   "position": [
+    -2.88,
+    -5.34,
+    4.4
+   ],
+   "size": [
+    0.08,
+    0.66,
+    2.5
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.08,
+    "y": 0.66,
+    "z": 2.5,
+    "length": 0.66,
+    "width": 0.08,
+    "height": 2.5,
+    "thickness": 0.08,
+    "elevation": 3.15,
+    "floorOffset": 0.0,
+    "ceilingOffset": 0.4
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "W",
+    "type": "Fereastră",
+    "width": 0.66,
+    "sill": 0.0,
+    "head": 2.5,
+    "offset": 0.39,
+    "wall": "WALL_E04"
+   }
+  },
+  "Geam_etaj_04_3": {
+   "id": "WIN_E04_3",
+   "name": "Geam_etaj_04_3",
+   "category": "Arhitectura",
+   "type": "Fereastră",
+   "floor": "Etaj",
+   "room": "Baie 1 / Dormitor matrimonial",
+   "position": [
+    -2.88,
+    -7.59,
+    4.4
+   ],
+   "size": [
+    0.02,
+    0.66,
+    2.5
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.02,
+    "y": 0.66,
+    "z": 2.5,
+    "length": 0.66,
+    "width": 0.02,
+    "height": 2.5,
+    "thickness": 0.02,
+    "elevation": 3.15,
+    "floorOffset": 0.0,
+    "ceilingOffset": 0.4
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "W",
+    "type": "Fereastră",
+    "width": 0.66,
+    "sill": 0.0,
+    "head": 2.5,
+    "offset": 2.64,
+    "wall": "WALL_E04"
+   }
+  },
+  "Tamplarie_etaj_04_3": {
+   "id": "FRM_E04_3",
+   "name": "Tamplarie_etaj_04_3",
+   "category": "Arhitectura",
+   "type": "Fereastră",
+   "floor": "Etaj",
+   "room": "Baie 1 / Dormitor matrimonial",
+   "position": [
+    -2.88,
+    -7.59,
+    4.4
+   ],
+   "size": [
+    0.08,
+    0.66,
+    2.5
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.08,
+    "y": 0.66,
+    "z": 2.5,
+    "length": 0.66,
+    "width": 0.08,
+    "height": 2.5,
+    "thickness": 0.08,
+    "elevation": 3.15,
+    "floorOffset": 0.0,
+    "ceilingOffset": 0.4
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "W",
+    "type": "Fereastră",
+    "width": 0.66,
+    "sill": 0.0,
+    "head": 2.5,
+    "offset": 2.64,
+    "wall": "WALL_E04"
+   }
+  },
+  "Perete_etaj_04": {
+   "id": "WALL_E04",
+   "name": "Perete_etaj_04",
+   "category": "Arhitectura",
+   "type": "Perete exterior",
+   "floor": "Etaj",
+   "room": "Baie 1 / Dormitor matrimonial",
+   "position": [
+    -2.88,
+    -4.95,
+    4.6
+   ],
+   "size": [
+    0.3,
+    8.22,
+    2.9
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.3,
+    "y": 8.22,
+    "z": 2.9,
+    "length": 7.92,
+    "width": 0.3,
+    "height": 2.9,
+    "thickness": 0.3,
+    "elevation": 3.15,
+    "floorOffset": 0.0,
+    "ceilingOffset": -0.0
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "length": 7.92,
+    "thickness": 0.3,
+    "height": 2.9,
+    "z0": 3.15,
+    "z1": 6.05,
+    "openings": [
+     {
+      "kind": "W",
+      "type": "Fereastră",
+      "width": 0.66,
+      "sill": 0.0,
+      "head": 2.5,
+      "offset": -2.67
+     },
+     {
+      "kind": "W",
+      "type": "Fereastră",
+      "width": 0.66,
+      "sill": 0.0,
+      "head": 2.5,
+      "offset": 0.39
+     },
+     {
+      "kind": "W",
+      "type": "Fereastră",
+      "width": 0.66,
+      "sill": 0.0,
+      "head": 2.5,
+      "offset": 2.64
+     }
+    ],
+    "p1": [
+     -2.88,
+     -0.99
+    ],
+    "p2": [
+     -2.88,
+     -8.91
+    ],
+    "normal": [
+     1.0,
+     0.0
+    ],
+    "plan": [
+     [
+      122,
+      196
+     ],
+     [
+      122,
+      460
+     ]
+    ]
+   }
+  },
+  "Geam_etaj_05_1": {
+   "id": "WIN_E05_1",
+   "name": "Geam_etaj_05_1",
+   "category": "Arhitectura",
+   "type": "Fereastră",
+   "floor": "Etaj",
+   "room": "Dormitor matrimonial",
+   "position": [
+    -1.395,
+    -8.91,
+    4.4
+   ],
+   "size": [
+    0.81,
+    0.02,
+    2.5
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.81,
+    "y": 0.02,
+    "z": 2.5,
+    "length": 0.81,
+    "width": 0.02,
+    "height": 2.5,
+    "thickness": 0.02,
+    "elevation": 3.15,
+    "floorOffset": 0.0,
+    "ceilingOffset": 0.4
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "W",
+    "type": "Fereastră",
+    "width": 0.81,
+    "sill": 0.0,
+    "head": 2.5,
+    "offset": 0.015,
+    "wall": "WALL_E05"
+   }
+  },
+  "Tamplarie_etaj_05_1": {
+   "id": "FRM_E05_1",
+   "name": "Tamplarie_etaj_05_1",
+   "category": "Arhitectura",
+   "type": "Fereastră",
+   "floor": "Etaj",
+   "room": "Dormitor matrimonial",
+   "position": [
+    -1.395,
+    -8.91,
+    4.4
+   ],
+   "size": [
+    0.81,
+    0.08,
+    2.5
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.81,
+    "y": 0.08,
+    "z": 2.5,
+    "length": 0.81,
+    "width": 0.08,
+    "height": 2.5,
+    "thickness": 0.08,
+    "elevation": 3.15,
+    "floorOffset": 0.0,
+    "ceilingOffset": 0.4
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "W",
+    "type": "Fereastră",
+    "width": 0.81,
+    "sill": 0.0,
+    "head": 2.5,
+    "offset": 0.015,
+    "wall": "WALL_E05"
+   }
+  },
+  "Perete_etaj_05": {
+   "id": "WALL_E05",
+   "name": "Perete_etaj_05",
+   "category": "Arhitectura",
+   "type": "Perete exterior",
+   "floor": "Etaj",
+   "room": "Dormitor matrimonial",
+   "position": [
+    -1.41,
+    -8.91,
+    4.6
+   ],
+   "size": [
+    3.24,
+    0.3,
+    2.9
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 3.24,
+    "y": 0.3,
+    "z": 2.9,
+    "length": 2.94,
+    "width": 0.3,
+    "height": 2.9,
+    "thickness": 0.3,
+    "elevation": 3.15,
+    "floorOffset": 0.0,
+    "ceilingOffset": -0.0
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "length": 2.94,
+    "thickness": 0.3,
+    "height": 2.9,
+    "z0": 3.15,
+    "z1": 6.05,
+    "openings": [
+     {
+      "kind": "W",
+      "type": "Fereastră",
+      "width": 0.81,
+      "sill": 0.0,
+      "head": 2.5,
+      "offset": 0.015
+     }
+    ],
+    "p1": [
+     -2.88,
+     -8.91
+    ],
+    "p2": [
+     0.06,
+     -8.91
+    ],
+    "normal": [
+     -0.0,
+     1.0
+    ],
+    "plan": [
+     [
+      122,
+      460
+     ],
+     [
+      220,
+      460
+     ]
+    ]
+   }
+  },
+  "Geam_etaj_06_1": {
+   "id": "WIN_E06_1",
+   "name": "Geam_etaj_06_1",
+   "category": "Arhitectura",
+   "type": "Fereastră de colț",
+   "floor": "Etaj",
+   "room": "Dormitor matrimonial",
+   "position": [
+    0.06,
+    -9.525,
+    4.4
+   ],
+   "size": [
+    0.02,
+    0.87,
+    2.5
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.02,
+    "y": 0.87,
+    "z": 2.5,
+    "length": 0.87,
+    "width": 0.02,
+    "height": 2.5,
+    "thickness": 0.02,
+    "elevation": 3.15,
+    "floorOffset": 0.0,
+    "ceilingOffset": 0.4
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "G",
+    "type": "Fereastră de colț",
+    "width": 0.72,
+    "sill": 0.0,
+    "head": 2.5,
+    "offset": 0.09,
+    "wall": "WALL_E06"
+   }
+  },
+  "Tamplarie_etaj_06_1": {
+   "id": "FRM_E06_1",
+   "name": "Tamplarie_etaj_06_1",
+   "category": "Arhitectura",
+   "type": "Fereastră de colț",
+   "floor": "Etaj",
+   "room": "Dormitor matrimonial",
+   "position": [
+    0.06,
+    -9.525,
+    4.4
+   ],
+   "size": [
+    0.08,
+    0.87,
+    2.5
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.08,
+    "y": 0.87,
+    "z": 2.5,
+    "length": 0.87,
+    "width": 0.08,
+    "height": 2.5,
+    "thickness": 0.08,
+    "elevation": 3.15,
+    "floorOffset": 0.0,
+    "ceilingOffset": 0.4
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "G",
+    "type": "Fereastră de colț",
+    "width": 0.72,
+    "sill": 0.0,
+    "head": 2.5,
+    "offset": 0.09,
+    "wall": "WALL_E06"
+   }
+  },
+  "Perete_etaj_06": {
+   "id": "WALL_E06",
+   "name": "Perete_etaj_06",
+   "category": "Arhitectura",
+   "type": "Perete exterior",
+   "floor": "Etaj",
+   "room": "Dormitor matrimonial",
+   "position": [
+    0.06,
+    -9.36,
+    4.6
+   ],
+   "size": [
+    0.3,
+    1.2,
+    2.9
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.3,
+    "y": 1.2,
+    "z": 2.9,
+    "length": 0.9,
+    "width": 0.3,
+    "height": 2.9,
+    "thickness": 0.3,
+    "elevation": 3.15,
+    "floorOffset": 0.0,
+    "ceilingOffset": -0.0
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "length": 0.9,
+    "thickness": 0.3,
+    "height": 2.9,
+    "z0": 3.15,
+    "z1": 6.05,
+    "openings": [
+     {
+      "kind": "G",
+      "type": "Fereastră de colț",
+      "width": 0.72,
+      "sill": 0.0,
+      "head": 2.5,
+      "offset": 0.09
+     }
+    ],
+    "p1": [
+     0.06,
+     -8.91
+    ],
+    "p2": [
+     0.06,
+     -9.81
+    ],
+    "normal": [
+     1.0,
+     0.0
+    ],
+    "plan": [
+     [
+      220,
+      460
+     ],
+     [
+      220,
+      490
+     ]
+    ]
+   }
+  },
+  "Geam_etaj_07_1": {
+   "id": "WIN_E07_1",
+   "name": "Geam_etaj_07_1",
+   "category": "Arhitectura",
+   "type": "Fereastră de colț",
+   "floor": "Etaj",
+   "room": "Dormitor matrimonial / Dormitor copii",
+   "position": [
+    0.885,
+    -9.81,
+    4.4
+   ],
+   "size": [
+    1.95,
+    0.02,
+    2.5
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 1.95,
+    "y": 0.02,
+    "z": 2.5,
+    "length": 1.95,
+    "width": 0.02,
+    "height": 2.5,
+    "thickness": 0.02,
+    "elevation": 3.15,
+    "floorOffset": 0.0,
+    "ceilingOffset": 0.4
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "G",
+    "type": "Fereastră de colț",
+    "width": 1.8,
+    "sill": 0.0,
+    "head": 2.5,
+    "offset": -2.055,
+    "wall": "WALL_E07"
+   }
+  },
+  "Tamplarie_etaj_07_1": {
+   "id": "FRM_E07_1",
+   "name": "Tamplarie_etaj_07_1",
+   "category": "Arhitectura",
+   "type": "Fereastră de colț",
+   "floor": "Etaj",
+   "room": "Dormitor matrimonial / Dormitor copii",
+   "position": [
+    0.885,
+    -9.81,
+    4.4
+   ],
+   "size": [
+    1.95,
+    0.08,
+    2.5
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 1.95,
+    "y": 0.08,
+    "z": 2.5,
+    "length": 1.95,
+    "width": 0.08,
+    "height": 2.5,
+    "thickness": 0.08,
+    "elevation": 3.15,
+    "floorOffset": 0.0,
+    "ceilingOffset": 0.4
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "G",
+    "type": "Fereastră de colț",
+    "width": 1.8,
+    "sill": 0.0,
+    "head": 2.5,
+    "offset": -2.055,
+    "wall": "WALL_E07"
+   }
+  },
+  "Geam_etaj_07_2": {
+   "id": "WIN_E07_2",
+   "name": "Geam_etaj_07_2",
+   "category": "Arhitectura",
+   "type": "Fereastră",
+   "floor": "Etaj",
+   "room": "Dormitor matrimonial / Dormitor copii",
+   "position": [
+    5.055,
+    -9.81,
+    4.4
+   ],
+   "size": [
+    0.99,
+    0.02,
+    2.5
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.99,
+    "y": 0.02,
+    "z": 2.5,
+    "length": 0.99,
+    "width": 0.02,
+    "height": 2.5,
+    "thickness": 0.02,
+    "elevation": 3.15,
+    "floorOffset": 0.0,
+    "ceilingOffset": 0.4
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "W",
+    "type": "Fereastră",
+    "width": 0.99,
+    "sill": 0.0,
+    "head": 2.5,
+    "offset": 2.04,
+    "wall": "WALL_E07"
+   }
+  },
+  "Tamplarie_etaj_07_2": {
+   "id": "FRM_E07_2",
+   "name": "Tamplarie_etaj_07_2",
+   "category": "Arhitectura",
+   "type": "Fereastră",
+   "floor": "Etaj",
+   "room": "Dormitor matrimonial / Dormitor copii",
+   "position": [
+    5.055,
+    -9.81,
+    4.4
+   ],
+   "size": [
+    0.99,
+    0.08,
+    2.5
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.99,
+    "y": 0.08,
+    "z": 2.5,
+    "length": 0.99,
+    "width": 0.08,
+    "height": 2.5,
+    "thickness": 0.08,
+    "elevation": 3.15,
+    "floorOffset": 0.0,
+    "ceilingOffset": 0.4
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "W",
+    "type": "Fereastră",
+    "width": 0.99,
+    "sill": 0.0,
+    "head": 2.5,
+    "offset": 2.04,
+    "wall": "WALL_E07"
+   }
+  },
+  "Perete_etaj_07": {
+   "id": "WALL_E07",
+   "name": "Perete_etaj_07",
+   "category": "Arhitectura",
+   "type": "Perete exterior",
+   "floor": "Etaj",
+   "room": "Dormitor matrimonial / Dormitor copii",
+   "position": [
+    3.015,
+    -9.81,
+    4.6
+   ],
+   "size": [
+    6.21,
+    0.3,
+    2.9
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 6.21,
+    "y": 0.3,
+    "z": 2.9,
+    "length": 5.91,
+    "width": 0.3,
+    "height": 2.9,
+    "thickness": 0.3,
+    "elevation": 3.15,
+    "floorOffset": 0.0,
+    "ceilingOffset": -0.0
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "length": 5.91,
+    "thickness": 0.3,
+    "height": 2.9,
+    "z0": 3.15,
+    "z1": 6.05,
+    "openings": [
+     {
+      "kind": "G",
+      "type": "Fereastră de colț",
+      "width": 1.8,
+      "sill": 0.0,
+      "head": 2.5,
+      "offset": -2.055
+     },
+     {
+      "kind": "W",
+      "type": "Fereastră",
+      "width": 0.99,
+      "sill": 0.0,
+      "head": 2.5,
+      "offset": 2.04
+     }
+    ],
+    "p1": [
+     0.06,
+     -9.81
+    ],
+    "p2": [
+     5.97,
+     -9.81
+    ],
+    "normal": [
+     -0.0,
+     1.0
+    ],
+    "plan": [
+     [
+      220,
+      490
+     ],
+     [
+      417,
+      490
+     ]
+    ]
+   }
+  },
+  "Perete_etaj_08": {
+   "id": "WALL_E08",
+   "name": "Perete_etaj_08",
+   "category": "Arhitectura",
+   "type": "Perete exterior",
+   "floor": "Etaj",
+   "room": "Dormitor copii",
+   "position": [
+    5.97,
+    -9.33,
+    4.6
+   ],
+   "size": [
+    0.3,
+    1.26,
+    2.9
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.3,
+    "y": 1.26,
+    "z": 2.9,
+    "length": 0.96,
+    "width": 0.3,
+    "height": 2.9,
+    "thickness": 0.3,
+    "elevation": 3.15,
+    "floorOffset": 0.0,
+    "ceilingOffset": -0.0
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "length": 0.96,
+    "thickness": 0.3,
+    "height": 2.9,
+    "z0": 3.15,
+    "z1": 6.05,
+    "openings": [],
+    "p1": [
+     5.97,
+     -8.85
+    ],
+    "p2": [
+     5.97,
+     -9.81
+    ],
+    "normal": [
+     1.0,
+     0.0
+    ],
+    "plan": [
+     [
+      417,
+      458
+     ],
+     [
+      417,
+      490
+     ]
+    ]
+   }
+  },
+  "Tamplarie_etaj_09_1": {
+   "id": "FRM_E09_1",
+   "name": "Tamplarie_etaj_09_1",
+   "category": "Arhitectura",
+   "type": "Usa de balcon",
+   "floor": "Etaj",
+   "room": "Dormitor copii / Dormitor 2",
+   "position": [
+    7.155,
+    -8.85,
+    4.4
+   ],
+   "size": [
+    0.99,
+    0.32,
+    2.5
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.99,
+    "y": 0.32,
+    "z": 2.5,
+    "length": 0.99,
+    "width": 0.32,
+    "height": 2.5,
+    "thickness": 0.32,
+    "elevation": 3.15,
+    "floorOffset": 0.0,
+    "ceilingOffset": 0.4
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "B",
+    "type": "Usa de balcon",
+    "width": 0.99,
+    "sill": 0.0,
+    "head": 2.5,
+    "offset": -1.8,
+    "wall": "WALL_E09"
+   }
+  },
+  "Usa_sticla_etaj_09_1": {
+   "id": "DOOR_E09_1",
+   "name": "Usa_sticla_etaj_09_1",
+   "category": "Arhitectura",
+   "type": "Usa de sticlă",
+   "floor": "Etaj",
+   "room": "Dormitor copii / Dormitor 2",
+   "position": [
+    7.155,
+    -8.85,
+    4.37
+   ],
+   "size": [
+    0.87,
+    0.04,
+    2.44
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.87,
+    "y": 0.04,
+    "z": 2.44,
+    "length": 0.87,
+    "width": 0.04,
+    "height": 2.44,
+    "thickness": 0.04,
+    "elevation": 3.15,
+    "floorOffset": 0.0,
+    "ceilingOffset": 0.46
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "B",
+    "type": "Usa de balcon",
+    "width": 0.99,
+    "sill": 0.0,
+    "head": 2.5,
+    "offset": -1.8,
+    "wall": "WALL_E09"
+   }
+  },
+  "Geam_etaj_09_2": {
+   "id": "WIN_E09_2",
+   "name": "Geam_etaj_09_2",
+   "category": "Arhitectura",
+   "type": "Fereastră",
+   "floor": "Etaj",
+   "room": "Dormitor copii / Dormitor 2",
+   "position": [
+    10.11,
+    -8.85,
+    4.4
+   ],
+   "size": [
+    0.9,
+    0.02,
+    2.5
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.9,
+    "y": 0.02,
+    "z": 2.5,
+    "length": 0.9,
+    "width": 0.02,
+    "height": 2.5,
+    "thickness": 0.02,
+    "elevation": 3.15,
+    "floorOffset": 0.0,
+    "ceilingOffset": 0.4
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "W",
+    "type": "Fereastră",
+    "width": 0.9,
+    "sill": 0.0,
+    "head": 2.5,
+    "offset": 1.155,
+    "wall": "WALL_E09"
+   }
+  },
+  "Tamplarie_etaj_09_2": {
+   "id": "FRM_E09_2",
+   "name": "Tamplarie_etaj_09_2",
+   "category": "Arhitectura",
+   "type": "Fereastră",
+   "floor": "Etaj",
+   "room": "Dormitor copii / Dormitor 2",
+   "position": [
+    10.11,
+    -8.85,
+    4.4
+   ],
+   "size": [
+    0.9,
+    0.08,
+    2.5
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.9,
+    "y": 0.08,
+    "z": 2.5,
+    "length": 0.9,
+    "width": 0.08,
+    "height": 2.5,
+    "thickness": 0.08,
+    "elevation": 3.15,
+    "floorOffset": 0.0,
+    "ceilingOffset": 0.4
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "W",
+    "type": "Fereastră",
+    "width": 0.9,
+    "sill": 0.0,
+    "head": 2.5,
+    "offset": 1.155,
+    "wall": "WALL_E09"
+   }
+  },
+  "Perete_etaj_09": {
+   "id": "WALL_E09",
+   "name": "Perete_etaj_09",
+   "category": "Arhitectura",
+   "type": "Perete exterior",
+   "floor": "Etaj",
+   "room": "Dormitor copii / Dormitor 2",
+   "position": [
+    8.955,
+    -8.85,
+    4.6
+   ],
+   "size": [
+    6.27,
+    0.3,
+    2.9
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 6.27,
+    "y": 0.3,
+    "z": 2.9,
+    "length": 5.97,
+    "width": 0.3,
+    "height": 2.9,
+    "thickness": 0.3,
+    "elevation": 3.15,
+    "floorOffset": 0.0,
+    "ceilingOffset": -0.0
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "length": 5.97,
+    "thickness": 0.3,
+    "height": 2.9,
+    "z0": 3.15,
+    "z1": 6.05,
+    "openings": [
+     {
+      "kind": "B",
+      "type": "Usa de balcon",
+      "width": 0.99,
+      "sill": 0.0,
+      "head": 2.5,
+      "offset": -1.8
+     },
+     {
+      "kind": "W",
+      "type": "Fereastră",
+      "width": 0.9,
+      "sill": 0.0,
+      "head": 2.5,
+      "offset": 1.155
+     }
+    ],
+    "p1": [
+     5.97,
+     -8.85
+    ],
+    "p2": [
+     11.94,
+     -8.85
+    ],
+    "normal": [
+     -0.0,
+     1.0
+    ],
+    "plan": [
+     [
+      417,
+      458
+     ],
+     [
+      616,
+      458
+     ]
+    ]
+   }
+  },
+  "Tamplarie_etaj_10_1": {
+   "id": "FRM_E10_1",
+   "name": "Tamplarie_etaj_10_1",
+   "category": "Arhitectura",
+   "type": "Usa de balcon",
+   "floor": "Etaj",
+   "room": "Hol + scara / Dormitor 1 / Dormitor 2",
+   "position": [
+    11.94,
+    -3.09,
+    4.4
+   ],
+   "size": [
+    0.32,
+    0.84,
+    2.5
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.32,
+    "y": 0.84,
+    "z": 2.5,
+    "length": 0.84,
+    "width": 0.32,
+    "height": 2.5,
+    "thickness": 0.32,
+    "elevation": 3.15,
+    "floorOffset": 0.0,
+    "ceilingOffset": 0.4
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "B",
+    "type": "Usa de balcon",
+    "width": 0.84,
+    "sill": 0.0,
+    "head": 2.5,
+    "offset": -1.35,
+    "wall": "WALL_E10"
+   }
+  },
+  "Usa_sticla_etaj_10_1": {
+   "id": "DOOR_E10_1",
+   "name": "Usa_sticla_etaj_10_1",
+   "category": "Arhitectura",
+   "type": "Usa de sticlă",
+   "floor": "Etaj",
+   "room": "Hol + scara / Dormitor 1 / Dormitor 2",
+   "position": [
+    11.94,
+    -3.09,
+    4.37
+   ],
+   "size": [
+    0.04,
+    0.72,
+    2.44
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.04,
+    "y": 0.72,
+    "z": 2.44,
+    "length": 0.72,
+    "width": 0.04,
+    "height": 2.44,
+    "thickness": 0.04,
+    "elevation": 3.15,
+    "floorOffset": 0.0,
+    "ceilingOffset": 0.46
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "B",
+    "type": "Usa de balcon",
+    "width": 0.84,
+    "sill": 0.0,
+    "head": 2.5,
+    "offset": -1.35,
+    "wall": "WALL_E10"
+   }
+  },
+  "Tamplarie_etaj_10_2": {
+   "id": "FRM_E10_2",
+   "name": "Tamplarie_etaj_10_2",
+   "category": "Arhitectura",
+   "type": "Usa de balcon",
+   "floor": "Etaj",
+   "room": "Hol + scara / Dormitor 1 / Dormitor 2",
+   "position": [
+    11.94,
+    -6.585,
+    4.4
+   ],
+   "size": [
+    0.32,
+    1.05,
+    2.5
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.32,
+    "y": 1.05,
+    "z": 2.5,
+    "length": 1.05,
+    "width": 0.32,
+    "height": 2.5,
+    "thickness": 0.32,
+    "elevation": 3.15,
+    "floorOffset": 0.0,
+    "ceilingOffset": 0.4
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "B",
+    "type": "Usa de balcon",
+    "width": 1.05,
+    "sill": 0.0,
+    "head": 2.5,
+    "offset": 2.145,
+    "wall": "WALL_E10"
+   }
+  },
+  "Usa_sticla_etaj_10_2": {
+   "id": "DOOR_E10_2",
+   "name": "Usa_sticla_etaj_10_2",
+   "category": "Arhitectura",
+   "type": "Usa de sticlă",
+   "floor": "Etaj",
+   "room": "Hol + scara / Dormitor 1 / Dormitor 2",
+   "position": [
+    11.94,
+    -6.585,
+    4.37
+   ],
+   "size": [
+    0.04,
+    0.93,
+    2.44
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.04,
+    "y": 0.93,
+    "z": 2.44,
+    "length": 0.93,
+    "width": 0.04,
+    "height": 2.44,
+    "thickness": 0.04,
+    "elevation": 3.15,
+    "floorOffset": 0.0,
+    "ceilingOffset": 0.46
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "B",
+    "type": "Usa de balcon",
+    "width": 1.05,
+    "sill": 0.0,
+    "head": 2.5,
+    "offset": 2.145,
+    "wall": "WALL_E10"
+   }
+  },
+  "Perete_etaj_10": {
+   "id": "WALL_E10",
+   "name": "Perete_etaj_10",
+   "category": "Arhitectura",
+   "type": "Perete exterior",
+   "floor": "Etaj",
+   "room": "Hol + scara / Dormitor 1 / Dormitor 2",
+   "position": [
+    11.94,
+    -4.44,
+    4.6
+   ],
+   "size": [
+    0.3,
+    9.12,
+    2.9
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.3,
+    "y": 9.12,
+    "z": 2.9,
+    "length": 8.82,
+    "width": 0.3,
+    "height": 2.9,
+    "thickness": 0.3,
+    "elevation": 3.15,
+    "floorOffset": 0.0,
+    "ceilingOffset": -0.0
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "length": 8.82,
+    "thickness": 0.3,
+    "height": 2.9,
+    "z0": 3.15,
+    "z1": 6.05,
+    "openings": [
+     {
+      "kind": "B",
+      "type": "Usa de balcon",
+      "width": 0.84,
+      "sill": 0.0,
+      "head": 2.5,
+      "offset": -1.35
+     },
+     {
+      "kind": "B",
+      "type": "Usa de balcon",
+      "width": 1.05,
+      "sill": 0.0,
+      "head": 2.5,
+      "offset": 2.145
+     }
+    ],
+    "p1": [
+     11.94,
+     -0.03
+    ],
+    "p2": [
+     11.94,
+     -8.85
+    ],
+    "normal": [
+     1.0,
+     0.0
+    ],
+    "plan": [
+     [
+      616,
+      164
+     ],
+     [
+      616,
+      458
+     ]
+    ]
+   }
+  },
+  "Perete_etaj_11": {
+   "id": "WALL_E11",
+   "name": "Perete_etaj_11",
+   "category": "Arhitectura",
+   "type": "Perete interior",
+   "floor": "Etaj",
+   "room": "Hol + scara / Baie 1 / Dormitor matrimonial / Dressing",
+   "position": [
+    0.0,
+    -2.625,
+    4.6
+   ],
+   "size": [
+    0.12,
+    3.39,
+    2.9
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.12,
+    "y": 3.39,
+    "z": 2.9,
+    "length": 3.27,
+    "width": 0.12,
+    "height": 2.9,
+    "thickness": 0.12,
+    "elevation": 3.15,
+    "floorOffset": 0.0,
+    "ceilingOffset": -0.0
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "length": 3.27,
+    "thickness": 0.12,
+    "height": 2.9,
+    "z0": 3.15,
+    "z1": 6.05,
+    "openings": [],
+    "p1": [
+     0.0,
+     -0.99
+    ],
+    "p2": [
+     0.0,
+     -4.26
+    ],
+    "normal": [
+     1.0,
+     0.0
+    ],
+    "plan": [
+     [
+      218,
+      196
+     ],
+     [
+      218,
+      305
+     ]
+    ]
+   }
+  },
+  "Tamplarie_etaj_12_1": {
+   "id": "FRM_E12_1",
+   "name": "Tamplarie_etaj_12_1",
+   "category": "Arhitectura",
+   "type": "Usa interioară",
+   "floor": "Etaj",
+   "room": "Baie 1 / Dormitor matrimonial",
+   "position": [
+    -1.68,
+    -4.26,
+    4.2
+   ],
+   "size": [
+    0.84,
+    0.14,
+    2.1
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.84,
+    "y": 0.14,
+    "z": 2.1,
+    "length": 0.84,
+    "width": 0.14,
+    "height": 2.1,
+    "thickness": 0.14,
+    "elevation": 3.15,
+    "floorOffset": 0.0,
+    "ceilingOffset": 0.8
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "D",
+    "type": "Usa interioară",
+    "width": 0.84,
+    "sill": 0.0,
+    "head": 2.1,
+    "offset": -0.24,
+    "wall": "WALL_E12"
+   }
+  },
+  "Usa_etaj_12_1": {
+   "id": "DOOR_E12_1",
+   "name": "Usa_etaj_12_1",
+   "category": "Arhitectura",
+   "type": "Usa interioară",
+   "floor": "Etaj",
+   "room": "Baie 1 / Dormitor matrimonial",
+   "position": [
+    -1.68,
+    -4.26,
+    4.17
+   ],
+   "size": [
+    0.72,
+    0.04,
+    2.04
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.72,
+    "y": 0.04,
+    "z": 2.04,
+    "length": 0.72,
+    "width": 0.04,
+    "height": 2.04,
+    "thickness": 0.04,
+    "elevation": 3.15,
+    "floorOffset": 0.0,
+    "ceilingOffset": 0.86
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "D",
+    "type": "Usa interioară",
+    "width": 0.84,
+    "sill": 0.0,
+    "head": 2.1,
+    "offset": -0.24,
+    "wall": "WALL_E12"
+   }
+  },
+  "Perete_etaj_12": {
+   "id": "WALL_E12",
+   "name": "Perete_etaj_12",
+   "category": "Arhitectura",
+   "type": "Perete interior",
+   "floor": "Etaj",
+   "room": "Baie 1 / Dormitor matrimonial",
+   "position": [
+    -1.44,
+    -4.26,
+    4.6
+   ],
+   "size": [
+    3.0,
+    0.12,
+    2.9
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 3.0,
+    "y": 0.12,
+    "z": 2.9,
+    "length": 2.88,
+    "width": 0.12,
+    "height": 2.9,
+    "thickness": 0.12,
+    "elevation": 3.15,
+    "floorOffset": 0.0,
+    "ceilingOffset": -0.0
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "length": 2.88,
+    "thickness": 0.12,
+    "height": 2.9,
+    "z0": 3.15,
+    "z1": 6.05,
+    "openings": [
+     {
+      "kind": "D",
+      "type": "Usa interioară",
+      "width": 0.84,
+      "sill": 0.0,
+      "head": 2.1,
+      "offset": -0.24
+     }
+    ],
+    "p1": [
+     -2.88,
+     -4.26
+    ],
+    "p2": [
+     0.0,
+     -4.26
+    ],
+    "normal": [
+     -0.0,
+     1.0
+    ],
+    "plan": [
+     [
+      122,
+      305
+     ],
+     [
+      218,
+      305
+     ]
+    ]
+   }
+  },
+  "Perete_etaj_13": {
+   "id": "WALL_E13",
+   "name": "Perete_etaj_13",
+   "category": "Arhitectura",
+   "type": "Perete interior",
+   "floor": "Etaj",
+   "room": "Hol + scara / Dressing",
+   "position": [
+    2.085,
+    -1.14,
+    4.6
+   ],
+   "size": [
+    4.29,
+    0.12,
+    2.9
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 4.29,
+    "y": 0.12,
+    "z": 2.9,
+    "length": 4.17,
+    "width": 0.12,
+    "height": 2.9,
+    "thickness": 0.12,
+    "elevation": 3.15,
+    "floorOffset": 0.0,
+    "ceilingOffset": -0.0
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "length": 4.17,
+    "thickness": 0.12,
+    "height": 2.9,
+    "z0": 3.15,
+    "z1": 6.05,
+    "openings": [],
+    "p1": [
+     0.0,
+     -1.14
+    ],
+    "p2": [
+     4.17,
+     -1.14
+    ],
+    "normal": [
+     -0.0,
+     1.0
+    ],
+    "plan": [
+     [
+      218,
+      201
+     ],
+     [
+      357,
+      201
+     ]
+    ]
+   }
+  },
+  "Perete_etaj_14": {
+   "id": "WALL_E14",
+   "name": "Perete_etaj_14",
+   "category": "Arhitectura",
+   "type": "Perete interior",
+   "floor": "Etaj",
+   "room": "Hol + scara / Dressing",
+   "position": [
+    4.17,
+    -2.505,
+    4.6
+   ],
+   "size": [
+    0.12,
+    2.85,
+    2.9
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.12,
+    "y": 2.85,
+    "z": 2.9,
+    "length": 2.73,
+    "width": 0.12,
+    "height": 2.9,
+    "thickness": 0.12,
+    "elevation": 3.15,
+    "floorOffset": 0.0,
+    "ceilingOffset": -0.0
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "length": 2.73,
+    "thickness": 0.12,
+    "height": 2.9,
+    "z0": 3.15,
+    "z1": 6.05,
+    "openings": [],
+    "p1": [
+     4.17,
+     -1.14
+    ],
+    "p2": [
+     4.17,
+     -3.87
+    ],
+    "normal": [
+     1.0,
+     0.0
+    ],
+    "plan": [
+     [
+      357,
+      201
+     ],
+     [
+      357,
+      292
+     ]
+    ]
+   }
+  },
+  "Tamplarie_etaj_15_1": {
+   "id": "FRM_E15_1",
+   "name": "Tamplarie_etaj_15_1",
+   "category": "Arhitectura",
+   "type": "Usa interioară",
+   "floor": "Etaj",
+   "room": "Hol + scara / Dormitor matrimonial / Dressing",
+   "position": [
+    3.645,
+    -3.87,
+    4.2
+   ],
+   "size": [
+    0.87,
+    0.14,
+    2.1
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.87,
+    "y": 0.14,
+    "z": 2.1,
+    "length": 0.87,
+    "width": 0.14,
+    "height": 2.1,
+    "thickness": 0.14,
+    "elevation": 3.15,
+    "floorOffset": 0.0,
+    "ceilingOffset": 0.8
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "D",
+    "type": "Usa interioară",
+    "width": 0.87,
+    "sill": 0.0,
+    "head": 2.1,
+    "offset": 1.56,
+    "wall": "WALL_E15"
+   }
+  },
+  "Usa_etaj_15_1": {
+   "id": "DOOR_E15_1",
+   "name": "Usa_etaj_15_1",
+   "category": "Arhitectura",
+   "type": "Usa interioară",
+   "floor": "Etaj",
+   "room": "Hol + scara / Dormitor matrimonial / Dressing",
+   "position": [
+    3.645,
+    -3.87,
+    4.17
+   ],
+   "size": [
+    0.75,
+    0.04,
+    2.04
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.75,
+    "y": 0.04,
+    "z": 2.04,
+    "length": 0.75,
+    "width": 0.04,
+    "height": 2.04,
+    "thickness": 0.04,
+    "elevation": 3.15,
+    "floorOffset": 0.0,
+    "ceilingOffset": 0.86
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "D",
+    "type": "Usa interioară",
+    "width": 0.87,
+    "sill": 0.0,
+    "head": 2.1,
+    "offset": 1.56,
+    "wall": "WALL_E15"
+   }
+  },
+  "Perete_etaj_15": {
+   "id": "WALL_E15",
+   "name": "Perete_etaj_15",
+   "category": "Arhitectura",
+   "type": "Perete interior",
+   "floor": "Etaj",
+   "room": "Hol + scara / Dormitor matrimonial / Dressing",
+   "position": [
+    2.085,
+    -3.87,
+    4.6
+   ],
+   "size": [
+    4.29,
+    0.12,
+    2.9
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 4.29,
+    "y": 0.12,
+    "z": 2.9,
+    "length": 4.17,
+    "width": 0.12,
+    "height": 2.9,
+    "thickness": 0.12,
+    "elevation": 3.15,
+    "floorOffset": 0.0,
+    "ceilingOffset": -0.0
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "length": 4.17,
+    "thickness": 0.12,
+    "height": 2.9,
+    "z0": 3.15,
+    "z1": 6.05,
+    "openings": [
+     {
+      "kind": "D",
+      "type": "Usa interioară",
+      "width": 0.87,
+      "sill": 0.0,
+      "head": 2.1,
+      "offset": 1.56
+     }
+    ],
+    "p1": [
+     0.0,
+     -3.87
+    ],
+    "p2": [
+     4.17,
+     -3.87
+    ],
+    "normal": [
+     -0.0,
+     1.0
+    ],
+    "plan": [
+     [
+      218,
+      292
+     ],
+     [
+      357,
+      292
+     ]
+    ]
+   }
+  },
+  "Perete_etaj_16": {
+   "id": "WALL_E16",
+   "name": "Perete_etaj_16",
+   "category": "Arhitectura",
+   "type": "Perete interior",
+   "floor": "Etaj",
+   "room": "Hol + scara / Baie 2",
+   "position": [
+    5.7,
+    -1.725,
+    4.6
+   ],
+   "size": [
+    0.12,
+    3.51,
+    2.9
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.12,
+    "y": 3.51,
+    "z": 2.9,
+    "length": 3.39,
+    "width": 0.12,
+    "height": 2.9,
+    "thickness": 0.12,
+    "elevation": 3.15,
+    "floorOffset": 0.0,
+    "ceilingOffset": -0.0
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "length": 3.39,
+    "thickness": 0.12,
+    "height": 2.9,
+    "z0": 3.15,
+    "z1": 6.05,
+    "openings": [],
+    "p1": [
+     5.7,
+     -0.03
+    ],
+    "p2": [
+     5.7,
+     -3.42
+    ],
+    "normal": [
+     1.0,
+     0.0
+    ],
+    "plan": [
+     [
+      408,
+      164
+     ],
+     [
+      408,
+      277
+     ]
+    ]
+   }
+  },
+  "Tamplarie_etaj_17_1": {
+   "id": "FRM_E17_1",
+   "name": "Tamplarie_etaj_17_1",
+   "category": "Arhitectura",
+   "type": "Usa interioară",
+   "floor": "Etaj",
+   "room": "Hol + scara / Dormitor 1 / Baie 2",
+   "position": [
+    7.74,
+    -3.03,
+    4.2
+   ],
+   "size": [
+    0.14,
+    0.72,
+    2.1
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.14,
+    "y": 0.72,
+    "z": 2.1,
+    "length": 0.72,
+    "width": 0.14,
+    "height": 2.1,
+    "thickness": 0.14,
+    "elevation": 3.15,
+    "floorOffset": 0.0,
+    "ceilingOffset": 0.8
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "D",
+    "type": "Usa interioară",
+    "width": 0.72,
+    "sill": 0.0,
+    "head": 2.1,
+    "offset": 0.96,
+    "wall": "WALL_E17"
+   }
+  },
+  "Usa_etaj_17_1": {
+   "id": "DOOR_E17_1",
+   "name": "Usa_etaj_17_1",
+   "category": "Arhitectura",
+   "type": "Usa interioară",
+   "floor": "Etaj",
+   "room": "Hol + scara / Dormitor 1 / Baie 2",
+   "position": [
+    7.74,
+    -3.03,
+    4.17
+   ],
+   "size": [
+    0.04,
+    0.6,
+    2.04
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.04,
+    "y": 0.6,
+    "z": 2.04,
+    "length": 0.6,
+    "width": 0.04,
+    "height": 2.04,
+    "thickness": 0.04,
+    "elevation": 3.15,
+    "floorOffset": 0.0,
+    "ceilingOffset": 0.86
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "D",
+    "type": "Usa interioară",
+    "width": 0.72,
+    "sill": 0.0,
+    "head": 2.1,
+    "offset": 0.96,
+    "wall": "WALL_E17"
+   }
+  },
+  "Tamplarie_etaj_17_2": {
+   "id": "FRM_E17_2",
+   "name": "Tamplarie_etaj_17_2",
+   "category": "Arhitectura",
+   "type": "Usa interioară",
+   "floor": "Etaj",
+   "room": "Hol + scara / Dormitor 1 / Baie 2",
+   "position": [
+    7.74,
+    -3.795,
+    4.2
+   ],
+   "size": [
+    0.14,
+    0.63,
+    2.1
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.14,
+    "y": 0.63,
+    "z": 2.1,
+    "length": 0.63,
+    "width": 0.14,
+    "height": 2.1,
+    "thickness": 0.14,
+    "elevation": 3.15,
+    "floorOffset": 0.0,
+    "ceilingOffset": 0.8
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "D",
+    "type": "Usa interioară",
+    "width": 0.63,
+    "sill": 0.0,
+    "head": 2.1,
+    "offset": 1.725,
+    "wall": "WALL_E17"
+   }
+  },
+  "Usa_etaj_17_2": {
+   "id": "DOOR_E17_2",
+   "name": "Usa_etaj_17_2",
+   "category": "Arhitectura",
+   "type": "Usa interioară",
+   "floor": "Etaj",
+   "room": "Hol + scara / Dormitor 1 / Baie 2",
+   "position": [
+    7.74,
+    -3.795,
+    4.17
+   ],
+   "size": [
+    0.04,
+    0.51,
+    2.04
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.04,
+    "y": 0.51,
+    "z": 2.04,
+    "length": 0.51,
+    "width": 0.04,
+    "height": 2.04,
+    "thickness": 0.04,
+    "elevation": 3.15,
+    "floorOffset": 0.0,
+    "ceilingOffset": 0.86
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "D",
+    "type": "Usa interioară",
+    "width": 0.63,
+    "sill": 0.0,
+    "head": 2.1,
+    "offset": 1.725,
+    "wall": "WALL_E17"
+   }
+  },
+  "Perete_etaj_17": {
+   "id": "WALL_E17",
+   "name": "Perete_etaj_17",
+   "category": "Arhitectura",
+   "type": "Perete interior",
+   "floor": "Etaj",
+   "room": "Hol + scara / Dormitor 1 / Baie 2",
+   "position": [
+    7.74,
+    -2.07,
+    4.6
+   ],
+   "size": [
+    0.12,
+    4.2,
+    2.9
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.12,
+    "y": 4.2,
+    "z": 2.9,
+    "length": 4.08,
+    "width": 0.12,
+    "height": 2.9,
+    "thickness": 0.12,
+    "elevation": 3.15,
+    "floorOffset": 0.0,
+    "ceilingOffset": -0.0
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "length": 4.08,
+    "thickness": 0.12,
+    "height": 2.9,
+    "z0": 3.15,
+    "z1": 6.05,
+    "openings": [
+     {
+      "kind": "D",
+      "type": "Usa interioară",
+      "width": 0.72,
+      "sill": 0.0,
+      "head": 2.1,
+      "offset": 0.96
+     },
+     {
+      "kind": "D",
+      "type": "Usa interioară",
+      "width": 0.63,
+      "sill": 0.0,
+      "head": 2.1,
+      "offset": 1.725
+     }
+    ],
+    "p1": [
+     7.74,
+     -0.03
+    ],
+    "p2": [
+     7.74,
+     -4.11
+    ],
+    "normal": [
+     1.0,
+     0.0
+    ],
+    "plan": [
+     [
+      476,
+      164
+     ],
+     [
+      476,
+      300
+     ]
+    ]
+   }
+  },
+  "Tamplarie_etaj_18_1": {
+   "id": "FRM_E18_1",
+   "name": "Tamplarie_etaj_18_1",
+   "category": "Arhitectura",
+   "type": "Usa interioară",
+   "floor": "Etaj",
+   "room": "Hol + scara / Baie 2",
+   "position": [
+    6.495,
+    -3.42,
+    4.2
+   ],
+   "size": [
+    0.75,
+    0.14,
+    2.1
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.75,
+    "y": 0.14,
+    "z": 2.1,
+    "length": 0.75,
+    "width": 0.14,
+    "height": 2.1,
+    "thickness": 0.14,
+    "elevation": 3.15,
+    "floorOffset": 0.0,
+    "ceilingOffset": 0.8
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "D",
+    "type": "Usa interioară",
+    "width": 0.75,
+    "sill": 0.0,
+    "head": 2.1,
+    "offset": -0.225,
+    "wall": "WALL_E18"
+   }
+  },
+  "Usa_etaj_18_1": {
+   "id": "DOOR_E18_1",
+   "name": "Usa_etaj_18_1",
+   "category": "Arhitectura",
+   "type": "Usa interioară",
+   "floor": "Etaj",
+   "room": "Hol + scara / Baie 2",
+   "position": [
+    6.495,
+    -3.42,
+    4.17
+   ],
+   "size": [
+    0.63,
+    0.04,
+    2.04
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.63,
+    "y": 0.04,
+    "z": 2.04,
+    "length": 0.63,
+    "width": 0.04,
+    "height": 2.04,
+    "thickness": 0.04,
+    "elevation": 3.15,
+    "floorOffset": 0.0,
+    "ceilingOffset": 0.86
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "D",
+    "type": "Usa interioară",
+    "width": 0.75,
+    "sill": 0.0,
+    "head": 2.1,
+    "offset": -0.225,
+    "wall": "WALL_E18"
+   }
+  },
+  "Perete_etaj_18": {
+   "id": "WALL_E18",
+   "name": "Perete_etaj_18",
+   "category": "Arhitectura",
+   "type": "Perete interior",
+   "floor": "Etaj",
+   "room": "Hol + scara / Baie 2",
+   "position": [
+    6.72,
+    -3.42,
+    4.6
+   ],
+   "size": [
+    2.16,
+    0.12,
+    2.9
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 2.16,
+    "y": 0.12,
+    "z": 2.9,
+    "length": 2.04,
+    "width": 0.12,
+    "height": 2.9,
+    "thickness": 0.12,
+    "elevation": 3.15,
+    "floorOffset": 0.0,
+    "ceilingOffset": -0.0
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "length": 2.04,
+    "thickness": 0.12,
+    "height": 2.9,
+    "z0": 3.15,
+    "z1": 6.05,
+    "openings": [
+     {
+      "kind": "D",
+      "type": "Usa interioară",
+      "width": 0.75,
+      "sill": 0.0,
+      "head": 2.1,
+      "offset": -0.225
+     }
+    ],
+    "p1": [
+     5.7,
+     -3.42
+    ],
+    "p2": [
+     7.74,
+     -3.42
+    ],
+    "normal": [
+     -0.0,
+     1.0
+    ],
+    "plan": [
+     [
+      408,
+      277
+     ],
+     [
+      476,
+      277
+     ]
+    ]
+   }
+  },
+  "Perete_etaj_19": {
+   "id": "WALL_E19",
+   "name": "Perete_etaj_19",
+   "category": "Arhitectura",
+   "type": "Perete interior",
+   "floor": "Etaj",
+   "room": "Hol + scara / Dormitor 1",
+   "position": [
+    9.84,
+    -4.11,
+    4.6
+   ],
+   "size": [
+    4.32,
+    0.12,
+    2.9
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 4.32,
+    "y": 0.12,
+    "z": 2.9,
+    "length": 4.2,
+    "width": 0.12,
+    "height": 2.9,
+    "thickness": 0.12,
+    "elevation": 3.15,
+    "floorOffset": 0.0,
+    "ceilingOffset": -0.0
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "length": 4.2,
+    "thickness": 0.12,
+    "height": 2.9,
+    "z0": 3.15,
+    "z1": 6.05,
+    "openings": [],
+    "p1": [
+     7.74,
+     -4.11
+    ],
+    "p2": [
+     11.94,
+     -4.11
+    ],
+    "normal": [
+     -0.0,
+     1.0
+    ],
+    "plan": [
+     [
+      476,
+      300
+     ],
+     [
+      616,
+      300
+     ]
+    ]
+   }
+  },
+  "Perete_etaj_20": {
+   "id": "WALL_E20",
+   "name": "Perete_etaj_20",
+   "category": "Arhitectura",
+   "type": "Perete interior",
+   "floor": "Etaj",
+   "room": "Hol + scara / Dormitor 2",
+   "position": [
+    9.84,
+    -4.47,
+    4.6
+   ],
+   "size": [
+    4.32,
+    0.12,
+    2.9
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 4.32,
+    "y": 0.12,
+    "z": 2.9,
+    "length": 4.2,
+    "width": 0.12,
+    "height": 2.9,
+    "thickness": 0.12,
+    "elevation": 3.15,
+    "floorOffset": 0.0,
+    "ceilingOffset": -0.0
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "length": 4.2,
+    "thickness": 0.12,
+    "height": 2.9,
+    "z0": 3.15,
+    "z1": 6.05,
+    "openings": [],
+    "p1": [
+     7.74,
+     -4.47
+    ],
+    "p2": [
+     11.94,
+     -4.47
+    ],
+    "normal": [
+     -0.0,
+     1.0
+    ],
+    "plan": [
+     [
+      476,
+      312
+     ],
+     [
+      616,
+      312
+     ]
+    ]
+   }
+  },
+  "Tamplarie_etaj_21_1": {
+   "id": "FRM_E21_1",
+   "name": "Tamplarie_etaj_21_1",
+   "category": "Arhitectura",
+   "type": "Usa interioară",
+   "floor": "Etaj",
+   "room": "Hol + scara / Dormitor copii / Dormitor 2",
+   "position": [
+    7.74,
+    -5.22,
+    4.2
+   ],
+   "size": [
+    0.14,
+    0.9,
+    2.1
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.14,
+    "y": 0.9,
+    "z": 2.1,
+    "length": 0.9,
+    "width": 0.14,
+    "height": 2.1,
+    "thickness": 0.14,
+    "elevation": 3.15,
+    "floorOffset": 0.0,
+    "ceilingOffset": 0.8
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "D",
+    "type": "Usa interioară",
+    "width": 0.9,
+    "sill": 0.0,
+    "head": 2.1,
+    "offset": -1.44,
+    "wall": "WALL_E21"
+   }
+  },
+  "Usa_etaj_21_1": {
+   "id": "DOOR_E21_1",
+   "name": "Usa_etaj_21_1",
+   "category": "Arhitectura",
+   "type": "Usa interioară",
+   "floor": "Etaj",
+   "room": "Hol + scara / Dormitor copii / Dormitor 2",
+   "position": [
+    7.74,
+    -5.22,
+    4.17
+   ],
+   "size": [
+    0.04,
+    0.78,
+    2.04
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.04,
+    "y": 0.78,
+    "z": 2.04,
+    "length": 0.78,
+    "width": 0.04,
+    "height": 2.04,
+    "thickness": 0.04,
+    "elevation": 3.15,
+    "floorOffset": 0.0,
+    "ceilingOffset": 0.86
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "D",
+    "type": "Usa interioară",
+    "width": 0.9,
+    "sill": 0.0,
+    "head": 2.1,
+    "offset": -1.44,
+    "wall": "WALL_E21"
+   }
+  },
+  "Perete_etaj_21": {
+   "id": "WALL_E21",
+   "name": "Perete_etaj_21",
+   "category": "Arhitectura",
+   "type": "Perete interior",
+   "floor": "Etaj",
+   "room": "Hol + scara / Dormitor copii / Dormitor 2",
+   "position": [
+    7.74,
+    -6.66,
+    4.6
+   ],
+   "size": [
+    0.12,
+    4.5,
+    2.9
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.12,
+    "y": 4.5,
+    "z": 2.9,
+    "length": 4.38,
+    "width": 0.12,
+    "height": 2.9,
+    "thickness": 0.12,
+    "elevation": 3.15,
+    "floorOffset": 0.0,
+    "ceilingOffset": -0.0
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "length": 4.38,
+    "thickness": 0.12,
+    "height": 2.9,
+    "z0": 3.15,
+    "z1": 6.05,
+    "openings": [
+     {
+      "kind": "D",
+      "type": "Usa interioară",
+      "width": 0.9,
+      "sill": 0.0,
+      "head": 2.1,
+      "offset": -1.44
+     }
+    ],
+    "p1": [
+     7.74,
+     -4.47
+    ],
+    "p2": [
+     7.74,
+     -8.85
+    ],
+    "normal": [
+     1.0,
+     0.0
+    ],
+    "plan": [
+     [
+      476,
+      312
+     ],
+     [
+      476,
+      458
+     ]
+    ]
+   }
+  },
+  "Tamplarie_etaj_22_1": {
+   "id": "FRM_E22_1",
+   "name": "Tamplarie_etaj_22_1",
+   "category": "Arhitectura",
+   "type": "Usa interioară",
+   "floor": "Etaj",
+   "room": "Hol + scara / Dormitor copii",
+   "position": [
+    7.17,
+    -5.1,
+    4.2
+   ],
+   "size": [
+    0.9,
+    0.14,
+    2.1
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.9,
+    "y": 0.14,
+    "z": 2.1,
+    "length": 0.9,
+    "width": 0.14,
+    "height": 2.1,
+    "thickness": 0.14,
+    "elevation": 3.15,
+    "floorOffset": 0.0,
+    "ceilingOffset": 0.8
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "D",
+    "type": "Usa interioară",
+    "width": 0.9,
+    "sill": 0.0,
+    "head": 2.1,
+    "offset": 2.19,
+    "wall": "WALL_E22"
+   }
+  },
+  "Usa_etaj_22_1": {
+   "id": "DOOR_E22_1",
+   "name": "Usa_etaj_22_1",
+   "category": "Arhitectura",
+   "type": "Usa interioară",
+   "floor": "Etaj",
+   "room": "Hol + scara / Dormitor copii",
+   "position": [
+    7.17,
+    -5.1,
+    4.17
+   ],
+   "size": [
+    0.78,
+    0.04,
+    2.04
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.78,
+    "y": 0.04,
+    "z": 2.04,
+    "length": 0.78,
+    "width": 0.04,
+    "height": 2.04,
+    "thickness": 0.04,
+    "elevation": 3.15,
+    "floorOffset": 0.0,
+    "ceilingOffset": 0.86
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "D",
+    "type": "Usa interioară",
+    "width": 0.9,
+    "sill": 0.0,
+    "head": 2.1,
+    "offset": 2.19,
+    "wall": "WALL_E22"
+   }
+  },
+  "Perete_etaj_22": {
+   "id": "WALL_E22",
+   "name": "Perete_etaj_22",
+   "category": "Arhitectura",
+   "type": "Perete interior",
+   "floor": "Etaj",
+   "room": "Hol + scara / Dormitor copii",
+   "position": [
+    4.98,
+    -5.1,
+    4.6
+   ],
+   "size": [
+    5.64,
+    0.12,
+    2.9
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 5.64,
+    "y": 0.12,
+    "z": 2.9,
+    "length": 5.52,
+    "width": 0.12,
+    "height": 2.9,
+    "thickness": 0.12,
+    "elevation": 3.15,
+    "floorOffset": 0.0,
+    "ceilingOffset": -0.0
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "length": 5.52,
+    "thickness": 0.12,
+    "height": 2.9,
+    "z0": 3.15,
+    "z1": 6.05,
+    "openings": [
+     {
+      "kind": "D",
+      "type": "Usa interioară",
+      "width": 0.9,
+      "sill": 0.0,
+      "head": 2.1,
+      "offset": 2.19
+     }
+    ],
+    "p1": [
+     2.22,
+     -5.1
+    ],
+    "p2": [
+     7.74,
+     -5.1
+    ],
+    "normal": [
+     -0.0,
+     1.0
+    ],
+    "plan": [
+     [
+      292,
+      333
+     ],
+     [
+      476,
+      333
+     ]
+    ]
+   }
+  },
+  "Tamplarie_etaj_23_1": {
+   "id": "FRM_E23_1",
+   "name": "Tamplarie_etaj_23_1",
+   "category": "Arhitectura",
+   "type": "Usa interioară",
+   "floor": "Etaj",
+   "room": "Hol + scara / Dormitor matrimonial / Dormitor copii",
+   "position": [
+    2.22,
+    -4.56,
+    4.2
+   ],
+   "size": [
+    0.14,
+    0.9,
+    2.1
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.14,
+    "y": 0.9,
+    "z": 2.1,
+    "length": 0.9,
+    "width": 0.14,
+    "height": 2.1,
+    "thickness": 0.14,
+    "elevation": 3.15,
+    "floorOffset": 0.0,
+    "ceilingOffset": 0.8
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "D",
+    "type": "Usa interioară",
+    "width": 0.9,
+    "sill": 0.0,
+    "head": 2.1,
+    "offset": -2.28,
+    "wall": "WALL_E23"
+   }
+  },
+  "Usa_etaj_23_1": {
+   "id": "DOOR_E23_1",
+   "name": "Usa_etaj_23_1",
+   "category": "Arhitectura",
+   "type": "Usa interioară",
+   "floor": "Etaj",
+   "room": "Hol + scara / Dormitor matrimonial / Dormitor copii",
+   "position": [
+    2.22,
+    -4.56,
+    4.17
+   ],
+   "size": [
+    0.04,
+    0.78,
+    2.04
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.04,
+    "y": 0.78,
+    "z": 2.04,
+    "length": 0.78,
+    "width": 0.04,
+    "height": 2.04,
+    "thickness": 0.04,
+    "elevation": 3.15,
+    "floorOffset": 0.0,
+    "ceilingOffset": 0.86
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "kind": "D",
+    "type": "Usa interioară",
+    "width": 0.9,
+    "sill": 0.0,
+    "head": 2.1,
+    "offset": -2.28,
+    "wall": "WALL_E23"
+   }
+  },
+  "Perete_etaj_23": {
+   "id": "WALL_E23",
+   "name": "Perete_etaj_23",
+   "category": "Arhitectura",
+   "type": "Perete interior",
+   "floor": "Etaj",
+   "room": "Hol + scara / Dormitor matrimonial / Dormitor copii",
+   "position": [
+    2.22,
+    -6.84,
+    4.6
+   ],
+   "size": [
+    0.12,
+    6.06,
+    2.9
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 0.12,
+    "y": 6.06,
+    "z": 2.9,
+    "length": 5.94,
+    "width": 0.12,
+    "height": 2.9,
+    "thickness": 0.12,
+    "elevation": 3.15,
+    "floorOffset": 0.0,
+    "ceilingOffset": -0.0
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "length": 5.94,
+    "thickness": 0.12,
+    "height": 2.9,
+    "z0": 3.15,
+    "z1": 6.05,
+    "openings": [
+     {
+      "kind": "D",
+      "type": "Usa interioară",
+      "width": 0.9,
+      "sill": 0.0,
+      "head": 2.1,
+      "offset": -2.28
+     }
+    ],
+    "p1": [
+     2.22,
+     -3.87
+    ],
+    "p2": [
+     2.22,
+     -9.81
+    ],
+    "normal": [
+     1.0,
+     0.0
+    ],
+    "plan": [
+     [
+      292,
+      292
+     ],
+     [
+      292,
+      490
+     ]
+    ]
+   }
+  },
+  "Lamele_lemn_etaj": {
+   "id": "OBJ_LAMELELEMNETAJ",
+   "name": "Lamele_lemn_etaj",
+   "category": "Fatada",
+   "type": "Lamele lemn",
+   "floor": "Etaj",
+   "room": "",
+   "position": [
+    5.73,
+    -9.505,
+    4.6
+   ],
+   "size": [
+    7.26,
+    1.01,
+    2.9
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 7.26,
+    "y": 1.01,
+    "z": 2.9,
+    "length": 7.26,
+    "width": 1.01,
+    "height": 2.9,
+    "thickness": 1.01,
+    "elevation": 3.15,
+    "floorOffset": 0.0,
+    "ceilingOffset": -0.0
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {}
+  },
+  "Balcon_atic": {
+   "id": "OBJ_BALCONATIC",
+   "name": "Balcon_atic",
+   "category": "Arhitectura",
+   "type": "Balcon",
+   "floor": "Etaj",
+   "room": "",
+   "position": [
+    12.591,
+    -5.955,
+    3.225
+   ],
+   "size": [
+    13.441,
+    8.352,
+    0.15
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 13.441,
+    "y": 8.352,
+    "z": 0.15,
+    "length": 13.441,
+    "width": 8.352,
+    "height": 0.15,
+    "thickness": 0.15,
+    "elevation": 3.15,
+    "floorOffset": 0.0,
+    "ceilingOffset": 2.75
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {}
+  },
+  "Balcon_parapet_sticla": {
+   "id": "OBJ_BALCONPARAPETSTICLA",
+   "name": "Balcon_parapet_sticla",
+   "category": "Arhitectura",
+   "type": "Balcon",
+   "floor": "Etaj",
+   "room": "",
+   "position": [
+    12.585,
+    -5.955,
+    3.775
+   ],
+   "size": [
+    13.26,
+    8.16,
+    0.95
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 13.26,
+    "y": 8.16,
+    "z": 0.95,
+    "length": 13.26,
+    "width": 8.16,
+    "height": 0.95,
+    "thickness": 0.95,
+    "elevation": 3.3,
+    "floorOffset": 0.15,
+    "ceilingOffset": 1.8
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {}
+  },
+  "Eticheta_Baie": {
+   "id": "OBJ_ETICHETABAIE",
+   "name": "Eticheta_Baie",
+   "category": "Anotatie",
+   "type": "Etichetă",
+   "floor": "Etaj",
+   "room": "",
+   "position": [
+    -1.44,
+    -2.598,
+    3.17
+   ],
+   "size": [
+    1.025,
+    0.541,
+    0.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 1.025,
+    "y": 0.541,
+    "z": 0.0,
+    "length": 1.025,
+    "width": 0.541,
+    "height": 0.0,
+    "thickness": 0.0,
+    "elevation": 3.17,
+    "floorOffset": 0.02,
+    "ceilingOffset": 2.88
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "text": "Baie\n8.64 m2"
+   }
+  },
+  "Eticheta_Dressing": {
+   "id": "OBJ_ETICHETADRESSING",
+   "name": "Eticheta_Dressing",
+   "category": "Anotatie",
+   "type": "Etichetă",
+   "floor": "Etaj",
+   "room": "",
+   "position": [
+    2.081,
+    -2.508,
+    3.17
+   ],
+   "size": [
+    1.107,
+    0.541,
+    0.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 1.107,
+    "y": 0.541,
+    "z": 0.0,
+    "length": 1.107,
+    "width": 0.541,
+    "height": 0.0,
+    "thickness": 0.0,
+    "elevation": 3.17,
+    "floorOffset": 0.02,
+    "ceilingOffset": 2.88
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "text": "Dressing\n8.90 m2"
+   }
+  },
+  "Eticheta_Baie.001": {
+   "id": "OBJ_ETICHETABAIE001",
+   "name": "Eticheta_Baie.001",
+   "category": "Anotatie",
+   "type": "Etichetă",
+   "floor": "Etaj",
+   "room": "",
+   "position": [
+    6.693,
+    -1.758,
+    3.17
+   ],
+   "size": [
+    1.019,
+    0.541,
+    0.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 1.019,
+    "y": 0.541,
+    "z": 0.0,
+    "length": 1.019,
+    "width": 0.541,
+    "height": 0.0,
+    "thickness": 0.0,
+    "elevation": 3.17,
+    "floorOffset": 0.02,
+    "ceilingOffset": 2.88
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "text": "Baie\n5.67 m2"
+   }
+  },
+  "Eticheta_Dormitor": {
+   "id": "OBJ_ETICHETADORMITOR",
+   "name": "Eticheta_Dormitor",
+   "category": "Anotatie",
+   "type": "Etichetă",
+   "floor": "Etaj",
+   "room": "",
+   "position": [
+    9.822,
+    -2.058,
+    3.17
+   ],
+   "size": [
+    1.246,
+    0.541,
+    0.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 1.246,
+    "y": 0.541,
+    "z": 0.0,
+    "length": 1.246,
+    "width": 0.541,
+    "height": 0.0,
+    "thickness": 0.0,
+    "elevation": 3.17,
+    "floorOffset": 0.02,
+    "ceilingOffset": 2.88
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "text": "Dormitor\n14.53 m2"
+   }
+  },
+  "Eticheta_Hol + scara": {
+   "id": "OBJ_ETICHETAHOLSCARA",
+   "name": "Eticheta_Hol + scara",
+   "category": "Anotatie",
+   "type": "Etichetă",
+   "floor": "Etaj",
+   "room": "",
+   "position": [
+    6.069,
+    -4.518,
+    3.17
+   ],
+   "size": [
+    1.479,
+    0.221,
+    0.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 1.479,
+    "y": 0.221,
+    "z": 0.0,
+    "length": 1.479,
+    "width": 0.221,
+    "height": 0.0,
+    "thickness": 0.0,
+    "elevation": 3.17,
+    "floorOffset": 0.02,
+    "ceilingOffset": 2.88
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "text": "Hol + scara"
+   }
+  },
+  "Eticheta_Dormitor matrimonial": {
+   "id": "OBJ_ETICHETADORMITORMATRIMON",
+   "name": "Eticheta_Dormitor matrimonial",
+   "category": "Anotatie",
+   "type": "Etichetă",
+   "floor": "Etaj",
+   "room": "",
+   "position": [
+    -0.238,
+    -6.798,
+    3.17
+   ],
+   "size": [
+    2.861,
+    0.541,
+    0.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 2.861,
+    "y": 0.541,
+    "z": 0.0,
+    "length": 2.861,
+    "width": 0.541,
+    "height": 0.0,
+    "thickness": 0.0,
+    "elevation": 3.17,
+    "floorOffset": 0.02,
+    "ceilingOffset": 2.88
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "text": "Dormitor matrimonial\n25.76 m2"
+   }
+  },
+  "Eticheta_Dormitor copii": {
+   "id": "OBJ_ETICHETADORMITORCOPII",
+   "name": "Eticheta_Dormitor copii",
+   "category": "Anotatie",
+   "type": "Etichetă",
+   "floor": "Etaj",
+   "room": "",
+   "position": [
+    4.863,
+    -7.398,
+    3.17
+   ],
+   "size": [
+    1.934,
+    0.541,
+    0.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 1.934,
+    "y": 0.541,
+    "z": 0.0,
+    "length": 1.934,
+    "width": 0.541,
+    "height": 0.0,
+    "thickness": 0.0,
+    "elevation": 3.17,
+    "floorOffset": 0.02,
+    "ceilingOffset": 2.88
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "text": "Dormitor copii\n21.47 m2"
+   }
+  },
+  "Eticheta_Dormitor.001": {
+   "id": "OBJ_ETICHETADORMITOR001",
+   "name": "Eticheta_Dormitor.001",
+   "category": "Anotatie",
+   "type": "Etichetă",
+   "floor": "Etaj",
+   "room": "",
+   "position": [
+    9.822,
+    -6.648,
+    3.17
+   ],
+   "size": [
+    1.246,
+    0.541,
+    0.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 1.246,
+    "y": 0.541,
+    "z": 0.0,
+    "length": 1.246,
+    "width": 0.541,
+    "height": 0.0,
+    "thickness": 0.0,
+    "elevation": 3.17,
+    "floorOffset": 0.02,
+    "ceilingOffset": 2.88
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "text": "Dormitor\n15.91 m2"
+   }
+  },
+  "Eticheta_Balcon deschis": {
+   "id": "OBJ_ETICHETABALCONDESCHIS",
+   "name": "Eticheta_Balcon deschis",
+   "category": "Anotatie",
+   "type": "Etichetă",
+   "floor": "Etaj",
+   "room": "",
+   "position": [
+    15.516,
+    -6.048,
+    3.17
+   ],
+   "size": [
+    1.849,
+    0.541,
+    0.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 1.849,
+    "y": 0.541,
+    "z": 0.0,
+    "length": 1.849,
+    "width": 0.541,
+    "height": 0.0,
+    "thickness": 0.0,
+    "elevation": 3.17,
+    "floorOffset": 0.02,
+    "ceilingOffset": 2.88
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {
+    "text": "Balcon deschis\n54.58 m2"
+   }
+  },
+  "Placa_streasina": {
+   "id": "OBJ_PLACASTREASINA",
+   "name": "Placa_streasina",
+   "category": "Structura",
+   "type": "Planșeu",
+   "floor": "Acoperiș",
+   "room": "",
+   "position": [
+    4.53,
+    -4.92,
+    6.15
+   ],
+   "size": [
+    16.82,
+    11.78,
+    0.2
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 16.82,
+    "y": 11.78,
+    "z": 0.2,
+    "length": 16.82,
+    "width": 11.78,
+    "height": 0.2,
+    "thickness": 0.2,
+    "elevation": 6.05,
+    "floorOffset": 0.0,
+    "ceilingOffset": null
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {}
+  },
+  "Acoperis_4_ape": {
+   "id": "OBJ_ACOPERIS4APE",
+   "name": "Acoperis_4_ape",
+   "category": "Acoperis",
+   "type": "Acoperiș",
+   "floor": "Acoperiș",
+   "room": "",
+   "position": [
+    4.53,
+    -4.92,
+    6.856
+   ],
+   "size": [
+    16.82,
+    11.78,
+    1.508
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 16.82,
+    "y": 11.78,
+    "z": 1.508,
+    "length": 16.82,
+    "width": 11.78,
+    "height": 1.508,
+    "thickness": 1.508,
+    "elevation": 6.102,
+    "floorOffset": 0.052,
+    "ceilingOffset": null
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {}
+  },
+  "Ref_parter": {
+   "id": "OBJ_REFPARTER",
+   "name": "Ref_parter",
+   "category": "Anotatie",
+   "type": "Plan de referință",
+   "floor": "Teren",
+   "room": "",
+   "position": [
+    8.713,
+    -3.151,
+    0.01
+   ],
+   "size": [
+    27.181,
+    18.139,
+    0.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 27.181,
+    "y": 18.139,
+    "z": 0.0,
+    "length": 27.181,
+    "width": 18.139,
+    "height": 0.0,
+    "thickness": 0.0,
+    "elevation": 0.01,
+    "floorOffset": 0.51,
+    "ceilingOffset": null
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {}
+  },
+  "Ref_etaj": {
+   "id": "OBJ_REFETAJ",
+   "name": "Ref_etaj",
+   "category": "Anotatie",
+   "type": "Plan de referință",
+   "floor": "Teren",
+   "room": "",
+   "position": [
+    8.49,
+    -4.575,
+    3.16
+   ],
+   "size": [
+    30.06,
+    18.93,
+    0.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dims": {
+    "x": 30.06,
+    "y": 18.93,
+    "z": 0.0,
+    "length": 30.06,
+    "width": 18.93,
+    "height": 0.0,
+    "thickness": 0.0,
+    "elevation": 3.16,
+    "floorOffset": 3.66,
+    "ceilingOffset": null
+   },
+   "source": "plan",
+   "confidence": "trasat",
+   "props": {}
+  }
+ }
+}

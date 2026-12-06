@@ -4,76 +4,147 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#0f1115">
-<title>Casa 3D</title>
+<title>Casa 3D — inspecție și cotare</title>
 <style>
-  :root { --bg:#0f1115; --panel:rgba(20,22,28,.9); --text:#e8e8ea; --muted:#9aa0aa; --accent:#e0a84a; --line:rgba(255,255,255,.12);
+  :root { --bg:#0f1115; --panel:rgba(20,22,28,.92); --text:#e8e8ea; --muted:#9aa0aa; --accent:#e0a84a; --line:rgba(255,255,255,.12);
           --safe-t:env(safe-area-inset-top,0px); --safe-b:env(safe-area-inset-bottom,0px); --safe-l:env(safe-area-inset-left,0px); --safe-r:env(safe-area-inset-right,0px); }
   * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
   html,body { margin:0; height:100%; background:var(--bg); color:var(--text); font:14px/1.4 system-ui,Segoe UI,Roboto,sans-serif; overflow:hidden; overscroll-behavior:none; }
   canvas { display:block; touch-action:none; }
   .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; backdrop-filter:blur(6px); }
-  #panel { position:fixed; top:calc(12px + var(--safe-t)); left:calc(12px + var(--safe-l)); width:260px; padding:12px 14px; max-height:calc(100% - 24px - var(--safe-t) - var(--safe-b)); overflow:auto; }
-  #panel header { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  #panel { position:fixed; top:calc(12px + var(--safe-t)); left:calc(12px + var(--safe-l)); width:272px; padding:12px 14px; max-height:calc(100% - 24px - var(--safe-t) - var(--safe-b)); overflow:auto; }
+  #panel header, #info header { display:flex; align-items:center; justify-content:space-between; gap:8px; }
   #panel h1 { font-size:15px; margin:0; }
-  #panel h2 { font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:12px 0 6px; }
-  #panel label { display:flex; align-items:center; gap:10px; padding:5px 0; cursor:pointer; min-height:32px; }
+  #panel h2 { font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:14px 0 6px; }
+  #panel label { display:flex; align-items:center; gap:10px; padding:4px 0; cursor:pointer; min-height:30px; }
   #panel label.empty { color:var(--muted); }
   #panel input[type=checkbox] { width:18px; height:18px; accent-color:var(--accent); }
   #panel.collapsed .body { display:none; }
   small { color:var(--muted); }
-  .row { display:flex; gap:6px; margin-top:10px; }
+  .row { display:flex; gap:6px; margin-top:8px; }
   button { background:#2a2e37; color:var(--text); border:1px solid var(--line); border-radius:8px; padding:8px 10px; cursor:pointer; font:inherit; min-height:36px; touch-action:manipulation; }
-  .row button { flex:1; }
+  .row button { flex:1; min-width:0; }
+  .row.seg { gap:4px; }
+  .row.seg button { border-radius:7px; padding:7px 4px; font-size:13px; }
   button.on { background:var(--accent); color:#1a1205; border-color:var(--accent); font-weight:600; }
   button:focus-visible, input:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
-  #toggle { padding:4px 10px; min-height:30px; }
-  #hud { position:fixed; right:calc(12px + var(--safe-r)); top:calc(12px + var(--safe-t)); padding:9px 12px; font-variant-numeric:tabular-nums; pointer-events:none; }
+  #toggle, #infoClose { padding:4px 10px; min-height:30px; }
+  #hud { position:fixed; right:calc(12px + var(--safe-r)); top:calc(12px + var(--safe-t)); padding:9px 12px; font-variant-numeric:tabular-nums; pointer-events:none; font-size:13px; }
   #hud b { color:var(--accent); }
-  #measure { position:fixed; left:50%; bottom:calc(22px + var(--safe-b)); transform:translateX(-50%); padding:8px 14px; font-size:16px; display:none; max-width:calc(100% - 24px); text-align:center; pointer-events:none; }
+  #measure { position:fixed; left:50%; bottom:calc(22px + var(--safe-b)); transform:translateX(-50%); padding:8px 14px; font-size:16px; display:none; max-width:calc(100% - 24px); text-align:center; pointer-events:none; z-index:6; }
   #cross { position:fixed; left:50%; top:50%; width:16px; height:16px; margin:-8px 0 0 -8px; pointer-events:none; display:none; }
   #cross::before,#cross::after { content:""; position:absolute; background:#fff; mix-blend-mode:difference; }
   #cross::before { left:7px; top:0; width:2px; height:16px; } #cross::after { top:7px; left:0; height:2px; width:16px; }
-  #start { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(10,11,14,.55); padding:16px; }
-  #start .card { padding:22px 24px; max-width:460px; width:100%; }
+  #start { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(10,11,14,.6); padding:16px; z-index:20; }
+  #start .card { padding:22px 24px; max-width:480px; width:100%; }
   #start h2 { margin:0 0 10px; }
   #start p { margin:8px 0; }
-  #go { width:100%; margin-top:10px; font-size:16px; min-height:44px; }
+  #start .row button { min-height:44px; font-size:15px; }
+  #go { width:100%; margin-top:12px; font-size:16px; min-height:44px; }
+  #goWalk { width:100%; margin-top:8px; min-height:40px; }
   #progress { height:4px; background:#2a2e37; border-radius:2px; overflow:hidden; margin-top:12px; }
   #progress i { display:block; height:100%; width:0; background:var(--accent); transition:width .2s; }
   kbd { background:#2a2e37; border:1px solid var(--line); border-radius:4px; padding:0 5px; font-size:12px; }
-  .lbl { color:#fff; background:rgba(0,0,0,.7); padding:2px 6px; border-radius:4px; font-size:13px; white-space:nowrap; }
+  /* dimension + room labels */
+  .dim-label { color:#ffe0a0; background:rgba(12,12,14,.82); border:1px solid rgba(224,168,74,.55); padding:2px 6px; border-radius:5px; font-size:12px; font-weight:600; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .room-tag { color:#fff; background:rgba(12,12,14,.78); border:1px solid rgba(224,168,74,.45); padding:4px 8px; border-radius:8px; font-size:12px; text-align:center; white-space:nowrap; }
+  .room-tag span { display:block; color:var(--accent); font-weight:600; }
+  /* info panel */
+  #info { position:fixed; right:calc(12px + var(--safe-r)); top:calc(12px + var(--safe-t)); width:326px; max-height:calc(100% - 24px - var(--safe-t) - var(--safe-b)); overflow:auto; overflow-x:hidden; padding:12px 14px; display:none; z-index:5; }
+  #info header { align-items:flex-start; margin-bottom:6px; }
+  #infoTitle { display:block; font-size:15px; }
+  #infoCount { display:block; font-size:12px; color:var(--accent); margin-top:2px; }
+  .sub { color:var(--muted); font-size:12px; }
+  .kvs { display:flex; flex-direction:column; gap:2px; margin:8px 0; }
+  .kv { display:flex; justify-content:space-between; gap:10px; padding:3px 0; border-bottom:1px dashed rgba(255,255,255,.07); font-size:13px; flex-wrap:wrap; }
+  .kv span { color:var(--muted); min-width:0; overflow-wrap:anywhere; }
+  .kv b { font-variant-numeric:tabular-nums; text-align:right; min-width:0; overflow-wrap:anywhere; }
+  .badge-row { margin:6px 0 4px; }
+  .badge { display:inline-block; font-size:11px; padding:3px 7px; border-radius:999px; border:1px solid var(--line); background:#23262e; color:#cfd3da; }
+  .badge.plan { border-color:#a2702a; color:#ffd79a; background:#2d2417; }
+  .badge.geom { border-color:#2f6f8f; color:#a9e2ff; background:#12232d; }
+  .chips { display:flex; flex-wrap:wrap; gap:5px; }
+  .chip { font-size:12px; padding:3px 8px; border-radius:999px; background:#23262e; border:1px solid var(--line); max-width:100%; overflow-wrap:anywhere; }
+  .chip.link { cursor:pointer; color:#ffd79a; border-color:#5b4722; background:#221c12; }
+  .openings { display:flex; flex-direction:column; gap:5px; margin:4px 0 8px; }
+  .op { display:flex; flex-direction:column; padding:5px 8px; border-radius:7px; background:#1c1f26; border:1px solid rgba(255,255,255,.06); }
+  .op b { font-size:12px; }
+  .op span { font-size:11px; color:var(--muted); overflow-wrap:anywhere; }
+  .note { font-size:11px; color:var(--muted); margin:8px 0 0; line-height:1.45; }
+  /* rooms list */
+  .rooms { display:flex; flex-direction:column; gap:2px; max-height:230px; overflow:auto; padding-right:2px; }
+  .floor-head { font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); margin:6px 0 2px; }
+  .room-item { display:flex; justify-content:space-between; gap:8px; align-items:center; text-align:left; padding:5px 8px; min-height:30px; background:transparent; border:1px solid transparent; border-radius:6px; font-size:13px; }
+  .room-item b { font-size:11px; color:var(--muted); font-variant-numeric:tabular-nums; }
+  .room-item:hover { background:#23262e; }
+  .room-item.on { background:#332a17; border-color:#6b5326; }
+  .room-item.on b { color:var(--accent); }
   /* touch UI */
   #touch { display:none; }
-  body.touch #touch { display:block; }
-  #stick { position:fixed; width:120px; height:120px; margin:-60px 0 0 -60px; border-radius:50%; border:2px solid rgba(255,255,255,.35); background:rgba(255,255,255,.06); display:none; pointer-events:none; }
+  body.touch.walk #touch { display:block; }
+  body.touch.walk #hud { display:block; }
+  #stick { position:fixed; width:120px; height:120px; margin:-60px 0 0 -60px; border-radius:50%; border:2px solid rgba(255,255,255,.35); background:rgba(255,255,255,.06); display:none; pointer-events:none; z-index:4; }
   #stick i { position:absolute; left:50%; top:50%; width:52px; height:52px; margin:-26px 0 0 -26px; border-radius:50%; background:rgba(255,255,255,.45); }
-  #tbtns { position:fixed; right:calc(12px + var(--safe-r)); bottom:calc(16px + var(--safe-b)); display:flex; flex-direction:column; gap:10px; }
+  #tbtns { position:fixed; right:calc(12px + var(--safe-r)); bottom:calc(16px + var(--safe-b)); display:flex; flex-direction:column; gap:10px; z-index:4; }
   #tbtns button { width:64px; height:64px; border-radius:50%; font-size:12px; padding:0; background:rgba(20,22,28,.75); }
   #hint { position:fixed; left:calc(16px + var(--safe-l)); bottom:calc(20px + var(--safe-b)); color:rgba(255,255,255,.7); font-size:12px; pointer-events:none; }
-  body.top #touch, body.top #hud { display:none !important; }
+  body.walk #info { display:none !important; }
   body.touch .desk { display:none; }
   body:not(.touch) .mob { display:none; }
   @media (max-width:700px) {
-    #panel { width:auto; right:calc(12px + var(--safe-r)); max-height:60%; }
+    #panel { width:auto; right:calc(12px + var(--safe-r)); max-height:58%; }
     #hud { top:auto; bottom:calc(96px + var(--safe-b)); right:calc(88px + var(--safe-r)); font-size:12px; }
+    #info { left:calc(12px + var(--safe-l)); right:calc(12px + var(--safe-r)); top:auto; bottom:calc(96px + var(--safe-b)); width:auto; max-height:46%; }
+    body.walk #info { display:none !important; }
+    body.inspect #hud { display:none; }
   }
 </style>
 </head>
-<body>
+<body class="inspect">
 <div id="panel" class="card">
   <header><h1>Casa 3D</h1><button id="toggle" aria-expanded="true" aria-controls="pbody">Ascunde</button></header>
   <div class="body" id="pbody">
-    <div class="row"><button id="mWalk" class="on">Plimbare</button><button id="mTop">Vedere de sus</button></div>
+    <div class="row seg"><button id="mInspect" class="on">Inspecție</button><button id="mWalk">Plimbare</button></div>
+
+    <h2>Cotare</h2>
+    <div class="row seg" id="dimMode">
+      <button data-dim="selected" class="on">Selectat</button><button data-dim="all">Toți pereții</button><button data-dim="off">Fără</button>
+    </div>
+    <div class="row seg" id="units">
+      <button data-unit="m" class="on">m</button><button data-unit="cm">cm</button><button data-unit="mm">mm</button>
+    </div>
+    <div class="row"><button id="bOrtho">Ortogonal</button><button id="bFull">Ecran complet</button></div>
+    <div class="row"><button id="bReset">Resetează camera</button></div>
+
+    <h2>Camere <small>(din geometrie)</small></h2>
+    <div id="rooms" class="rooms"></div>
+
     <h2>Straturi</h2>
     <div id="layers"></div>
-    <h2>Cote</h2>
-    <small class="desk"><kbd>C</kbd> sau click dreapta: lățime × înălțime pe suprafața din centru.<br><kbd>M</kbd>: măsoară între două puncte (click, click).<br><kbd>X</kbd>: șterge cotele. <kbd>R</kbd>: înapoi la intrare.</small>
-    <small class="mob">Butonul <b>Cotă</b> măsoară suprafața din centrul ecranului. <b>Măsoară</b>: țintește punctul 1, apasă, țintește punctul 2, apasă.</small>
+
+    <h2>Măsurători</h2>
+    <div class="row"><button id="bDim">Cotă suprafață</button><button id="bMeas">Măsoară</button></div>
+    <div class="row"><button id="bClear">Șterge măsurătorile</button></div>
+    <small class="desk" style="display:block;margin-top:10px">
+      <kbd>C</kbd> cotă pe suprafața din centru · <kbd>M</kbd> măsoară · <kbd>X</kbd> șterge · <kbd>R</kbd> reset · <kbd>U</kbd> unitate · <kbd>O</kbd> ortogonal<br>
+      Click selectează · <kbd>Shift</kbd>+click adaugă · dublu-click apropie camera · Esc eliberează mouse-ul.
+    </small>
+    <small class="mob" style="display:block;margin-top:10px">Atinge un obiect pentru detalii și cote. Butoanele <b>Cotă</b>/<b>Măsoară</b> funcționează și în plimbare.</small>
   </div>
 </div>
+
+<div id="info" class="card" role="dialog" aria-live="polite">
+  <header>
+    <div><span id="infoTitle"></span><span id="infoCount"></span></div>
+    <button id="infoClose" aria-label="Închide panoul">✕</button>
+  </header>
+  <div id="infoBody"></div>
+</div>
+
 <div id="hud" class="card">Se încarcă…</div>
 <div id="measure" class="card" role="status" aria-live="polite"></div>
 <div id="cross"></div>
+
 <div id="touch">
   <div id="stick"><i></i></div>
   <div id="hint">Stânga: mergi · Dreapta: privești</div>
@@ -83,13 +154,15 @@
     <button id="tClear" aria-label="Șterge cotele">Șterge</button>
   </div>
 </div>
+
 <div id="start"><div class="card">
-  <h2>Plimbare prin casă</h2>
-  <p class="desk"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> mers · mouse privire · <kbd>Shift</kbd> alergare · <kbd>Esc</kbd> eliberează mouse-ul.</p>
-  <p class="mob">Degetul în stânga ecranului te mișcă (joystick), în dreapta te uiți în jur.</p>
-  <p>Nu treci prin pereți și urci pe scară. Pornești în fața intrării.</p>
+  <h2>Casă 3D — inspecție și cotare</h2>
+  <p class="desk">Click pe orice obiect pentru dimensiuni, cameră și sursa cotei. Cote pe pereți, goluri și obiecte, în m / cm / mm. Camerele sunt calculate din geometria pereților.</p>
+  <p class="mob">Atinge obiectele pentru dimensiuni. Camerele au suprafețe calculate din geometrie, nu copiate din plan.</p>
+  <p><small>Cotele trasate din plan au precizie de ±10 cm; cele geometrice ±2 cm. Planurile nu sunt verificate pe teren.</small></p>
   <div id="progress"><i></i></div>
   <button id="go" class="on" disabled>Se încarcă…</button>
+  <button id="goWalk">Plimbă-te prin casă</button>
 </div></div>
 
 <script type="importmap">
@@ -98,407 +171,6 @@
   "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
 } }
 </script>
-<script type="module">
-import * as THREE from 'three';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { Octree } from 'three/addons/math/Octree.js';
-import { Capsule } from 'three/addons/math/Capsule.js';
-import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
-
-const TOUCH = matchMedia('(pointer: coarse)').matches || new URLSearchParams(location.search).has('touch');
-if (TOUCH) document.body.classList.add('touch');
-const $ = id => document.getElementById(id);
-
-// ---------- renderer (lighter on phones: lower pixel ratio, no shadows)
-const renderer = new THREE.WebGLRenderer({ antialias: !TOUCH, powerPreference: 'high-performance' });
-renderer.setPixelRatio(Math.min(devicePixelRatio, TOUCH ? 1.5 : 2));
-renderer.setSize(innerWidth, innerHeight);
-renderer.shadowMap.enabled = !TOUCH;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-document.body.prepend(renderer.domElement);
-const labels = new CSS2DRenderer();
-labels.setSize(innerWidth, innerHeight);
-Object.assign(labels.domElement.style, { position: 'fixed', top: 0, left: 0, pointerEvents: 'none' });
-renderer.domElement.after(labels.domElement);   // dimension labels stay under the UI panels
-
-const scene = new THREE.Scene();
-scene.background = new THREE.Color(0xbfd0e4);
-const camera = new THREE.PerspectiveCamera(TOUCH ? 75 : 70, innerWidth / innerHeight, 0.05, 500);
-camera.rotation.order = 'YXZ';
-scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8070, 1.4));
-scene.add(new THREE.AmbientLight(0xffffff, 1.3));   // indoors there is no sun: keep rooms readable
-const sun = new THREE.DirectionalLight(0xffffff, 2.2);
-sun.position.set(-15, 25, 18);
-sun.target.position.set(9, 0, 5);
-sun.castShadow = !TOUCH;
-Object.assign(sun.shadow.camera, { left: -20, right: 20, top: 20, bottom: -20, near: 1, far: 80 });
-sun.shadow.mapSize.set(2048, 2048);
-sun.shadow.bias = -0.0005;
-scene.add(sun, sun.target);
-
-// ---------- procedural textures (Blender's node textures do not survive glTF export)
-function canvasTex(w, h, draw, metresW, metresH) {
-  const c = document.createElement('canvas'); c.width = w; c.height = h;
-  draw(c.getContext('2d'), w, h);
-  const t = new THREE.CanvasTexture(c);
-  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace;
-  t.repeat.set(1 / metresW, 1 / metresH); t.anisotropy = renderer.capabilities.getMaxAnisotropy();
-  return t;
-}
-let seed = 7; const rnd = (a, b) => a + ((seed = (seed * 16807) % 2147483647) / 2147483647) * (b - a); // stable pattern
-const stone = canvasTex(512, 256, (g, w, h) => {   // staggered 0.6 x 0.3 m blocks over 1.2 x 0.6 m
-  g.fillStyle = '#2a2a2a'; g.fillRect(0, 0, w, h);
-  for (let r = 0; r < 2; r++) for (let k = -1; k < 3; k++) {
-    const v = rnd(70, 125) | 0; g.fillStyle = `rgb(${v},${v},${v - 4})`;
-    g.fillRect(k * w / 2 + (r % 2) * w / 4 + 2, r * h / 2 + 2, w / 2 - 4, h / 2 - 4);
-  }
-}, 1.2, 0.6);
-const wood = canvasTex(256, 64, (g, w, h) => {
-  for (let i = 0; i < 8; i++) { const v = rnd(0.85, 1.1); g.fillStyle = `rgb(${120 * v | 0},${72 * v | 0},${36 * v | 0})`; g.fillRect(i * 32, 0, 28, h); }
-  g.fillStyle = '#2a1708'; for (let i = 0; i < 8; i++) g.fillRect(i * 32 + 28, 0, 4, h);
-}, 0.56, 1);
-const tile = canvasTex(256, 128, (g, w, h) => {
-  g.fillStyle = '#141416'; g.fillRect(0, 0, w, h);
-  for (let r = 0; r < 4; r++) for (let k = 0; k < 9; k++) { const v = rnd(22, 34) | 0; g.fillStyle = `rgb(${v},${v},${v + 3})`; g.fillRect(k * 32 - (r % 2) * 16 + 1, r * 32 + 1, 30, 29); }
-}, 1.2, 0.32);
-const slats = canvasTex(64, 16, (g, w, h) => { g.fillStyle = '#121214'; g.fillRect(0, 0, w, h); g.fillStyle = '#060607'; g.fillRect(28, 0, 4, h); g.fillRect(60, 0, 4, h); }, 0.24, 1);
-const TEX = { Placaj_piatra: stone, Lamele_lemn: wood, Tigla_antracit: tile, Lamele_antracit: slats };
-
-// world-space box-projected UVs (in metres) so textures keep real scale on every wall
-function worldUV(mesh) {
-  const g = mesh.geometry, p = g.attributes.position, n = g.attributes.normal;
-  const uv = new Float32Array(p.count * 2), v = new THREE.Vector3(), nn = new THREE.Vector3();
-  const nm = new THREE.Matrix3().getNormalMatrix(mesh.matrixWorld);
-  for (let i = 0; i < p.count; i++) {
-    v.fromBufferAttribute(p, i).applyMatrix4(mesh.matrixWorld);
-    nn.fromBufferAttribute(n, i).applyMatrix3(nm);
-    const ax = Math.abs(nn.x), ay = Math.abs(nn.y), az = Math.abs(nn.z);
-    if (ay >= ax && ay >= az) { uv[2 * i] = v.x; uv[2 * i + 1] = v.z; }
-    else if (ax >= az) { uv[2 * i] = v.z; uv[2 * i + 1] = v.y; }
-    else { uv[2 * i] = v.x; uv[2 * i + 1] = v.y; }
-  }
-  g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
-}
-
-// ---------- layers
-const LAYERS = [
-  { key: 'Teren', name: 'Teren și gard', on: true },
-  { key: 'Parter', name: 'Parter (zidărie)', on: true },
-  { key: 'Etaj', name: 'Etaj (zidărie)', on: true },
-  { key: 'Acoperis', name: 'Acoperiș', on: true },
-  { key: 'Etichete', name: 'Nume camere', on: true },
-  { key: 'Tencuiala', name: 'Tencuială interior', on: true },
-  { key: 'Electric', name: 'Instalație electrică', on: true, match: k => k.startsWith('Electric') },
-  { key: 'Termic', name: 'Instalație termică', on: true, match: k => k === 'Incalzire' || k === 'Ventilatie' },
-  { key: 'Sanitare', name: 'Apă și canalizare', on: true, match: k => k === 'Sanitare_apa' || k === 'Canalizare' },
-  { key: 'Mobilier', name: 'Mobilier', on: false },
-];
-const byLayer = Object.fromEntries(LAYERS.map(l => [l.key, []]));
-const STRUCTURE = new Set(['Teren', 'Parter', 'Etaj', 'Acoperis']);
-let plasterMat = null;
-const plasterOn = new THREE.Color(0xebe8e1), plasterOff = new THREE.Color(0xa86d4e); // off = raw brick look
-
-function layerOf(obj) {
-  if (obj.name.startsWith('Eticheta')) return 'Etichete';
-  let o = obj, key = '';
-  while (o && !key) { key = o.userData?.layer || ''; o = o.parent; }
-  const l = LAYERS.find(l => l.match ? l.match(key) : l.key === key);
-  return l ? l.key : 'Parter';
-}
-
-// ---------- load
-let worldOctree = null;
-const pickable = [];        // what measuring rays can hit (visible geometry, no labels)
-const go = $('go'), bar = $('progress').firstElementChild, hud = $('hud');
-new GLTFLoader().load('casa.glb', gltf => {
-  const root = gltf.scene;
-  scene.add(root);
-  root.updateMatrixWorld(true);
-  const solid = new THREE.Group();
-  root.traverse(o => {
-    if (!o.isMesh) return;
-    const k = layerOf(o);
-    o.userData.layerKey = k;
-    const ramp = o.name.startsWith('Coliziune');
-    if (!ramp) byLayer[k].push(o);
-    const mats = Array.isArray(o.material) ? o.material : [o.material];
-    mats.forEach(m => {
-      const base = m.name.replace(/\.\d+$/, '');
-      if (TEX[base]) { m.map = TEX[base]; m.color.set(0xffffff); m.needsUpdate = true; worldUV(o); }
-      if (base === 'Perete_interior') plasterMat = m;
-      if (base === 'Sticla') { m.transparent = true; m.opacity = 0.28; m.depthWrite = false; }
-    });
-    if (ramp) o.visible = false;
-    o.castShadow = o.receiveShadow = !ramp && k !== 'Etichete';
-    // collision: all structure, always (hiding a layer must not drop you through a floor).
-    // Door leaves count as open; the visible steps are replaced by the invisible ramps.
-    const walkThrough = o.name.startsWith('Usi_') || o.name === 'Scara';
-    if ((STRUCTURE.has(k) && !walkThrough) || ramp) {
-      const c = o.clone(); c.matrixAutoUpdate = false; c.matrix.copy(o.matrixWorld); solid.add(c);
-    }
-    if (!ramp && k !== 'Etichete') pickable.push(o);
-  });
-  worldOctree = new Octree().fromGraphNode(solid);     // built once
-  buildLayerUI();
-  resetPlayer();
-  bar.style.width = '100%';
-  go.disabled = false; go.textContent = 'Intră';
-  hud.textContent = '';
-}, e => { if (e.total) bar.style.width = (100 * e.loaded / e.total).toFixed(0) + '%'; },
-e => { hud.textContent = 'Nu pot încărca modelul casei. Reîncarcă pagina.'; go.textContent = 'Eroare la încărcare'; console.error(e); });
-
-function buildLayerUI() {
-  const box = $('layers');
-  LAYERS.forEach(l => {
-    const empty = l.key !== 'Tencuiala' && byLayer[l.key].length === 0;
-    const lab = document.createElement('label');
-    if (empty) lab.className = 'empty';
-    lab.innerHTML = `<input type="checkbox" ${l.on ? 'checked' : ''}> <span>${l.name}${empty ? ' <small>(gol încă)</small>' : ''}</span>`;
-    lab.querySelector('input').addEventListener('change', e => { l.on = e.target.checked; applyLayers(); });
-    box.appendChild(lab);
-  });
-  applyLayers();
-}
-function applyLayers() {
-  LAYERS.forEach(l => byLayer[l.key].forEach(o => o.visible = l.on));
-  if (plasterMat) plasterMat.color.copy(LAYERS.find(l => l.key === 'Tencuiala').on ? plasterOn : plasterOff);
-}
-
-// ---------- player: capsule vs octree (three.js FPS example approach), real walking speeds
-const EYE = 1.65, RADIUS = 0.3, GRAVITY = 25, ACCEL = 14, DAMP = 10;   // top speed = ACCEL / DAMP = 1.4 m/s
-const RUN = 2.2;
-const player = new Capsule(new THREE.Vector3(), new THREE.Vector3(), RADIUS);
-const vel = new THREE.Vector3(), tmp = new THREE.Vector3(), fwd = new THREE.Vector3(), right = new THREE.Vector3();
-let onFloor = false, yaw = 0, pitch = 0;
-const SPAWN = new THREE.Vector3(7.1, -0.5, 11.5);   // in front of the entrance steps, on the terrain
-function setLook(y, p) { yaw = y; pitch = Math.max(-1.45, Math.min(1.45, p)); camera.rotation.set(pitch, yaw, 0); }
-function resetPlayer() {
-  floorTimer = 0;
-  player.start.set(SPAWN.x, SPAWN.y + RADIUS, SPAWN.z);
-  player.end.set(SPAWN.x, SPAWN.y + EYE - 0.05, SPAWN.z);
-  vel.set(0, 0, 0);
-  setLook(0, 0);   // facing -Z = towards the house
-  camera.position.copy(player.end).y += 0.05;
-}
-let floorTimer = 0;   // grounded for a short while after the last floor contact, so it does not flicker
-function collide(dt) {
-  const r = worldOctree.capsuleIntersect(player);
-  floorTimer -= dt;
-  if (!r) { onFloor = floorTimer > 0; return; }
-  if (r.normal.y > 0.5) {
-    // floor or ramp: resolve straight up so you do not slide down the stair ramps while standing
-    floorTimer = 0.12; if (vel.y < 0) vel.y = 0;
-    onFloor = true;
-    if (r.depth >= 1e-10) player.translate(tmp.set(0, r.depth / r.normal.y, 0));
-    return;
-  }
-  vel.addScaledVector(r.normal, -r.normal.dot(vel));
-  onFloor = floorTimer > 0;
-  if (r.depth >= 1e-10) player.translate(r.normal.multiplyScalar(r.depth));
-}
-// step-up assist for the outdoor entrance steps (indoor stairs use invisible ramps)
-const probe = new Capsule();
-function tryStepUp(move) {
-  for (const h of [0.1, 0.2]) {
-    probe.copy(player); probe.translate(tmp.set(0, h, 0)); probe.translate(move);
-    if (!worldOctree.capsuleIntersect(probe)) { player.translate(tmp.set(0, h, 0)); return; }
-  }
-}
-const input = { x: 0, z: 0, run: false };   // x: strafe, z: forward, each -1..1
-function updatePlayer(dt) {
-  fwd.set(-Math.sin(yaw), 0, -Math.cos(yaw)); right.set(Math.cos(yaw), 0, -Math.sin(yaw));
-  const a = (onFloor ? ACCEL : ACCEL * 0.2) * (input.run ? RUN : 1);
-  vel.addScaledVector(fwd, input.z * a * dt).addScaledVector(right, input.x * a * dt);
-  vel.y -= GRAVITY * dt;          // always: floor contact cancels it in collide()
-  const k = Math.exp(-DAMP * dt);
-  vel.x *= k; vel.z *= k;
-  const move = tmp.copy(vel).multiplyScalar(dt).clone();
-  const horiz = new THREE.Vector3(move.x, 0, move.z);
-  if (onFloor && horiz.lengthSq() > 1e-10) {
-    probe.copy(player); probe.translate(horiz);
-    const r = worldOctree.capsuleIntersect(probe);
-    if (r && r.normal.y < 0.5) tryStepUp(horiz);
-  }
-  player.translate(move);
-  collide(dt);
-  camera.position.copy(player.end).y += 0.05;
-  if (player.start.y < -20) resetPlayer();
-}
-
-// ---------- desktop input: keys + pointer lock mouse look
-const keys = {};
-const clearKeys = () => { for (const k in keys) keys[k] = false; };
-addEventListener('keydown', e => { if (e.target.tagName === 'INPUT') return; keys[e.code] = true; onKey(e); });
-addEventListener('keyup', e => keys[e.code] = false);
-addEventListener('blur', clearKeys);
-function keyInput() {
-  if (TOUCH && stickId !== null) return;
-  input.z = (keys.KeyW || keys.ArrowUp ? 1 : 0) - (keys.KeyS || keys.ArrowDown ? 1 : 0);
-  input.x = (keys.KeyD || keys.ArrowRight ? 1 : 0) - (keys.KeyA || keys.ArrowLeft ? 1 : 0);
-  const len = Math.hypot(input.x, input.z); if (len > 1) { input.x /= len; input.z /= len; }
-  input.run = !!(keys.ShiftLeft || keys.ShiftRight);
-}
-const canvas = renderer.domElement;
-const locked = () => document.pointerLockElement === canvas;
-const SENS = 0.0022;
-addEventListener('mousemove', e => { if (locked()) setLook(yaw - e.movementX * SENS, pitch - e.movementY * SENS); });
-document.addEventListener('pointerlockchange', () => {
-  const on = locked();
-  $('cross').style.display = on ? 'block' : 'none';
-  if (!on) { clearKeys(); if (mode === 'walk') showStart(true); }
-});
-document.addEventListener('pointerlockerror', () => { showStart(false); $('cross').style.display = 'block'; }); // e.g. iframe without permission
-
-// ---------- touch input: left half = joystick, right half = look
-let stickId = null, lookId = null; const stickO = { x: 0, y: 0 }, lookP = { x: 0, y: 0 };
-const stick = $('stick'), knob = stick.firstElementChild, STICK_R = 50;
-canvas.addEventListener('pointerdown', e => {
-  if (!TOUCH || mode !== 'walk' || started === false) return;
-  try { canvas.setPointerCapture(e.pointerId); } catch { /* pointer already gone: keep handling it */ }
-  if (e.clientX < innerWidth / 2 && stickId === null) {
-    stickId = e.pointerId; stickO.x = e.clientX; stickO.y = e.clientY;
-    stick.style.left = e.clientX + 'px'; stick.style.top = e.clientY + 'px'; stick.style.display = 'block'; knob.style.transform = '';
-    $('hint').style.display = 'none';
-  } else if (lookId === null) { lookId = e.pointerId; lookP.x = e.clientX; lookP.y = e.clientY; }
-});
-canvas.addEventListener('pointermove', e => {
-  if (e.pointerId === stickId) {
-    let dx = e.clientX - stickO.x, dy = e.clientY - stickO.y; const d = Math.hypot(dx, dy);
-    if (d > STICK_R) { dx *= STICK_R / d; dy *= STICK_R / d; }
-    knob.style.transform = `translate(${dx}px,${dy}px)`;
-    input.x = dx / STICK_R; input.z = -dy / STICK_R; input.run = d > STICK_R * 1.6;
-  } else if (e.pointerId === lookId) {
-    setLook(yaw - (e.clientX - lookP.x) * 0.005, pitch - (e.clientY - lookP.y) * 0.005);
-    lookP.x = e.clientX; lookP.y = e.clientY;
-  }
-});
-function endPointer(e) {
-  if (e.pointerId === stickId) { stickId = null; input.x = input.z = 0; input.run = false; stick.style.display = 'none'; }
-  if (e.pointerId === lookId) lookId = null;
-}
-canvas.addEventListener('pointerup', endPointer);
-canvas.addEventListener('pointercancel', endPointer);
-
-// ---------- start overlay + modes
-let mode = 'walk', started = false;
-const startEl = $('start');
-function showStart(on) { startEl.style.display = on ? 'flex' : 'none'; started = !on; }
-go.onclick = () => {
-  if (TOUCH) { showStart(false); $('cross').style.display = 'block'; return; }
-  showStart(false);
-  canvas.requestPointerLock?.();
-};
-const orbit = new OrbitControls(camera, canvas);
-orbit.enabled = false; orbit.target.set(9, 2, -5); orbit.enableDamping = true;
-const bWalk = $('mWalk'), bTop = $('mTop');
-let walkLook = null;
-bTop.onclick = () => {
-  if (mode === 'top') return;
-  mode = 'top'; walkLook = [yaw, pitch]; document.body.classList.add('top');
-  if (locked()) document.exitPointerLock();
-  showStart(false); $('cross').style.display = 'none';
-  orbit.target.set(8, 1.5, 5); camera.position.set(8, 30, 26); orbit.enabled = true; orbit.update();
-  bTop.classList.add('on'); bWalk.classList.remove('on');
-};
-bWalk.onclick = () => {
-  if (mode === 'walk') return;
-  mode = 'walk'; orbit.enabled = false; document.body.classList.remove('top');
-  camera.position.copy(player.end).y += 0.05; setLook(...walkLook);
-  if (TOUCH) { showStart(false); $('cross').style.display = 'block'; } else showStart(true);
-  bWalk.classList.add('on'); bTop.classList.remove('on');
-};
-$('toggle').onclick = () => {
-  const c = $('panel').classList.toggle('collapsed');
-  $('toggle').textContent = c ? 'Straturi' : 'Ascunde'; $('toggle').setAttribute('aria-expanded', String(!c));
-};
-if (TOUCH && innerWidth < 700) $('toggle').click();   // start collapsed on small screens
-
-// ---------- measuring
-const ray = new THREE.Raycaster();
-const marks = new THREE.Group(); scene.add(marks);
-const lineMat = new THREE.LineBasicMaterial({ color: 0xffb020, depthTest: false });
-const measureEl = $('measure');
-const fmt = d => `${(d * 100).toFixed(0)} cm`;
-const say = html => { measureEl.style.display = 'block'; measureEl.innerHTML = html; };
-const visiblePickable = () => pickable.filter(o => o.visible);
-function castFrom(origin, direction, max = 30) {
-  ray.set(origin, direction); ray.far = max;
-  return ray.intersectObjects(visiblePickable(), false)[0] || null;
-}
-function centerHit() {
-  ray.setFromCamera(new THREE.Vector2(0, 0), camera); ray.far = 60;
-  return ray.intersectObjects(visiblePickable(), false)[0] || null;
-}
-function addLine(a, b, text) {
-  const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints([a, b]), lineMat); l.renderOrder = 10; marks.add(l);
-  const d = document.createElement('div'); d.className = 'lbl'; d.textContent = text;
-  const o = new CSS2DObject(d); o.position.copy(a).add(b).multiplyScalar(0.5); marks.add(o);
-}
-function surfaceDims() {
-  const h = centerHit(); if (!h) return say('Nu țintești nicio suprafață.');
-  const n = h.face.normal.clone().transformDirection(h.object.matrixWorld).normalize();
-  const p = h.point.clone().addScaledVector(n, 0.02);
-  const up = Math.abs(n.y) > 0.7 ? new THREE.Vector3(0, 0, 1) : new THREE.Vector3(0, 1, 0);
-  const t = new THREE.Vector3().crossVectors(n, up).normalize();
-  const u = new THREE.Vector3().crossVectors(t, n).normalize();
-  const ends = [t, t.clone().negate(), u, u.clone().negate()].map(d => { const r = castFrom(p, d); return r ? r.point : p.clone().addScaledVector(d, 30); });
-  const w = ends[0].distanceTo(ends[1]), ht = ends[2].distanceTo(ends[3]);
-  addLine(ends[0], ends[1], fmt(w)); addLine(ends[2], ends[3], fmt(ht));
-  say(`Suprafață: <b>${fmt(w)}</b> × <b>${fmt(ht)}</b> · la ${fmt(h.distance)} de tine`);
-}
-let measureA = null, measuring = false;
-function startMeasure() { measuring = true; measureA = null; say(TOUCH ? 'Țintește punctul 1 și apasă <b>Măsoară</b>.' : 'Măsurare: click pe punctul 1.'); }
-function measurePoint() {
-  const h = centerHit(); if (!h) return;
-  if (!measureA) { measureA = h.point.clone(); say(TOUCH ? 'Țintește punctul 2 și apasă <b>Măsoară</b>.' : 'Click pe punctul 2.'); return; }
-  const d = measureA.distanceTo(h.point); addLine(measureA, h.point.clone(), fmt(d));
-  say(`Distanță: <b>${fmt(d)}</b>`); measureA = null; measuring = false;
-}
-function clearMarks() { while (marks.children.length) { const c = marks.children.pop(); c.element?.remove(); c.geometry?.dispose(); } measureEl.style.display = 'none'; measureA = null; measuring = false; }
-function onKey(e) {
-  if (e.code === 'KeyC') surfaceDims();
-  if (e.code === 'KeyM') startMeasure();
-  if (e.code === 'KeyX') clearMarks();
-  if (e.code === 'KeyR') resetPlayer();
-}
-canvas.addEventListener('mousedown', e => {
-  if (!locked()) return;
-  if (e.button === 2) surfaceDims();
-  if (e.button === 0 && measuring) measurePoint();
-});
-canvas.addEventListener('contextmenu', e => e.preventDefault());
-$('tDims').onclick = surfaceDims;
-$('tMeas').onclick = () => (measuring ? measurePoint() : startMeasure());
-$('tClear').onclick = clearMarks;
-
-// ---------- HUD + loop
-let hudText = '';
-function updateHud() {
-  const feet = player.start.y - RADIUS;           // level 0 = finished ground floor
-  const lvl = feet > 2.6 ? 'Etaj' : feet > -0.1 ? 'Parter' : 'Afară';
-  const t = `Nivel: <b>${lvl}</b> · picioare la ${fmt(feet)}<br>X ${camera.position.x.toFixed(2)} m · Y ${(-camera.position.z).toFixed(2)} m`;
-  if (t !== hudText) hud.innerHTML = hudText = t;   // avoid DOM writes every frame
-}
-const clock = new THREE.Clock();
-const STEPS = 5;
-renderer.setAnimationLoop(() => {
-  const dt = Math.min(0.05, clock.getDelta());
-  if (mode === 'walk' && worldOctree) {
-    keyInput();
-    for (let i = 0; i < STEPS; i++) updatePlayer(dt / STEPS);
-    updateHud();
-  } else if (mode === 'top') orbit.update();
-  renderer.render(scene, camera);
-  if (marks.children.length) labels.render(scene, camera);
-});
-addEventListener('resize', () => {
-  camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
-  renderer.setSize(innerWidth, innerHeight); labels.setSize(innerWidth, innerHeight);
-});
-document.addEventListener('visibilitychange', () => { if (document.hidden) { clearKeys(); clock.getDelta(); } });
-
-window.__casa = { player, vel, camera, input, setLook, get onFloor() { return onFloor; }, get octree() { return worldOctree; } }; // test handle
-</script>
+<script type="module" src="./src/app.js"></script>
 </body>
 </html>
