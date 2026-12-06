@@ -135,6 +135,21 @@ const visible = () => [...document.querySelectorAll('.dim-label')]
   if (doorTest.count < 5 || Math.abs(doorTest.opened) < 1 || Math.abs(doorTest.closed) > 0.01) {
     throw new Error('door animation failed ' + JSON.stringify(doorTest));
   }
+
+  // the doorway itself must be passable in walk mode (leaves are out of the octree)
+  const passThrough = await page.evaluate(() => {
+    const d = __casa.doors.list.find(x => x.id.startsWith('DOOR_P05'));
+    if (!d) return { ok: false, reason: 'entrance door not found' };
+    const p = __casa.player;
+    p.player.start.set(d.centre.x, 0.3, d.centre.z + 1.4);
+    p.player.end.set(d.centre.x, 1.9, d.centre.z + 1.4);
+    p.input.z = 1; p.input.x = 0;
+    for (let i = 0; i < 240; i++) p.update(1 / 60);
+    p.input.z = 0;
+    const z = +__casa.camera.position.z.toFixed(2);
+    return { ok: z < d.centre.z - 0.3, z, plane: +d.centre.z.toFixed(2) };
+  });
+  if (!passThrough.ok) throw new Error('could not walk through the doorway ' + JSON.stringify(passThrough));
   // free the desktop WebGL context before opening the mobile one (headless Chromium
   // refuses to keep several large contexts alive at once)
   await page.close();
@@ -189,6 +204,6 @@ const visible = () => [...document.querySelectorAll('.dim-label')]
 
   if (errors.length || mobErrors.length) throw new Error('console errors ' + JSON.stringify({ errors, mobErrors }));
 
-  console.log(JSON.stringify({ base, wall, total, ortho, layerDims, measured, perf, walk, fov, moved: +moved.toFixed(3), doorTest, layout, smallLayout, errors, mobErrors }, null, 1));
+  console.log(JSON.stringify({ base, wall, total, ortho, layerDims, measured, perf, walk, fov, moved: +moved.toFixed(3), doorTest, passThrough, layout, smallLayout, errors, mobErrors }, null, 1));
   await browser.close();
 })().catch(e => { console.error(e); process.exit(1); });
